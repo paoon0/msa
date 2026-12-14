@@ -22,3 +22,5 @@ metadata:
 - 関連: [[rho-pair-selection-focus]]
 - 時刻の表の `freq_ghz` は 16 スレッドの単純平均で、休んでいるコアの低い値 (約 400 MHz) が混ざる → 固定の証拠にならない (固定中の最大 1.80 GHz)。証拠は熱低下カウンタの増分と P/E 別の窓内最大 (2026-11-17 アヌビス、related_work.md §9.30)。
 - 2026-11-19 固定の効果を確認: 需要モデルの「形のずれ」(配合ごと 6 サイクル平均の残差、b50v150 の D 比) が mix-cpu3→mix-cpu4 で 1 台 6.1→2.9%・2 台 6.6→1.7%、サイクルの揺れは約 2% で不変 (km2/experiments/rightsizing/analysis-fit-shape.txt、related_work.md §9.31)。
+- 2026-11-26 mix-cpu6 (周波数だけ固定しない) のため unpin。**旧 unpin は上限を基本周波数のまま残すバグ** (no_turbo=1 の間に cpuinfo_max を読んでいた) → ターボを先に有効にする順へ修正。解除の確認は status の max 列が P 4700 / E 3400 になっているかで見る (no_turbo=0 だけでは不十分)。
+- **再現用のメモ = `km2/experiments/shared/cpufreq-settings.md`** (2026-11-26 ユーザ指示): 固定と固定しないの設定の表、pin / unpin のコマンドと sysfs に書く値・順番、確かめ方、切り替えの履歴。切り替えたらそこの履歴に行を足す。

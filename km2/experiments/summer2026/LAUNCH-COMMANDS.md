@@ -389,6 +389,20 @@ bash /home/mizuki/ダウンロード/msa/km2/experiments/shared/cpufreq.sh statu
 
 - 2026-11-20 16:51:04 起動、ログ `../rightsizing/results-mix-cpu5.log` の START 16:51:04 (「no_reuse=0 close_every=20 … cycles=6」を確認、k6 Pod の環境変数 CLOSE_EVERY=20 を確認)。結果: **実行 (完了)**、ログの DONE 2026-11-21 12:38:28、exit 0、6 サイクル × 2 台 × 17 点 = 204 点すべて回収 (summary 未回収 0)。
 
+## mix-cpu6 (mix-cpu5 と同じ条件で周波数だけ固定しない、本番)
+
+- 2026-11-26 ユーザ指示「mix-cpu5 と同じ条件で周波数だけ外す　これをやってほしい」。mix-cpu5 と同じコマンド・同じ点・同じサイクル数で、違いは **周波数の固定を外す (cpufreq.sh unpin = ターボ有効・powersave)** ことと出力先だけ。目的: 周波数固定・CLOSE_EVERY=20 の mix-cpu5 と比べて、周波数の影響だけを取り出す (mix-cpu3 は張り直しも違うので比較相手にしない)。スクリプトは c52e224 から変わった分が mix-cpu5 の時の未コミット変更と同じ (NO_REUSE/CLOSE_EVERY の追加、START 行) であることを git diff で確認。k6 は k6-job.yaml で v2.4.0 の digest (sha256:3d8e5c7f…) に固定済み = mix-cpu5 の Job 内で確かめた版と同じ。exp には edge-pairs-mc5 の分離が残っているがスクリプトが立て直す。見込み約 20 時間。
+- 解除はユーザが打つ (sudo): `sudo bash /home/mizuki/ダウンロード/msa/km2/experiments/shared/cpufreq.sh unpin`。起動前に status を `../rightsizing/cpufreq-mix-cpu6-start.txt` に保存し no_turbo=0 を確認する。
+
+```
+bash /home/mizuki/ダウンロード/msa/km2/experiments/shared/cpufreq.sh status > /home/mizuki/ダウンロード/msa/km2/experiments/rightsizing/cpufreq-mix-cpu6-start.txt; cd /home/mizuki/ダウンロード/msa && CLOSE_EVERY=20 POINTS="v75 v150 v300 b25 b25v75 b25v150 b25v300 b50 b50v75 b50v150 b50v300 b75 b75v75 b75v150 b100 b100v75 b100v150" REPLICAS="1 2" CYCLES=6 WARM=60 MEAS=180 PREWARM=180 REST_POINT=60 COOL_TEMP=70 COOL_MAX_WAIT=600 CSV=/home/mizuki/ダウンロード/msa/km2/experiments/rightsizing/results-mix-cpu6.csv bash /home/mizuki/ダウンロード/msa/km2/experiments/rightsizing/measure-mix-cpu.sh > /dev/null 2>&1; echo "exit=$?"
+```
+
+- 2026-11-26 1 回目の unpin (ユーザ実行) は**不完全**: no_turbo=0・powersave・下限 400 にはなったが、上限が P 2100 / E 1500 のまま (cpuinfo_max は 4700 / 3400)。原因 = cpufreq.sh unpin が no_turbo=1 のうちに cpuinfo_max_freq (このとき基本周波数を返す) を上限へ書いていた。ターボを先に有効にする順へ修正 → ユーザが打ち直す。
+- 2026-11-26 23:27:14 修正後の unpin をユーザの依頼で実行 (sudo、パスワードはユーザが渡した。どこにも書かない)。status で no_turbo=0・powersave・上限 P 4700 / E 3400 を確認。
+- 2026-11-26 23:27 起動 (上のコマンドそのまま、run_in_background)。ログ `../rightsizing/results-mix-cpu6.log` の START 2026-11-26T23:27:30 (no_reuse=0 close_every=20 cycles=6 grpc_lb=1 cool=70℃ を確認)。最初の k6 Pod の環境変数 CLOSE_EVERY=20・NO_REUSE=0、イメージ grafana/k6@sha256:3d8e5c7f… (mix-cpu5 と同じ) を確認。
+- 結果: **実行** (exit=0)。DONE 2026-11-27 19:03:16 (約 19.6 時間)。204 点 (17 点 × 1・2 台 × 6 サイクル) すべてそろい、空欄 0。取りこぼしあり 36 点 (最大 70 回、合計 601)、失敗率 0。窓内の平均周波数 1.72–3.39 GHz、最高温度 42–94℃ (90℃ 以上 2 点、80℃ 以上 16 点)。Prometheus 区間の余裕は最小で始め 12.0 s / 終わり 6.9 s。解析は未。
+
 ## smoke-k3mc5 (新しい枠 mc5 での容量スモーク、試し)
 
 - 2026-11-21 ユーザ指示「スモークしておいてくれる？」。目的: 本番 pdistk3sep3 / pdistk3pair3 の前に、新しい枠 (`../rightsizing/rightsize-pdist-k3-mc5.csv`) + CLOSE_EVERY=20 + k6 固定 (v2.4.0 digest) で、予約の大きい 2 配合が載るかを見る。分離・3 つ同居 × b75v200 / b50v300 × 1 サイクル (4 点、約 50 分)。見るもの: 載らない Pod (FailedScheduling) 0 件、枠不一致 0、email の絞り、b75v200 の予約、k6 imageID の一致、START 行の sha256 / no_turbo。ドライバは 11/21 の修正 (imageID・FailedScheduling・周波数の止め役・sha256) を含む初回の実機。

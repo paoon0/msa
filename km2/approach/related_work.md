@@ -584,6 +584,7 @@ HPA は実運用でも周波数で変わる CPU 時間を見て台数を決め�
 **方法節に必ず書くこと** (Papadopoulos ら P3 / Hoefler & Belli Rule 9 が「環境の記述」を要求する):
 - [ ] CPU の型番と構成: Intel Core i7-1260P (P コア 4 [HT で 8 スレッド] + E コア 8、計 16 スレッド)、最大ターボ P 4.7 GHz / E 3.4 GHz、ベース P 2.1 GHz / E 1.5 GHz。
 - [ ] 周波数の設定: ドライバ intel_pstate、ガバナ powersave、EPP balance_performance、ターボ有効 (= OS 既定のまま。**固定していない**と明記)。SMT (HT) 有効。
+- [ ] **周波数の設定の再現 (2026-11-26 追加)**: 方法節・付録には、固定する / しないの設定値 (ターボ・ガバナ・EPP・上限・下限) と、固定に使ったコマンドを載せる。出所 = `km2/experiments/shared/cpufreq-settings.md` (設定の表・sysfs に書く値と順番・切り替えの履歴)、各実験の起動時の状態 `cpufreq-<名前>-start.txt`。
 - [ ] 周波数と温度を各測定点で記録したこと (Prometheus の `node_cpu_scaling_frequency_hertz` のノード平均、`node_hwmon_temp_celsius` の最大)。HPA 実験でも記録すること (2026-10-19 時点で HPA ドライバは未作成)。
 - [ ] 固定しなかった理由 (上の決定の文言)。文献上どちらも許容されることの引用:
   - 固定する側の例: `gan2019dsb` (DeathStarBench §4)、`fried2020caladan`、`ousterhout2019shenango`、`zhu2022meshinsight`、`savasci2024pads` — いずれも遅延・ジッタ・オーバーヘッドの精密測定が目的 (§8.1 ★)。
@@ -908,7 +909,10 @@ HPA は実運用でも周波数で変わる CPU 時間を見て台数を決め�
 - **公式 wrk2 (mixed-workload.lua、-t 4 -c 100 -R 300、2026-11-15 17:44–17:54) でも同じ**: nginx-thrift 1→2 台、Pod 別 CPU は常に片方だけ 100m・もう片方 0m (17:52 に入れ替わる、原因未確認)、平均 50% で頭打ち。到達 38.6 回/s、p50 遅延 2.21 分。出所 `~/ダウンロード/DeathStarBench/rendered/hpa-wrk2/` (`wrk.out`・`hpa-timeline.csv`・`LAUNCH.md`)。→ 負荷ツールの問題ではなく「入口が少数の長い接続を受ける」構成の問題。**既定の枠 (nginx 100m) では入口が先に詰まり、裏のサービスは 45% 以下で増えない**。
 - **案 B (k6 `noConnectionReuse: true`、公式 mixed-workload を k6 に書き写し、300 回/s 10 分、2026-11-16 17:16–17:26)**: 振り分けは直った (nginx 1→5 台 = HPA 上限、5 台全てに仕事、CPU 55–100m、最大÷平均 1.33)。しかし到達 57.1 回/s、取りこぼし 144,391。nginx は全台が絞られ (36–100%)、**HPA の上限 5 台で頭打ち**。nginx の 1 回あたり CPU は約 6.6 ms (前回 wrk2 の約 2.6 ms の約 2.5 倍、推定) = 毎回の接続作りの費用が入口に乗る。出所 `~/ダウンロード/DeathStarBench/rendered/hpa-k6b/` (`k6.log`・`hpa-timeline.csv`・`LAUNCH.md`)。
 - [ ] **方法節**: 案 B を使うなら「負荷側は毎回接続を張り直す」と書き、入口の 1 回あたり CPU が増えることを限界に書く。softirq を主指標にするなら、接続作りの分が混ざる点を明記 (測っていない、TODO)。
+- **2026-11-24 ユーザ指示「OB と同じ頻度で張り直し」**: 毎回の張り直しをやめ、OB の k6 と同じ CLOSE_EVERY=20 (VU ごとに要求 20 回に 1 回 `Connection: close`) にしたスクリプトを `~/ダウンロード/DeathStarBench/rendered/hpa-k6c/mixed.js` に作成 (未実行。sn-test は 11/24 時点でクラスタに無い)。
+- [ ] **方法節**: 「負荷側の張り直しの規則は 2 アプリで同じ (要求 20 回に 1 回)」と書く。ただし**規則が同じでも効き目は同じとは限らない**: (1) 張り直し 1 回の費用が 1 要求の仕事に占める割合がアプリで違う (OB frontend は +0.3〜1.1%、SN nginx は未測定。案 B と wrk2 の差からの粗い推定では 1/20 で +8% 程度になりうる)、(2) 増えた Pod に接続が移る速さは VU 1 個あたりの要求の速さで決まる、(3) 揃うのは k6 → 入口だけで、入口 → 裏 (OB は gRPC の振り分け GRPC_LB=1、SN は nginx → Thrift) は別。→ SN でも OB の noreuse-chk と同じく、入口の Pod 別 CPU の偏り (最大÷平均) と 1 要求あたり CPU を張り直しあり/なしで測って示す (TODO)。
 
+- [ ] **hpa-k6c (2026-12-02、OB と同じ CLOSE_EVERY=20、周波数固定、全グラフ 37,624 本)**: 到達 117 回/s (hpa-k6b 57)、nginx 5 台の偏り 最大÷平均 1.10 (hpa-k6b 1.33)、5 台とも枠 100m に張り付き絞り 89–100% = 律速は nginx 100m × 上限 5 台。nginx の 1 回あたり CPU 推定 3.9 ms (hpa-k6b 6.6)。出所 `~/ダウンロード/DeathStarBench/rendered/hpa-k6c/LAUNCH.md` (研究リポジトリ外、集計スクリプト無し = TODO)。**方法節に書く設定**: 社会グラフを全部入れると social-graph-mongodb が 128Mi を超えて OOMKilled (永続ボリューム無しで中身が消える) → DB 系 9 個のメモリを 768Mi に上げた (`rendered/sn-test-mem768.yaml`、CPU 枠は不変)。hpa-k6b とは周波数 (非固定) も違う。
 ### 9.26 SN + HPA の先行研究は、対象外・入口・HPA 設定を書いていない (方法節・Related Work・査読への備え、2026-11-16 追加。詳細・出典箇所は §13.13)
 
 - [ ] **方法節 (SN で HPA を回すなら)**: 本研究が (a) HPA を掛けたサービス (処理用 12)、(b) 掛けなかったもの (DB・cache・jaeger・入口を含む場合は入口)、(c) 各サービスの min/max・CPU 目標・requests/limits・初期台数、(d) 負荷側の接続の張り方、を**全て本文か付録の表に書く**。理由: 先行 5 本 (ADASCALE・SHOWAR・SLO-Scaler・ARBITER・Shetty) は、(a)–(d) の大半を書いておらず、再現できない。『書いていない』ことが標準なので、書けば差別化になる。
@@ -966,6 +970,7 @@ HPA は実運用でも周波数で変わる CPU 時間を見て台数を決め�
 - **一次資料で確認 (2026-11-17、Claude)**:
   - Intel ARK (i7-1260P の仕様ページ https://www.intel.com/content/www/us/en/products/sku/226254/intel-core-i71260p-processor-18m-cache-up-to-4-70-ghz/specifications.html): Processor Base Power **28 W**、Maximum Turbo Power 64 W、Minimum Assured Power 20 W、P コア最大 4.70 GHz・E コア最大 3.40 GHz を確認。**P/E の基本周波数はこのページに載っていなかった** (取得した本文に無い)。ページは「正式な定義は Datasheet を参照」とする。
   - 12th Generation Intel Core Processors Datasheet, Vol. 1 of 2, Doc. No. 655258, Rev. 011 (May 2025、https://cdrdv2-public.intel.com/655258/655258-011.pdf、scratchpad に取得): §4.1.1 Thermal Considerations の定義「Processor Base Power is the time-averaged power dissipation that the processor is validated to not exceed during manufacturing while executing an Intel-specified high complexity workload at Base Frequency and at the maximum junction temperature as specified in the Datasheet for the SKU segment and configuration.」= **PBP は基本周波数で動かしたときの電力として定義される** (「基本の電力が定義される動作点」は事実と合う。ただし定義に「全コア」の語は無い)。同節「Intel Turbo Boost Technology 2.0 allows processor IA cores to run faster than the base frequency. It is invoked opportunistically and automatically as long as the processor is conforming to its temperature, power, power delivery, and current control limits.」= ターボは機会的。§4.2.1 Table 12 (p.85 付近) の P-Processor Line「4+8 Core 28W」行: Processor IA Core Frequency **P-Core 1.7GHz up to 2.2GHz、E-Core 1.2GHz up to 1.6GHz**、Processor Base Power 28 W (SKU 群の範囲。i7-1260P の 2.1 / 1.5 GHz はこの範囲内)。**i7-1260P 個別の 2.1 / 1.5 GHz の一次資料はまだ無い** (sysfs の base_frequency と二次サイト (例 siliconcat.net) が一致)。
+- [ ] **固定の有無で ρ が変わる (mix-cpu6、2026-12-01)**: 同じ条件で周波数だけ外すと、1 台の ρ が front 0.317→0.351・catalog 0.311→0.348・reco 0.325→0.361 (3 つとも約 +0.035)、β・ν は約 −45〜−60%、front の R² が 0.997→0.958 に下がる (出所 `km2/experiments/rightsizing/analysis-rho6.txt`、スクリプト `rho_compare_mc5mc6.py`)。方法節に「ρ と枠は周波数の設定ごとに測る値で、別の設定へ持ち越さない」と書く。3 サービスの差 (front−catalog・front−reco) の符号は 1 台では変わらない。R² が下がる理由は未確認 (温度 42–94℃・ターボで、負荷により周波数が動くことが候補。`freq_ghz` は休みのコアが混ざるので根拠にしない) → 熱低下カウンタと P/E 別周波数で確かめてから書く。
 - 文言案 (アヌビス): 「CPU 周波数は、ターボを無効にし (intel_pstate, no_turbo=1)、ガバナと EPP を performance、各コアの下限と上限を基本周波数 (P コア 2.1 GHz、E コア 1.5 GHz) に設定して固定した。基本周波数は Processor Base Power (28 W) が定義される動作点であり、本機の長時間電力上限 (PL1 = 40 W) の範囲にある。固定前の測定では計測窓ごとに熱による周波数低下が 27〜1287 回生じており、cgroup の CPU 時間は周波数を考慮しない [linuxcgroupv2]。計測窓ごとに熱低下カウンタの増分、コアごとの動作周波数、パッケージ電力を記録した。P/E コアの違いは残る交絡として限界に記す。2026-11-17 より前の測定 (FOSE2026 を含む) は非固定の条件であり混ぜない。」(「全窓で 0」は本実験で確かめてから)
 
 ### 9.31 周波数固定での ρ の測り直し (mix-cpu4、2026-11-18) — 方法節・結果・査読への備え
@@ -1029,6 +1034,75 @@ HPA は実運用でも周波数で変わる CPU 時間を見て台数を決め�
   - [ ] **★測り方の誤差 (2026-11-20 アヌビス、自分で再計算して確認)**: measure-mix-cpu.sh:189 の `rate(container_cpu_usage_seconds_total[160s])` は、窓の端から最初/最後のサンプルまでが平均間隔 × 1.1 を超えると補外を半間隔で止めるため、必ず過小に出る。mix-cpu4 で 1612 行中 188 行が 2% 超の過小 (最大 −13.4%、frontend 34 行)。生カウンタ (-raw.csv) の (最後−最初)/(時刻差) で ρ と枠の表 mc4 を作り直すと、1 台の front−reco の差が +0.0065 → −0.0053 に入れ替わる、枠は catalog 533→539 など小幅。方法節: CPU 使用量は生カウンタの差分から出したと書く (作り直したら)。同じ誤差は bundle-vs-loss2 の k6_cpu_sec (increase) にも入る、ノード CPU は未確認。出所スクリプト: アヌビスの検算スクリプト (スクラッチパッド、未保存) → TODO 正式なスクリプト化。
   - [ ] 査読への備え: CLOSE_EVERY=20 の根拠と感度 (偏り・崩壊・予約枠への影響は 20 の 1 条件しか測っていない)。L7 の Ingress が無い構成に限るという限界。k6 のイメージが grafana/k6:latest で版が固定されていない (`km2/experiments/k6/k6-job.yaml:24`) → 2026-11-21 に v2.4.0 の sha256 で固定 (`k6-job.yaml:25`)。方法節に「k6 v2.4.0 (イメージの sha256 を固定)」と書く。mix-cpu5 以前の測定は latest 指定で、版は mix-cpu5 だけ Job の中で確認済み。 **2026-11-21 アヌビス点検 (ノードの containerd の画像一覧で自分でも確認)**: 固定した digest は mix-cpu5 で動いた中身と同じ (latest と同じ index digest、ノードに全層あり → レジストリに届かなくても止まらない)。ノードには k6 の index が 5 種類残っている (e7eeddf1 / 5221b620 / e66db15b / 3e4186ae / 3d8e5c7f、amd64 の作成日 06-30〜11-12) = **mix-cpu5 以前は「版不明」ではなく「期間中に少なくとも 4 回入れ替わった」**。どの測定がどれかは Pod の imageID を記録していないので推定のみ (FOSE ≈ 5221、pdist-k3 やり直し 11/07 ≈ 3e41、mix-cpu4 ≈ 3d8e)。[ ] 方法節: 「k6 v2.4.0 (digest 固定)、ρ・枠 (mix-cpu5) と本番は同じイメージ。それ以前 (FOSE を含む) は latest 指定で期間中に版が更新された」と書き、版をまたぐ比較では負荷側の版の違いを交絡として書く。[ ] 未対応の提案: imagePullPolicy: IfNotPresent の明示、起動前にノードの画像を確認、Job ごとの imageID をログに残す (ドライバは未記録)、Sock Shop の `sockshop/k6/k6-job.yaml:24` は latest のまま。frontend は処理中の要求を待たずに終了する (`src/frontend/main.go:170`) ので、窓の中で台数が減った点の失敗率を別に出す。
 
+### 9.33 SN で ρ を測る前に決めること (アヌビス審査 2026-12-03、ユーザ指示「ローの計測に必要な情報に対して欠けているものをアヌビスに審査してもらってほしい」) — 方法節・限界・査読への備え
+判定: 今の計画のままでは掲載不可 (国際・国内とも)。A1〜A5 を直して測れば修論で 3 つ目のアプリとして書ける。SN の記録は研究リポジトリ外 `~/ダウンロード/DeathStarBench/rendered/` (cap-k6・hpa-k6d の LAUNCH.md)。SN の数値はすべて try4 (`cap-k6/try4/steps.csv`) の rate() 2 分値で、生カウンタではない → ρ には使えない。
+- [ ] **A1 (最重要) 読みの CPU が DB にたまった投稿数で変わる**: k6 の読みは start=ri(0,100)、stop=start+10 (`cap-k6/mixed.js:37`、自分でも確認)。1 人あたりの投稿 L < 110 だと返る件数が L で変わり、redis に足りなければ毎回 MongoDB を読む (`socialNetwork/src/UserTimelineService/UserTimelineHandler.h:230-232`、自分でも確認)。try4 の 0:100:0 で user-timeline-mongodb 242m (100:0:0 では 4m)。→ `cap-k6/LAUNCH.md` try3 の「nginx ms/回が 3.4→3.8→4.5 と負荷で増える」は投稿の蓄積と区別できない (負荷非線形の証拠に使わない)。対策案: 事前投稿で L ≥ 110 (約 10.6 万件) にしてから測る、点の前後で投稿数を記録、同じ配合をサイクルの最初と最後に置いてずれを測る。
+- [ ] **A2 投稿の総量の予算**: try4 は累計約 18 万件で home-timeline-redis 768Mi が OOM (redis に maxmemory 無し、永続ボリューム無し → 落ちると状態が初期化)。格子を決めたら 1 サイクルの累計投稿数を見積もり、立て直し単位 (点 / サイクル) と「OOM・再起動のあった点は除外」の規則を決める。
+- [ ] **A3 memcached のキャッシュは 64MB のまま**: 4 つの memcached に command/args が無く既定 -m 64 (`hpa-k6d/sn-test-hpa5.yaml`、自分でも確認: Pod の cmdline は `memcached` のみ)。コンテナのメモリ枠を上げてもキャッシュは増えない。点ごとに get_hits/get_misses を記録。
+- [ ] **A4 種類ごとの成功数が無い**: k6 は全体の失敗率だけ (`cap-k6/try4/k6-30-20-50.log`)。回帰の x を目標値で置くと投稿だけ失敗した点で β が過小。種類別の成功数と、MongoDB で数えた投稿増分を記録。
+- [ ] **A5 計測の仕組み**: SN は 4 分・ウォームアップ無し・最後 2 分 rate()。OB の `km2/experiments/rightsizing/measure-mix-cpu.sh` (WARM/MEAS・shuffle・-raw.csv) の SN 版が要る。
+- [ ] **A6 軸の数**: H と U は nginx の 1 回あたり CPU が約 4.6 倍違い (5.3 vs 1.14 ms、try4)、呼ぶサービスも違う。案 A (H:U=2:1 の読み + 投稿) なら「H:U=2:1 の条件で」と定義に入れ、2:1 を外した検証点を 2〜3 点入れる。HPA 実験で H:U も動かすなら 3 軸が要るが ρ=ν/β の 1 数では書けない。
+- [ ] B1: 投稿経路だけのサービス (compose-post・text・user-mention・url-shorten・unique-id・media・user・social-graph) は読みで 0m → ρ≈0 に固まり、「ρ が近い = 呼び出し経路が同じ」になりやすい。同居ペア候補を ρ を見る前に経路から事前登録。
+- [ ] B2: nginx がサービス CPU の 58% (60:30:10) 〜73% (100:0:0)。worker_processes 16 固定。nginx を含む/除く両方で結論を示す。
+- [ ] B3: DB を HPA 対象外 → affinity が大きいと推測される「サービス↔DB」エッジが候補外。SN のエッジ通信量は未測定。主張は「処理用 13 サービスの中で」と限定。
+- [ ] B4: 2 台の点で Pod 別 CPU の偏りを確認 (Thrift の接続は keepalive_ms 10000 で張り替え、未確認)。
+- [ ] B5: SN の requests はまだ仮 (hpa-k6d は rate() 値 ÷3、最低 20m の下限に 7 サービス)。hpa-k6d が 5 台見込みで 6〜7 台になった理由に「投稿の蓄積で読みが重くなった」も候補 (推測)。
+- [ ] C1 再現性: 処理イメージは `:latest` (動いている digest sha256:a845266e…、nginx openresty-thrift:xenial 6c295fda…、アヌビス確認) → digest 固定して書く。fork 保存分 `dsb-fork-0d49cb4d37/` は研究リポジトリ外で 2 台間に同期されない。
+- [ ] C2 OB との違い: SN は jaeger で 10% トレース。MongoDB 4.4.6。「1 回」と OB の「1 周」は単位が違うので ρ の絶対値はアプリ間で比べない。
+- 計測前に決める 5 つ: ①測る状態 (事前投稿件数・立て直し単位・投稿数の記録) ②軸の数 (HPA 実験の需要の動かし方から) ③格子と投稿の予算・OOM 除外規則 ④計測の仕組み (WARM/MEAS・生カウンタ・種類別成功数・Pod 別 CPU・周波数) ⑤同居ペア候補・nginx・DB・下限 20m の扱いを事前登録。
+- 提案されたスモーク: 同じ配合を状態だけ変えて (例 2 万件と 11 万件) 2 回測り、サービス別 CPU の差を見る。
+- [ ] **スモーク実施 2026-12-03 (state-smoke、ユーザ指示「これで一回試してほしい」)**: 1 台固定・読みだけ H:U=2:1・400 回/s、窓 150 s の生カウンタ差分。投稿 20,401 → 110,001 件でサービス合計 CPU 2217 → 3098 m (**+39.7%**)。nginx +36%、post-storage +84%、post-storage-mongodb 8 → 99 m (memcached 既定 64MB を超えた可能性、A3)、user-timeline-mongodb 61 → 5 m (MongoDB へのフォールバックが消える)。→ 方法節に「事前投稿で状態をそろえてから測った」と書く根拠。各 1 回・B は必ず A の後 (時間順の交絡)。出所 `~/ダウンロード/DeathStarBench/rendered/state-smoke/cpu.csv` (`cpuraw.py`)・`states.csv`・`LAUNCH.md`。
+- [ ] **飽和の確認 2026-12-03 (state-smoke2、ユーザ指示「では飽和させてから計測しよう」= SN の ρ は事前投稿で飽和させた状態で測る方針に決定)**: post-storage-memcached を -m 512 (既定 64MB から) にして、読みだけ H:U=2:1・400 回/s、2 分温めてから窓 150 s。11 万件 → 20 万件で合計 CPU −0.1% (nginx +0.6%、post-storage −0.6%)、立て直して同じ手順の 11 万件は +1.1%。memcached は追い出し 0・外れは初回読みのみ。→ 方法節: 「各サイクルの前に約 11 万件 (1 人 110 件以上) を投稿して飽和させ、memcached のキャッシュを 512MB にした。11 万件と 20 万件で読みの CPU の差は 0.1%」。限界: 各 1 回、読みだけで確認 (投稿を含む配合の点では未確認)。出所 `~/ダウンロード/DeathStarBench/rendered/state-smoke2/cpu.csv`・`memstats.csv`・`LAUNCH.md`。出所スクリプト: アヌビスの検算 `scratchpad/try4cpu.py` (セッション一時、未保存) → TODO。
+- [ ] **飽和の追加調査 2026-12-04 (新しい負荷なし)**: (a) 応答の大きさ = 2 万件で飽和の 0.722 倍 (理論、読みの範囲と 1 人あたり投稿数から) vs 実測 0.724 (k6 受信量 4.2/5.8 MB/s)、11 万件は理論 0.9957 倍 → 方法節に「11 万件で応答件数は飽和の 99.6%」と書ける。(b) 投稿の CPU は飽和しない: 10 万件あたり合計 +3% 前後、増えるのは DB (home-timeline-redis 148→250 m 等) だけ、サービス側は ±1% 以内 → 限界節に「投稿は DB 側の費用が蓄積件数とともに増える。スケール対象のサービスには影響しない」。出所 `~/ダウンロード/DeathStarBench/rendered/state-smoke2/saturation_check.py`・`fill-cpu.csv`・`posts-per-user-P3-110k.csv`・`LAUNCH.md` 追加調査節。
+- [ ] **H だけ・U だけ 2026-12-06 (hu-split、ユーザ「回してみて」)**: 飽和状態 (11 万件) で 400 回/s・1 台。合計 CPU H 2984 m・U 2982 m で同じ、nginx は H/U = 1.05。try4 の「4.6 倍」は投稿 2 万件で U の応答がほぼ空だったため → **try4 の数字を H と U の重さの差として引用しない**。違いは home-timeline-service (H 158 m) と user-timeline-service (U 228 m) とその redis だけ。→ 方法節 (2 軸を採る場合): 「H:U を公式配合の 2:1 に固定して 1 つの読みとした。飽和状態では H と U の 1 回あたりの CPU はほぼ等しく (差 0.1%)、比で変わるのは各タイムラインの担当サービスだけ」。限界: 各 1 回。出所 `~/ダウンロード/DeathStarBench/rendered/hu-split/cpu.csv`・`LAUNCH.md`、解析は LAUNCH.md の表 (出所スクリプトなし → TODO)。
+- [ ] **軸の決定 2026-12-07 (ユーザ「負荷は二軸のUとCの二つにしよう」)**: SN の ρ は U (user-timeline の読み) と C (投稿) の 2 軸。H は使わない。→ 方法節: 「読みは user-timeline の読みで代表させた。公式配合の home-timeline の読みは、飽和状態で 1 回あたりの CPU が同等 (hu-split) で、違いは担当サービスが home-timeline か user-timeline かだけ」。限界節: 「home-timeline-service は投稿でしか負荷がかからない (ρ=0 側)」。事前投稿は U の飽和条件 (1 人 110 件) で決める必要がある (11 万件では 305/962 人が不足、応答 98.8%)。出所 `~/ダウンロード/DeathStarBench/rendered/hu-split/load-matrix.csv`・`../state-smoke2/posts-per-user-P3-110k.csv`。
+- [ ] **15 万 vs 32 万件 2026-12-07 (state-smoke3、ユーザ「32万件近い状態と…違いがないかを見た方が良い」)**: DB メモリ枠 2 倍・memcached 1024MB。U400 / U400+C50 / C100 の 3 点で、スケール対象サービスの合計は +0.1% / −0.4% / +0.8%、DB 合計は −12% / +20% / +12%。→ 方法節: 「1 台ぶんの格子を測る間に投稿は 15 万から約 32 万件に増えるが、この範囲でスケール対象サービスの CPU の差は 1% 未満 (各 1 回)」。限界節 (DB を入れる場合): 「DB の CPU は蓄積で増える。home-timeline-redis は既定の RDB スナップショット (save 60 10000) が有効で、書き出しの CPU がコンテナに数えられる」。出所 `~/ダウンロード/DeathStarBench/rendered/state-smoke3/cpu.csv`・`LAUNCH.md` (集計スクリプトなし → TODO)。
+- [ ] **DB は ρ の対象外・redis の書き出し停止 2026-12-07 (ユーザ「データベースはスケーリングの対象外だよね？ならρを測定する必要はなさそう」「書き出さない設定に変更しても問題がないのであれば、設定を変更してほしい」)**: → 方法節: 「mongo・redis・memcached は状態を持つので 1 台固定とし、HPA と ρ の対象から外す」「redis の RDB スナップショットは無効にした (`save ""`)。SN の既定マニフェストには永続ボリュームがなく、書き出したファイルは再起動で消えるため、無効にしても挙動は変わらない」。適用: 12/07 に稼働中の 3 つの redis へ CONFIG SET、以後の立て直しは `~/ダウンロード/DeathStarBench/rendered/state-smoke3/sn-test-state3-nosave.yaml`。⑤ の「DB の扱い」はこれで決定。
+- [ ] **③の予算の決定 2026-12-07 (ユーザ「念のため立て直すでいく」「15万でいいよ」「メモリ不足で落ちることは恐らく実験として成り立たないので、考えない」)**: → 方法節: 「台数ごとに SN を立て直し、投稿 15 万件を入れてから測る (1 人あたり平均約 156 件、全員が U の読み 110 件を満たす)」。DB のメモリ枠は計測中に溢れない大きさに設定 (state3 = 既定の 2 倍)。立て直しの単位 (台数ごと / サイクルごと) は未決。
+- [ ] **慣らし時間のスモーク 2026-12-07 (warm-smoke、ユーザ「長めにスモークをして、慣らし等の時間設計をもう少し考えてみてほしい」)**: → 方法節: 「各格子は立て直し・投稿 15 万件の後、読みだけを 4 分流してキャッシュを温めてから測る (投稿直後は memcached の当たり率が 23% で、post-storage の CPU が定常の +46%。4 分で 99.8%)」「各点は慣らし 60 s + 計測 180 s。窓の平均は点の終わりの定常からスケール対象合計で ±1.3% 以内 (スモーク 1 回)」「最も重い点 U800+C100 も 1 台で取りこぼし 0」。出所 `~/ダウンロード/DeathStarBench/rendered/warm-smoke/analysis.txt` (`analyze_warm.py`・`window_bias.py`)。時間設計は提案中・未決。
+- [ ] **アヌビス審査「本番を始めてよいか」2026-12-07 (ユーザ「アヌビスに、今の実験設計で実験を開始してよいかを尋ねてみてほしい」) → 条件付き可・今のままでは不可**。必須: (1) 2 台の格子のスモーク (U800C100・C25、Pod 間の偏り・ノード使用コア・k6 CPU) / (2) k6 を U と C の 2 シナリオに分け種類別の成功・失敗・取りこぼしを出す (前回 A4 未解決) / (3) k6 の URL に name タグ (時系列 80 万個の警告 4 回・k6 メモリ 1,886Mi) / (4) 窓の起点 = k6 Pod の開始時刻、CPU は窓の内側のサンプルの差分、生データは格子ごとに保存 / (5) 立て直しごとに mongo のインデックスを確認 (起動時に 6 サービスが「Failed to create mongodb index, try again」、今回は再試行で成功) / (6) 解析の事前登録: 主モデル D=c+βU+νC と UC 項入りの比較、重み、β≈0 のサービス (U で 0 m が 9 つ) は角度 atan2(ν,β) で表すか対象を 4 サービスに限る、除外規則 / (7) 要判断: C の上限 100 のままか (C100 は U800 の約 1/10 の CPU、post-storage は U800C100 の非加算 +26 m ≈ C100 単独 29 m)。推奨: 錨の点・(0,0) 点・慣らしの率を固定・jaeger が UDP 6831 を受けず span 送信失敗 (各サービス 100〜500 行、10% サンプリングが実質無効 → 方法節か限界に)・P/E コア比の記録・Grafana Pod が CrashLoop 6 万回 (ノードの雑音)・見張りにエラー行数。実機: 再起動 0・OOM 0・スロットリング 0・ノード最大 9.0/16 コア・58℃・mongo の遅いクエリ 0。→ 方法節: イメージ digest、jaeger の実態、nginx worker_processes 16 (マニフェスト 798 行)。出所: 本会話のアヌビス報告 (ファイルなし)。シミュレーション `/tmp/claude-1000/-home-mizuki--------msa/79ed5039-ad0e-4c07-9dc8-15de8c3cc2cf/scratchpad/sim.py` (一時)。
+- [ ] **アヌビス必須への対応とスモーク 2026-12-08**: ユーザ「1はやってよい」「2は分けるようにしてほしい」「5 出来るならしてほしい」「OBと同じ形で問題がないならOBと同じ形にしてほしい」「7は(i)で実験上問題がなく行えるならしたい」。道具 `~/ダウンロード/DeathStarBench/rendered/rho-sn/` (rho.js = U と C を別シナリオ・name タグ、setup_rho.sh = 索引と redis の確認、cpu_window.py = OB と同じ窓 k6 開始 +70〜+230 s)。
+  - two-smoke (2 台): 失敗・取りこぼし 0、nginx の Pod 比 1.01、post-storage 1.19〜1.51・compose-post 最大 2.05 (軽い点)、2 台合計は 1 台 +1.3〜3.1% → 限界節: 「2 台では奥のサービスの Pod 間に最大 1.5 倍の偏り (C++ の接続の使い回し)。ρ は合計で出すので影響は限定的」。出所 `two-smoke/pod-balance.csv` (`pod_balance.py`)。
+  - c200-smoke (C 0/50/100/200 案): U800C200 も 1 台で失敗・取りこぼし 0。15 万 vs 49 万件でスケール対象合計 ±1.5%、ただし user-timeline-service は投稿のある点で +5〜8 m (C200 で +12%) → 方法節: 各点の前後の投稿数を記録し、user-timeline の残差と投稿数の関係を解析で確かめる (事前登録)。出所 `c200-smoke/compare-states.csv` (`compare_states.py`)。
+  - 2026-12-08 ユーザ「了解」で **C 軸 0/50/100/200 (案 i) に決定** → 方法節の格子は U 0/200/400/800 × C 0/50/100/200 ((0,0) 除く 15 点)。
+  - 2026-12-08 アヌビス最終確認 (本番スクリプト作成前): **条件付きで開始可**。CPU の取り方は cpu-raw.csv からの再計算で cpu.csv 224 行と最大 0.05 m で一致。
+    - [ ] 必須: 解析の事前登録を測る前に日付付きの文書にする (前回の (6) が未対応。主モデル・UC 項・重み・β≈0 のサービス・除外規則)。
+    - [ ] 必須 (本番スクリプト): ラベルに cycle・台数・順番を入れる (k6 ログの上書き防止)、段階ごとの時刻表 CSV (OB の -times.csv 相当、k6 終了時刻も)、Pod 数と期待台数の照合、失敗した点も行を残し status 列に理由、除外規則 (4 分全体で failed>0 または dropped>0)、2 台格子は scale → 2/2 と HPA 0 件を確認してから温める、格子ごとに cpufreq.sh status を保存、各点の前後の投稿数。
+    - [ ] 推奨: 格子ごとに Prometheus の関連系列を query_range で gz に書き出す (Prometheus の最古データが 2026-11-02 = 一度丸ごと消えた実績あり、保持 180 日の設定は保証にならない)、memcached 4 つ全部の stats、points.csv に p50・p99、Pod の再起動回数を点の前後で、格子ごとにイメージ digest と Pod 一覧。
+    - Prometheus に入らず、その場で記録しないと失われるもの: k6 の成功・失敗・遅延、投稿数、memcached の当たり率、索引・redis 設定、周波数固定の設定、各段階の時刻、点の順番。
+    - 2026-12-08 対応 (ユーザ「1はobと同じにしてほしい」「2 … して / obと同じように」): 事前登録 = `~/ダウンロード/DeathStarBench/rendered/rho-sn/PREREG.md` (OB の analyze_rho2.py と同じ手順・除外規則)。必須 1〜8 は本番スクリプト `rho-sn/run_rho.sh` + `write_point.py` + `rho.js` (窓だけの数) に入れた (未実行、構文と記録部分のみ c200-smoke のデータで確認 = cpu.csv と ±0.1 m)。推奨 9〜13 は未対応 (OB と同じ範囲の記録 = 枠・絞り・ノード CPU・周波数・温度・p50/p99 は入れた)。
+    - 方法節: 「解析手順は計測前に固定した (PREREG.md、日付 2026-12-08)」と書く。
+  - 本番手順のスモーク rho-sn-smoke2 (2026-12-08 19:10〜21:53、promq 経由、1 サイクル = 2 台格子→立て直し→1 台格子の 30 点): 全点 status ok・取りこぼし 0・失敗 0・絞り 0%・再起動 0・台数照合すべて ok。1 サイクルだけの参考当てはめで、U で CPU が動くのは nginx-thrift・post-storage-service・user-timeline-service の 3 つだけ (ρ ≈ 0.16〜0.18 / 0.37〜0.38 / 0.57〜0.60、1 台/2 台)。残り 10 サービスは β≈0 で ρ が定まらない → 限界節・結果節: 「13 サービス中 10 は読みを通らず ρ は無限大側 (投稿専用)。ρ の比較が意味を持つのは 3 サービスと、投稿専用どうしの組」。出所 `~/ダウンロード/DeathStarBench/rendered/rho-sn-smoke2/results.csv`・`LAUNCH.md` 結果節。出所スクリプト: その場の当てはめ (未保存) → TODO (本番は PREREG.md の解析スクリプトを作る)。
+  - 本計測 rho-sn1 (2026-12-08 23:10〜12-09 15:29、ユーザ「では本計測を始めてほしい」): 180 点すべて ok、取りこぼし・失敗・絞り・再起動すべて 0、除外 0 件 → 方法節: 「6 サイクル × 2 台数 × 15 点、除外なし」。周波数 1.23〜1.80 GHz (ターボ無し固定)、温度 ≤59℃。出所 `~/ダウンロード/DeathStarBench/rendered/rho-sn1/results.csv`・`LAUNCH.md`。解析 (PREREG.md の手順) は未着手 → TODO。
+  - [ ] アヌビス解析前点検 2026-12-09: 計測は再現可。**ρ=ν/β は 13 中 10 サービスで定義域外** (U だけの点で CPU 0.00 m = 読みの経路外、当てはめの β は交互作用の漏れで ± に振れ ρ が無意味な値を狭い区間で出す)。→ 結果節: 「SN で読みに反応するのは nginx・post-storage・user-timeline の 3 つ、順序 0.17<0.35<0.57 はモデル・範囲によらず不変、絶対値は ±30%」。限界節: U×C 交互作用が全サービスで正 (単一ノード・P/E コア・k6 同居のノード負荷効果を切り分けていない)、ρ は台数で区間が重ならない、多重比較の補正なし、投稿 15〜49 万件・キャッシュが温まる途中の条件。β≈0 群の扱い (印・1/ρ 補助表) は事後の決定として明記する — ユーザ判断待ち。出所 `~/ダウンロード/DeathStarBench/rendered/rho-sn1/LAUNCH.md` 点検節、検算スクリプト未保存 → TODO。
+  - [ ] 解析 2026-12-09 (ユーザ決定「1 いいけど / 2 やって / 3 了解」= 印・g=β/ν 補助表・media-frontend 除外を事後として採用、PREREG.md に追記): ρ 1 台 nginx 0.170 [0.164,0.175]・post-storage 0.353 [0.344,0.363]・user-timeline 0.569 [0.565,0.574] (2 台 0.182/0.357/0.593)、3 組とも区別できる。9 サービスは |g|≤0.017 で「投稿専用」群。→ 方法節: 「β≈0 のサービスは ρ が定義できないため、計測後に g=β/ν を補助に用いた (事後)」。限界節: 投稿専用群どうしの g の差は統計的には区別できる (区間が狭い) が大きさ ≤0.025 で実質差でない、効果量で判断した。出所 `~/ダウンロード/DeathStarBench/rendered/rho-sn1/analysis-rho-sn.txt`・`analysis-rho-sn.csv`、スクリプト `rho-sn/analyze_rho_sn.py`。
+  - [ ] SN の affinity 実測 2026-12-10 (ユーザ「snのアフィニティは求められる？」→「試してみて」、U400C100 × 3 回、1 台、tcpdump で送り手側だけ数える): スケール対象どうしで最も太いのは nginx ↔ user-timeline 719 MB/160 s と post-storage ↔ user-timeline 715 MB で、どちらも ρ が離れた組 (0.17↔0.57、0.35↔0.57)。投稿だけの組 (compose ↔ text 28 MB など、g≈0 で ρ が近い) は 30 倍以上細い。→ 結果節・考察: 「SN でも affinity の大きい組と ρ の近い組は一致しない」(OB の主張「affinity だけでは選べない」と同じ向き)。限界: 基準点 1 つ・1 台・3 回、DB 宛ては対象外。出所 `~/ダウンロード/DeathStarBench/rendered/edge-sn/results-edge-sn.csv`・`LAUNCH.md`、スクリプト `edge-traffic-sn.sh`・`edge_pairs_sn.py`、集計スクリプト未保存 → TODO。
+  - [ ] **分母がほぼ 0 になる問題の対策 (アヌビス判定 2026-12-11、ユーザ「分母がほぼ0になる際の対策はどうする？アヌビスに聞いて」。未採用・ユーザ判断待ち)**。★上の 2 行の記述を訂正する必要あり: (1) 「g の差 ≤0.025 は実質差でない」は誤り — g は U/C (最大 16) を掛けて効くので、実測の需要比の振れ幅 W は経路外どうしで 1.05〜1.28 倍、幅 10% で「同等」は 36 組中 6 組 (1 台)。(2) 経路外 9 サービスの β 区間は 1 台で全て 0 を含まない = 区間の狭さは精度ではなく U×C 交互作用の漏れによる毎回同じ向きの偏り → Fieller 法では「定義不能」を判定できない。(3) PREREG の buy→U・view→C の対応が OB と意味上逆 (全サービスが通る軸 C を分母にするのが OB と同じ形) → OB と形が合うのは g=β_U/ν_C。(4) affinity 対比は「ρ が近い組 = 経路外どうし」しか無いので「呼び出し経路の言い換え」と突かれる → 限界節へ。推奨: 主指標 = 配合範囲 M での需要比の振れ幅 W_st = max ln(D_s/D_t) − min ln(D_s/D_t) (予約枠が消え、必要台数の比の動きそのもの、発散しない)、補助 = 基準配合の読みシェア s=βU*/(βU*+νC*) ∈[0,1] (OB の ρ と単調変換で接続)、構造的ゼロ (片軸だけの点で全点 D<1 m → その係数を 0 に固定)、届かないサービス (media-frontend) は対象外、同等の幅 δ=ln(1.1) (根拠 = HPA 既定 tolerance 0.1、データの外) で 90% 区間による 3 分類 (同等/保留/離れている)。SN の結果は探索的扱い、確認は次の計測前に M・δ・m*・候補ペアを事前登録して前向き検証。開示: PREREG 原文の ρ 表を付録に全部載せる、変更の引き金・日付、対応付けの逆転、OB・SS にも同じ規則を遡って適用。出所: アヌビスの検算 (標準出力のみ、スクリプト未保存 → TODO)。W の 5 組 (text−user 1.052、sgraph−mention 1.284、nginx−pstore 2.091、nginx−utl 5.948、pstore−utl 2.909) はメインで `rho-sn1/results.csv` から再計算して一致を確認。
+  - [ ] **W の弱点と 3 負荷への拡張 (アヌビス判定 2026-12-11、ユーザ「逆にWにすることのデメリットはあるか？…負荷が3つになった時にも対応できる？」。未採用・ユーザ判断待ち)**。弱点 (限界節・方法節へ): (1) M の端の点に支配される — nginx−utl は U=0 の行を外すだけで 5.95→1.53 (メインで再計算一致)、順位も入替、sgraph−mention は 1.284→1.099 で分類が変わる → M・δ・m*・候補ペアを測定前に事前登録、M を 1 段狭めた W を感度分析で併記。(2) max−min は点を足すと増えるだけ → 格子の違う実験・アプリ間で W の値は比べられない (順位のみ)。(3) SN 投稿専用どうしの実測 W はノードの混み具合の成分 (C=200 で U 0→800 に sgraph +19.6% [メインで再計算一致]、構造的ゼロの W は 28 組すべて ≤1.038) → 「W で同等/離れているを分類できる」は掲載不可、W_実測 と W_構造 を並べ差を環境成分と書く。(4) W は損そのものではない (text−user W=1.052 でも水準ずれの損 59% の試算、枠で直せる部分は W に出ない) → 「W は枠を調整した後に残る損を決める量」と条件付きで書き、調整後の予約枠差を 2〜3 組で実測。(5) 外挿は線形モデルの切片 (nginx c=−76 m) で U=0 付近が破綻。(6) ペア量なので束ねは W_B = 組の最大。(7) OB では片負荷点のアイドル 1 m で W が数百倍に発散 (checkout・email) → 片負荷点は M から外し構造的ゼロで扱う。利点: 1 台/2 台でほぼ不変 (nginx−utl 5.948/6.073)、OB の既存結論 (front≈catalog 1.022) と同じ向き。3 負荷: ρ は対応不可 (ベクトルになる)、W は定義可能だが端の問題が悪化、推奨 = 単体のシェアベクトル w_s=(c, β_H H*, β_U U*, ν C*)/D_s(m*) から事前登録した箱 M の頂点 8 点で W_構造 を計算、検証は頂点の実測。計測 14 点 (片負荷 3 + 頂点 8 + 中心 1 + 検証 2) × 6 サイクル × 2 台数 ≈ 15.2 h (4 サイクルなら ≈10.2 h、完全格子 26 点なら ≈28 h)。出所: アヌビスの検算 (標準出力のみ、スクリプト未保存 → TODO)。
+  - [ ] **W の実証実験の設計と結果予測 (アヌビス判定 2026-12-12、ユーザ「各負荷帯におけるWを算出し…台数を計測し、Wの実証実験を行えばいい？…結果がどうなるかを予測しろ」。未実施・ユーザ判断待ち)**。設計の注意: 「負荷帯ごとの W」は定義上 0 (W は範囲の量) → 組の量 W と配合ごとの量 d(m)=|ln(D_s/D_t)(m)−ln(D_s/D_t)(m*)| に分ける。枠は基準配合 U400C100 で r=D/1.5 に適正化して固定、HPA は ContainerResource 70% (現行 SN の sn-hpa-cpu60.yaml は Pod 平均 60% 上限 5 で条件不一致)、投稿専用どうしの同居は全サービスが Thrift 9090 のためポート付け替えが要る。案: 8 組 4 アーム、配合 5 + 読み 0 感度 1、分離 12 / 同居 3 サイクル、約 36〜40 h (縮小版 22〜24 h)。主仮説 = 2 群 (W9≥3 で引きずり ≥50%、≤1.1 で ≤10%、フィッシャー検定)、U400C100 は対照 (引きずり 0 のはず)。affinity 対照: compose−pstore (21.5 MB、損大の予測) と compose−text (28 MB、損 0 の予測)。予測 (静的試算、モデル): 混合の組 (nginx−compose・pstore−compose・utl−htl) は 4/5 配合で引きずり 15〜25%、読みどうし 3 組と投稿専用どうしは 0〜3%、損は 0 か 1 台分に割れる、群内の W 順位と損は無相関の見込み → 実証できるのは「W の大小 (= 経路の違い) が引きずりの有無を分ける」2 群の主張まで。枠を適正化しないと W≈1.03 でも損 61%、Pod 平均 HPA では損が消える (試算)。OB 事後検証: mix-cpu5 から出した W (対数) と pdist-k3 の引きずり回数で順位相関 0.88 (反例 checkout+shipping=両方 1 台張り付き、front+currency=片負荷点 b100v0 で引きずり) = 予備的。査読の痛点: 「経路図の言い換え」(SN では反論不能)、「整数の丸めと θ のつまみ」、「1 ノード・コンテナ別 HPA 限定」。出所: アヌビスの試算 (スクリプト未保存 → TODO。スクラッチに sim.py があるが band() は古い版)。
+  - [ ] **シェア s (基準配合での負荷別 CPU の割合) を ρ の代わりに使う案 (アヌビス精査 2026-12-14、ユーザ「sを使う方法について精査してもらってほしい」。未採用・ユーザ判断待ち)**。定義 s=β·L1*/(β·L1*+ν·L2*) = ρx/(1+ρx) (単調変換)。掲載可: OB の並び順は ρ と同じ (10 サービス再計算一致)、アプリ間で s の大きさは比べられない。要修正/不可: (1) 発散は消えるが、SN 投稿専用は真値 0 なのに s=0.02〜0.06 や負 → 構造的ゼロ必須 (SN 一覧に unique-id 0.049 を足すこと)。(2) 区間 ±0.002 に対し推定法 (係数版 / 差分版 / 切片込み) で 0.01〜0.04 動く = ρ と同じ「偏りで区間が狭い」問題が残る → 推定法による幅を併記。(3) ★前回の説明「Δs = 需要比の弾性」は切片 c=0 のときだけ成立 (訂正)、c は OB front 1 台 116 / 2 台 65 m、SN nginx −76 m でアイドルではない。(4) OB pdist-k3 11 組の引きずり回数との順位相関は Δs・Δρ・W すべて 0.888、経路 2 値ルールでも 0.886 = s (や W) の連続量としての優位は未検証。配合セル単位では d(m) が順位相関 0.82・AUC 0.96。(5) HPA tolerance 10% から Δs のしきい値は導けない (整数台数の切替)。(6) m* 依存: SN nginx−utl は今の m* で Δs が最大の 1/3.5。(7) OB front+catalog の Δs 0.005 は rate() 版 CSV では符号が逆 = 実質ゼロ。推奨: 主 = W (事前登録した範囲、構造的ゼロ、実測ベース)、s は図の横軸などの補助ラベル。開示: 「FOSE は ρ、s は m* 固定での ρ の単調変換、損の判定は W に移した」。査読の痛点: 「経路の 2 値分類と同じ相関」(反論不能)。出所: アヌビスの検算 (標準出力のみ、スクリプト未保存 → TODO)。OB は `km2/experiments/rightsizing/analysis-rho5-work/mc5raw.csv`、SN は `rho-sn1/results.csv`。
+  - [ ] **SN の U・C の呼び出し経路をコードで確認 (2026-12-14、ユーザ「コードを読んで確かめた？…どんな手段を使ってもいいので確かめて」)**。それまでは CPU の実測 (`hu-split/load-matrix.csv`) だけで決めていた。→ 方法節: 「経路はソース (k6 が叩く wrk2-api の Lua と C++ ハンドラ) で確認し、CPU 実測 (片負荷点で 0.00 m) と tcpdump のエッジ (edge-sn) とも一致」。U: k6 `rho-sn/rho.js:77` GET /wrk2-api/user-timeline/read → `nginx-web-server/lua-scripts/wrk2-api/user-timeline/read.lua:81` ReadUserTimeline → `src/UserTimelineService/UserTimelineHandler.h` ReadUserTimeline が呼ぶ RPC は PostStorage ReadPosts だけ (他は redis・mongodb)。C: `rho.js:73` POST /wrk2-api/post/compose → `wrk2-api/post/compose.lua:49` ComposePost → `src/ComposePostService/ComposePostHandler.h` の RPC は ComposeCreatorWithUserId (user)・ComposeText (text)・ComposeUniqueId・ComposeMedia・StorePost (post-storage)・WriteUserTimeline・WriteHomeTimeline 各 1 回、Text → ComposeUrls (url-shorten)・ComposeUserMentions、WriteHomeTimeline → GetFollowers (social-graph)。Lua は実機の init コンテナが使う fork (`rendered/dsb-fork-0d49cb4d37`) とローカル clone で diff なしを確認。限界: C++ は実機ではイメージ `deathstarbench/social-network-microservices:latest` で、ソースと同じ版かは未確認 (実測 CPU とエッジで裏付け)。
+
+### 9.34 3 つ目 (SN の次) のアプリを選ぶ基準と、候補の評価 (方法節・実験環境・限界・査読への備え、2026-12-09 追加。詳細・根拠は §14)
+- [ ] **実験環境 / 限界**: 「ρ=ν/β が定義できるのは A も B も通るサービス (β>0 かつ ν>0) だけ。SN は読みが 3 サービスしか通らず 3 つ、HR (DSB) は操作の対ごとに共有が 2〜3 サービス。アプリの選定は『A・B の両方が通るサービスの数』を第一基準にした」。根拠: §14.2 のソース確認 (HR の `frontend/server.go`、SN は §9.33)。bib: `gan2019dsb` (DSB の出典、★abstract 以上は §6 で確認済み)。
+- [ ] **実験環境 (TT を選ぶ場合)**: 『Train-Ticket を A = 切符検索、B = 予約で使う。ソースの呼び出し参照では検索の 9 サービスはすべて予約も通る』。bib: `zhou2021trainticket` (**書誌のみ。本文未読 = 引用前に読むこと**)。限界に: 『41 サービスがほぼ全て Java (起動 CPU、§9.16)、予約で注文 DB が増える (状態依存、SN の A1 と同型)、宛先がコードに直書きで同居にはイメージを作り直す』。
+- [ ] **査読で突かれうる点 1 (『アプリを後付けで選んだのでは』)**: 答え = 選定基準 (A・B が共通に通るサービスの数) を**測る前に**文書化し、候補ごとにソースから数えた表 (§14.1・§14.2) を付録に付ける。ただし数えたのは**静的な呼び出し参照**で、実行時の割合ではない (限界として明記)。
+- [ ] **査読で突かれうる点 2 (『ダミーアプリ (µBench) で ρ を設計したら循環』)**: µBench を使う場合は『仮説のメカニズムの確認』に限り、実アプリの主張には使わない、と書く。bib: `detti2023mubench` (**書誌のみ、本文未読**)。
+- [ ] **訂正 (§13.0 の推薦)**: 2026-11-10 の「HR を第 1 候補、TT は非推奨」は、**A も B も通るサービス数という基準では HR は 2〜3 サービスで不利、TT が約 9 で最良**に改まった (§14.0)。論文に書く際は §13.0 でなく §14 を参照する。
+- [ ] 空白の限定: 「複数操作が共に多数のサービスを通る OSS が TT・OB 系・OTel Demo 以外に見つからなかった」は WebSearch 5 回と GitHub の一覧確認のみ (Scholar・IEEE・ACM DL は未検索)。
+
+
+### 9.35 Train-Ticket を使う場合の方法節・限界・査読への備え (2026-12-10 追加。詳細・根拠は §14.8。ソース精読のみ、実機未確認)
+- [ ] **実験環境 (方法節)**: 「A = 切符検索 (`POST /api/v1/travelservice/trips/left`)、B = 予約 (`POST /api/v1/preserveservice/preserve`、保険・食事・託送なし)。ソースの呼び出し参照では両方を通るのは travel・basic・station・train・route・price・seat・order・config の 9 サービス。検索は basic を 1 回 (まとめ呼び)、seat を『条件に合う列車 m 本 × 2 回』呼ぶ (`TravelServiceImpl.java:204-216,414-`、`BasicServiceImpl.java:124-321`)。m は検索の駅名の組で決まる (既定データで 1〜3)」。bib: `zhou2021trainticket` (**書誌のみ、本文未読**)。リポジトリ・版: `FudanSELab/train-ticket` v1.0.0 (2022-08-09)、イメージ `codewisdom/ts-*:1.0.0/1.0.1`。**版とイメージのタグは実験時に固定して記録する** (issue #287)。
+- [ ] **方法節 (負荷)**: 「公式の負荷スクリプトは無い。別リポジトリの auto-query (2022-05 最終) は検索に `startingPlace` を送るが、現行 `TripInfo` のフィールドは `startPlace` で食い違う (`TripInfo.java:19`)。k6 は `startPlace`・`endPlace`・`departureTime` (yyyy-MM-dd、今日以降) を送る。ログインは 1 回、JWT の有効期限は 1 時間 (`JWTProvider.java:22`)」。
+- [ ] **限界 (状態依存)**: 「予約で `orders` 表が増え、索引が無いので検索 (seat→order) と予約 (security・create) の CPU が注文件数に比例して増える (`Order.java`、`OrderServiceImpl.java:55`)。A の 1 回あたり CPU β が走行中にドリフトする。対策 (日付・アカウントの分散、削除、DB 初期化) の効果は未検証」。SN の A1 と同型。
+- [ ] **限界 (サービス間の宛先)**: 「宛先は K8s の Service でなく Nacos の登録簿 (`@LoadBalanced` RestTemplate)。readiness は経路に効かず、HPA の増台直後の Pod にも即リクエストが届く [推測]。同居はコード・イメージの改造が要る (OB・SS は環境変数で済んだ)」。
+- [ ] **限界 (資源)**: 「46 アプリ Pod + 基盤 10 Pod、requests 合計約 7 コア・約 19 GiB (`deploy.yaml.sample`、チャートの values から計算)。全アプリの requests が 100m/300Mi で、起動時 CPU バーストに HPA が反応しうる (§9.16 と同型)」。MySQL は既定で 3 レプリカ ×2 クラスタ = DB 複製の CPU がノードに乗る → 方法節に `replicaCount` の値を書く。
+- [ ] **査読で突かれうる点 1 (『回数比を ρ の根拠にしたのでは』)**: 答え = 回数比は ρ の**見込み**にすぎず、ρ は 1 回の重さを含む。選定の根拠は「両方が通るサービスの数」であって ρ の値ではない。ρ の分布は実測で出す。
+- [ ] **査読で突かれうる点 2 (『m を振って ρ を作るのは恣意的』)**: 答え = m (条件に合う列車数) はユーザの入力で決まる自然な変動要因 (駅の組によって結果の本数が違う)。検索入力の組を固定して事前に記録する。ただし『ρ の差を人為的に作る』設計であることは限界に書く。
+- [ ] **訂正**: §14.2(a) の「検索は条件に合う全列車について basic を繰り返す」は誤り (basic は 1 回。繰り返すのは seat)。§9.34 の TT の記述 (『検索の 9 サービスはすべて予約も通る』) は確認できた。
+- [ ] 空白・確認範囲の限定: ソース精読 (GitHub raw、master) のみで**実機未確認**。`zhou2021trainticket` の本文は未読。issue は一覧と 5 件のみ。
+
 ## 10. 負荷の配合 (workload mix) と強度を、測定点としてどう決めるか (2026-10-19)
 
 背景 (初学者向けの補足つき): 本研究は各サービスの CPU 使用量 D を **D = c + β·buy + ν·view** という直線で当てはめ、ρ = ν/β を出す。buy・view は『1 秒あたりの周回数』、
@@ -1054,6 +1128,11 @@ Sock Shop (SS) は 1 周の重さが違い (購入が重く閲覧が軽い)、No
   その後 (10/19 夜) 一度「ある程度限界を測る」方針にし、OB の粗い測定を 1 回行った (`km2/experiments/rightsizing/results-limit-coarse.csv`: 購入 200 まで通過・250 は email 絞り 14% で失敗、閲覧 800 まで通過・1000 で取りこぼし 7.4%)。
   **2026-10-20 ユーザ決定: 限界に対する割合で配合を決める話は「なかったことにする」**。論文には書かない。OB の粗い測定データは使わず保管のみ。SS は「どれくらいの負荷に耐えるか」を前回 (b24v120) より強い負荷で素朴に確かめ、その結果で格子を決める。
   **2026-10-20 (同日・再転換) ユーザ決定: 限界 = 計測窓の取りこぼしが 1% を超える手前の段、と定義する。さらに buy と view を 1 つの「負荷」指標にまとめる必要がある**。SS の耐久試験 (b100 / v400 / b40v200 まで取りこぼし ≤1%) では限界に届かなかったので、段を伸ばした追加測定が要る。1 つの指標のまとめ方は未決 (案: 各負荷を「その負荷だけのときの限界」で割って足した和)。
+- [ ] **µBench の活用可否 (アヌビス 2026-12-10、ユーザ「このアプリを活用できるか、アヌビスに精査してもらって」。ソース精読のみ・未実測・TPDS 本文未読)**: (a) 実アプリの代わりに ρ の証拠 = **不可** (循環)。(b) 仕組みの確認 (ρ の差を連続に動かし損の境目を探す) = 要修正、(c) 実アプリの補助 = 要修正 (最も筋がよい)。方法節に書く条件: ① ρ は設計値でなく OB と同じ格子で実測し直す、② 損の予測を同居実験の前に事前登録、③ 配合をトレース駆動 (同梱 Alibaba 由来、issue #25 に注意) にすると循環批判が弱まる。限界節: 1 回あたり CPU は合成、softirq は HTTP/1.1 テキストで OB (gRPC) と同じ尺度で論じない。
+  - 使う前の必須改造 (Claude がソースで一部確認): 種類ごとの内部処理の重さは最初の 1 回の引数で固定される (`ServiceCell/InternalServiceExecutor.py` 78-81、`CellController-mp.py` 124 のキー名の食い違い) → 重さはサービス固定・ρ は呼び出しの配合だけで作る / 待ち受けポート 8080 直書き (`CellController-mp.py` 284) → 同居には起動時の書き換えか改造ファイルのマウント / 共有 requests.Session の keep-alive で Pod 偏り (OB の GRPC_LB=1 相当が要る) / readiness probe 無し・grace 3 s / PN=1・TN=4 既定で GIL とスレッド数の天井 (PN≥2・TN≥32) / Loader 既定の sleep_stress 10 ms / ゲートウェイ経由の `?bid=` は壊れる疑い (未確認) / イメージ latest タグ (digest で固定)。gRPC モードは不可。compute_pi は桁数の約 2 乗 (400 桁 ≈ 9.6 ms、アヌビスの手元計測、scratchpad/scripts/pi.py 未保存 → TODO)。
+  - 総合: 修士論文・研究会は「仕組みの確認」章として可、国内査読付きは補助のみ、国際会議は実アプリ 2 つ以上が柱で µBench は補助。設計案 = 入口 s0 → 互いに呼ばない葉 6 つ (重さ同じ)、呼び出し確率の比で設計 ρ を 0.25〜3 の 6 段 (15 組)、affinity × ρ の 2×2 も可。
+  - ライセンス: BSD 4-Clause (宣伝条項 → 謝辞に "This product includes software developed by University of Rome Tor Vergata and its contributors")。bib `detti2023mubench` (本文未読)。
+- [ ] **★新規性の確認 (要精読、2026-12-10)**: INFOCOM 2026「MCOP: A Multiple Containers in One Pod Placement Strategy towards Application Completion Time Minimization」が µBench を引用 (Semantic Scholar の被引用一覧、アヌビスは題名のみ)。1 Pod 複数コンテナの配置で本研究と題名が直接重なる → related-work 担当で精読し、HPA の台数粒度・ρ との差分を整理する。bib 未登録。
 ### 10.0 結論
 
 - **衝突 (既出) は無い。** これは新規性の問いではなく『方法の正当化』の調査。読んだ範囲では、**『別のアプリの間で配合や周/秒を数値でそろえる』慣行は見つからなかった**。
@@ -1072,7 +1151,7 @@ Sock Shop (SS) は 1 周の重さが違い (購入が重く閲覧が軽い)、No
 | A. 標準ミックス (固定比) | 業界標準の配合をそのまま使う | TPC-W (browsing 95/5・shopping 80/20・ordering 50/50 の 3 種。ordering 側が購入系の割合) | 3 配合 × 利用者数。購入系の割合が 5% / 20% / 50% | 要約のみ (仕様書本体 tpcw-d55.doc は未取得。検索要約と `singh2010mixaware` ★・`gias2019atom` ★ の記述で一致を確認) |
 | A | 〃 (Sock Shop で TPC-W 風) | Gias, Casale, Woodside, ATOM, ICDCS 2019 (`gias2019atom`) | Sock Shop の Home/Catalog/Carts = 63/32/5 (browsing)、54/26/20 (shopping)、33/17/50 (ordering)。利用者 1000/2000/3000、思考時間 7 s。『TPC-W で提案された配合に似せた』と本文に明記。検証用の負荷は『軽・普通・重』になるよう配合と利用者数を選んだ | ★ (Imperial Spiral の PDF) |
 | A | アプリ付属の固定比 | DeathStarBench socialNetwork の `mixed-workload.lua` (`dsbsocialnet`) | read-home 0.60 / read-user 0.30 / compose 0.10 をコードに固定。**比の根拠は README に無い** | ★ (ソースを curl) |
-| A | 学習と試験で比を変える | Sinan, ASPLOS 2021 (`zhang2021sinan`) | 学習 = Compose:ReadHome:ReadUser = 5:80:15、試験 = 10:80:10 / 1:90:9 / 5:70:25 (『SNS の利用シーンを代表する』と主張。出典 [42] は未確認) | ★ (arXiv 2105.13424) |
+| A | 学習と試験で比を変える | Sinan, ASPLOS 2021 (`zhang2021sinan`) | 学習 = Compose:ReadHome:ReadUser = 5:80:15、試験 = 10:80:10 / 1:90:9 / 5:70:25 (原文 "The ratios are representative of different social media engagement scenarios [42]" (§5.5 Scalability の配合を変える段落、W0〜W3)。**2026-12-05 確認: [42] は Rossi & Ahmed『The network data repository with interactive graph analytics and visualization』AAAI 2015 = Reed98 の社会グラフの入手元 (本文 §2 でも Reed98 の出典として同じ [42])。利用比率の統計ではないので、比の根拠としては弱い**。**12/06 原典で確認 (★ ryanrossi.com/papers/aaai15-nr.pdf、AAAI-15 Demonstrations Track、2 頁)**: 中身はデータ置き場 (500 超のグラフ) とブラウザ上の可視化・解析機能の紹介だけ。Reed98・Facebook・Twitter・投稿・閲覧・比率の語は本文に 0 件。Reed98 の頁 (networkrepository.com/socfb-Reed98.php) = Facebook の友人関係、962 人・1.88 万本・平均次数 39、元データの出典として Traud, Mucha, Porter『Social structure of Facebook networks』Physica A 391(16), 2012 を挙げる。利用者の行動は Kwak ほか WWW 2010『What is Twitter…』[31] に従うと別に書くが、[31] と比の対応は書かれていない。[31] は未読。2 つの引用は別の場所: §2.2.2 (アプリの説明) で「Reed98 [42] でユーザ DB を作る / 利用者の行動は [31] の Twitter 利用者に従う / 投稿の長さは [29] の Twitter の分布」、§5.5 で比の根拠に [42]。比の文が [42] なのは、[31] の取り違えの可能性がある (推測、確認手段なし)。査読対策: 「先行研究の比も実データの根拠を示していない」と書くなら、この 2 か所を正確に引く) | ★ (arXiv 2105.13424) |
 | A | 利用者型の比 (Sock Shop) | PPTAM 系 `avritzer2020`、`camilli2022` | visitor 40 / buyer 30 / order visitor 30 | §7 ★ (由来の WESSBAS は未読) |
 | B. 実トレース・自然な変動 | 実運用トレースの配合変動をそのまま使う | Stewart, Kelly, Zhang, EuroSys 2007 (`stewart2007nonstat`) | 本研究の目的には孫引きのみ: 『実運用の自然な配合の多様性があれば共線性は起きにくい』(`kalbasi2010thesis` ★ の 2.2 節の記述) | 書誌のみ + 孫引き ★ |
 | B | 配合の変化を検出して容量を決める | Singh, Sharma, Cecchet, Shenoy, ICAC 2010 (`singh2010mixaware`) | 例: 短い要求 1 ms / 長い要求 90 ms で、100 req/s のまま配合を 90:10 → 10:90 に変えると処理時間が 990 ms/s → 3610 ms/s (約 4 倍) になる (冒頭の Example 1)。**要求率が同じでも配合で必要容量が変わる**。TPC-W の 3 配合で評価 | ★ (UMass 技術報告版) |
@@ -2301,3 +2380,313 @@ youngmin-kaist/DeathStarBench の PR #1 "hotelReservation: benchmark patch set (
 3. **Shetty の Fig. 3c (図)** — 25% 段階負荷の収束時間。図の数値を読めば (A) の例になる。
 4. **Henning & Hasselbring ESE 2022 (DOI 10.1007/s10664-022-10162-1)** — 「ウォームアップ長と 3 回反復」の統計的根拠 (方法節の正当化に直結)。
 5. **Electronics 2024 (`pozdniakova2024slahpa`)** — 本文未読。HPA 閾値を変えた評価の可能性があるが、要約のみ。
+
+
+## 14. SN の次に ρ を測るアプリの選定 — 「複数の操作がそれぞれ多くのサービスを通り、1 回あたりの CPU がサービスごとに違う」アプリ (2026-12-09)
+
+**依頼 (メインエージェント経由、ユーザの SN 結果を受けて)**: SN は読み (user-timeline) が nginx・user-timeline・post-storage の 3 つしか通らず、残り 9〜10 サービスは β=0 で ρ が定義できない (§9.33)。ρ が有限で互いに違うサービスが多数あり、「近い組・遠い組」を複数作れるアプリを探す。
+**方法**: GitHub API・raw で各リポジトリのソース (最終 push・ライセンス・ツリー・サービスの呼び出しコード・負荷スクリプト) を 2026-12-09 に直接取得。論文は Crossref で書誌確認のみ (本文は読んでいない)。クラスタには触っていない。
+**範囲の限定**: 候補は §13 の 19 本の標本と私の既知の OSS 一覧から選んだ。系統的サーベイではない。WebSearch は 4 回 (下の 14.6)。
+**確認度の記号**: [原典] = 2026-12-09 に GitHub のソースを取得して確認 / [推測] = 私の推測 / ★本文 = 論文本文まで読んだ (今回は 0 本)。
+**用語の補足 (初学者向け)**: ρ = ν/β は「操作 B が 1 回増えたときの CPU 増 ÷ 操作 A が 1 回増えたときの CPU 増」。あるサービスが A でしか呼ばれないと ν=0、B でしか呼ばれないと β=0 で、β=0 だと ρ は割り算できず**定義できない**。だから「**A も B も呼ぶサービスの数**」が、そのまま ρ が測れるサービスの数になる。
+
+### 14.0 結論
+
+> **2026-12-10 追記 (TT をソース精読した結果。詳細は §14.8)**: 本節の「検索が条件に合う多数の列車それぞれに basic・seat を呼ぶ」は**誤り**。現行 master の `trips/left` は basic を 1 回 (まとめ呼び)、seat だけを「条件に合う列車 m 本 × 2 回」呼ぶ (§14.8.0 の訂正 1・2)。「検索 × 予約で共有 9 サービス」は確認できた。§14.2(a) の `TravelServiceImpl.query` は死んだコード。
+
+1. **衝突はない** (これは新規性の判定ではなく、アプリ選定の調査)。
+2. **推薦 (ρ が有限なサービスの数の見込み順)**:
+   - **第 1 候補: Train-Ticket (TT)、操作 A = 切符検索 (`trips/left`)、B = 予約 (`preserve`)** — ソースの呼び出し参照を静的に数えると、**検索が通る 9 サービス (travel・basic・price・route・station・train・seat・config・order) は全部、予約も通る** (予約は travel を呼ぶ [原典])。→ **ρ が有限なサービスが 9 つ前後** (SN は 3)、組は 9C2 = 36。予約だけが通る約 11 サービス (security・contacts・assurance・user・auth・food・consign ほか) は β=0 側 (「予約専用」群)。**1 回あたりの比 (予約÷検索) は、検索が「条件に合う多数の列車それぞれに basic・seat を呼ぶ」のに対し予約は「1 本の列車の詳細を 1 回呼ぶ」ので、サービスごとにばらつく見込み** [推測。実測が要る]。**弱点が大きい**: 41 サービスがほぼ全て Java (起動時 CPU の暴走、§12)、メモリ (要求 300Mi × 41 ≈ 12 GB [原典 deploy.yaml.sample]、1 台に載るかは未確認)、**宛先がコードに `http://ts-xxx-service` と直書き** (22+3 クラスで確認 [原典]) → 同居にはイメージの作り直しが要る、公式の負荷スクリプトはメインのリポジトリに無い (別リポジトリの Python スクリプトが 2022 年で更新停止)、予約で注文 DB が増えるので seat (空席計算が order を呼ぶ [原典 seat→order]) の CPU が蓄積件数に依存しうる (SN の A1 と同型。[推測])。
+   - **第 2 候補: OpenTelemetry Demo、操作 A = 閲覧 (`/api/products`・`recommendations`・`data`〔広告〕)、B = 購入 (`/api/checkout`)** — OB と同型で扱いやすい (宛先は `*_ADDR` 環境変数、Apache-2.0、最終 push 2026-12-09 = 最も活発 [原典])。**ρ が有限なサービスの見込みは OB と同じくらい** (frontend・product-catalog・currency・cart と、recommendation 経由の product-catalog。checkout を通るのは checkout→cart・product-catalog・currency・shipping(→quote)・payment・email・Kafka) [原典: `checkout/main.go` の呼び先、`frontend/gateways/`]。**OB の言語違いの再実装に近く、「3 つ目の別構造のアプリ」にはならない**ので、一般性の主張は弱い。ただし安全に測れる。
+   - **第 3 候補 (制御実験として): µBench** — サービスの呼び出しグラフと 1 回あたりの CPU (`compute_pi` の桁数範囲) を**自分で設計できる**。ρ を意図どおりにばらけさせられる。弱点: ダミーアプリで「ρ が違う相手は同居すると損」を**設計した ρ で確かめる**ことになり、実アプリの証拠にならない (循環)。メカニズムの確認用。
+3. **昇格・降格の理由 (§13.0 の推薦を改める)**: §13.0 は『HR を第 1 候補、TT は非推奨 (重い)』としていた。しかし今回の基準 (A も B も通るサービスの数) で呼び出しを数えると **HR は 2〜3 サービスしか共有せず (下記)、SN とほぼ同じ問題**。TT は重いが、この基準では**唯一、共有サービスが 9 つ前後ある**。HR を第 1 とした §13.0 の判断は、反応の「向き」を見込みで置いていた (§13.5 に『実測が要る』と明記) ので、本節でソースから数えて**訂正する**。
+4. **ρ が有限で異なるサービスの数と、近い組・遠い組の見込み (推測。実測で確かめるまで確定しない)**: TT 約 9 (36 組。うち近い組・遠い組が各数組以上作れる見込みだが、ρ の分布が 2 群に固まるかは実測次第)／OTel Demo 約 4〜6 (OB 並み)／µBench は設計次第 (任意)／HR 2〜3／TeaStore 約 4／SN 3。
+
+### 14.1 候補ごとの表
+
+凡例: A・B = 操作の種類。「共有」= A も B も通る (ρ が有限になりうる) サービス。呼び出しは**ソース中の静的な参照**であって、実行時に通る回数や割合ではない。
+
+| 候補 | サービス数 (言語) | K8s マニフェスト | HPA 可 | 操作の種類 | 共有サービス数 (ρ が測れる見込み) | 同居の改造 | 負荷スクリプト | 懸念 | 研究での利用 (bib key) | 判定 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| **Train-Ticket** | 41 ディレクトリ (README)、リポジトリの `ts-*` 47。**Java が 42/47** [原典 §13.3] | あり (`deployment/kubernetes-manifests/quickstart-k8s/`、`make deploy`、Nacos・MySQL・RabbitMQ 同梱)。requests 100m/300Mi、limits 500m/2000Mi [原典] | 可 (Deployment、1 レプリカ既定) | 検索・予約・ログイン・支払・取消・再予約ほか多数 [原典 呼び出しグラフ] | **約 9 (検索 × 予約)** | **× コードに直書き** `"http://" + serviceName` (25 クラス)。イメージ作り直し | **本体には無い**。別リポジトリ train-ticket-auto-query (Python、2022-08 更新停止、`query_and_preserve` シナリオ) [原典 README] | JVM 41 個、メモリ、起動 CPU (§12)、予約で DB 蓄積 | `zhou2021trainticket` (出典)、HPA 論文 6 本 (§13.2: COLA・FIRM・Autothrottle・PEMA・PBScaler・DeepScaler。`sachidananda2022cola`、`qiu2020firm`、`wang2024autothrottle`、`hossen2022`、`xie2024pbscaler`、`meng2023deepscaler`、`tang2026morphis`) | **第 1 候補 (共有数の点で)。負荷と改造が重い** |
+| **OTel Demo** | `src/` に約 15 (多言語、JVM 系 3、§13.3) + 観測基盤 | Helm・`kubernetes/` 生成物 | 可 (DB 相当は Kafka・PostgreSQL・OpenSearch) | 閲覧 (products・recommendations・data・currency)、カート、購入 (checkout)、配送見積 [原典 `frontend/pages/api/`] | OB 並み (約 4〜6、[推測]) | ◎ `*_ADDR` 環境変数 [原典 §13.3] | Locust (重み付き 1 クラス) [原典] | 観測基盤が重い、HPA 論文での先行例なし (§13.6)、OB と同型 | `otel2026demo` | **第 2 候補** (安全) |
+| **µBench** | 設計次第 (Python Flask の汎用 service-cell) | あり (生成器が YAML を出力。`Add-on/HPA/create-hpa.py`) [原典 README] | 可 [原典] | 各サービスが入口 (`/s0`、`/s1`…) になれる。トレース駆動 (POST でサービス列を指定) もある [原典 Manual.md] | 設計次第 | ○ 宛先は workmodel.json (環境変数ではなく生成物) [原典。同居できるかは未確認] | Runner、JMeter [原典] | **ダミー**なので実アプリの証拠にならない。ライセンスは BSD 4-Clause (GitHub 表示は NOASSERTION だが LICENSE ファイルで確認 2026-12-10、宣伝条項あり) | `detti2023mubench` | **第 3 候補 (制御実験)** |
+| Hotel Reservation (DSB) | 10 (Go、gRPC) | あり (`hotelReservation/kubernetes/`、Helm) | 可 | search・recommend・user・reserve ほか (+ review・restaurants・museums・cinema の HTTP 入口) [原典] | **2〜3** (下の行列) | △ Consul 経由 (§13.3) | wrk2 の `mixed-workload_type_1.lua` 1 本のみ [原典] | 共有が少なく SN と同じ | `gan2019dsb`、HPA 論文 5 本 (§13.8) | 降格 (共有が少ない) |
+| Media (DSB) | 約 13 の Thrift サービス (C++) [原典 `src/`] | Helm あり | 可 | **HTTP の入口は書き込み系のみ** (`/wrk2-api/review/compose`、`user/register`、`movie/register`、`movie-info/write` など)。**読み (page) は nginx の設定に無い** [原典 `nginx.conf` の location 6 つ、`lua-scripts/wrk2-api/`] | 実質 0 (HTTP で 2 操作を作れない) | △ Thrift | wrk2 の `compose-review.lua` のみ [原典] | **HTTP から読みを叩けない**。SN より悪い | `gan2019dsb` | **不可** |
+| TeaStore | 5 + registry + MariaDB (全て Java) | あり | 可 | browse / buy の 2 プロファイル [原典 `examples/httploadgenerator/`] | 約 4 (webui・persistence・image・recommender。buy だけ auth を呼ぶ [原典 `LoadBalancedStoreOperations` が `Service.AUTH` を呼ぶ]) | × ポート 8080 固定・registry 経由 (§13.3) | Lua 2 本、JMeter、Locust [原典] | サービスが 5 つしかなく webui が支配的 | `kistowski2018teastore`、Goli (§13.1) | 3 つ目には不足 |
+| Robot Shop | 約 8 アプリサービス (Node・Java・Python・Go・PHP) + 4 DB [原典 README] | あり (Helm) | 可 | ログイン・カタログ・評価・カート・配送・支払 [原典 `load-gen/robot-shop.py`] | 不明 (未精査。サービス数が少ない) | 不明 | Locust 1 クラス [原典] | **アーカイブ済み** (GitHub archived、最終 push 2026-05-14)、Instana 前提の記述 | HPA 論文では動機図のみ (§13.1 GRAF) | 優先度低 |
+| Bank of Anthos | 6 (Python・Java) + Postgres 2 | あり | 可 | 残高・履歴・送金・入金・ログイン | 少 (6 サービス) [推測。呼び出しは未精査] | 未確認 | Locust | サービス数が少ない | — | 優先度低。**呼び出しグラフは未確認** |
+| PetClinic microservices | api-gateway・customers・vets・visits・genai + 補助 (config・discovery・admin) [原典 ツリー] | あり (`charts/`) | 可 | 飼い主・ペット・獣医・予約 | 少 (業務サービス 4) | △ Spring Cloud | JMeter 1 本 [原典 `petclinic_test_plan.jmx`] | サービス数が少ない。Java | — | 優先度低 |
+| Acme Air | メインのリポジトリは `acmeair-webapp` (単一アプリ) 中心 [原典 contents]。マイクロサービス版は別リポジトリ (**未確認**) | 未確認 | — | — | — | — | — | 最終 push 2024-03 | §13.1 では Buzato の関連研究のみ | 未評価 |
+| eShop / eShopOnContainers | .NET。eShopOnContainers はアーカイブ済み (2023-11)。eShop は Aspire 前提 (K8s マニフェストは標準では無い。[推測]) | 弱い | — | — | — | — | — | Aspire | — | 優先度低 |
+| PiggyMetrics | Spring (最終 push 2024-05) | docker-compose 中心 [推測] | — | — | 少 | — | — | 古い、サービス数が少ない | — | 優先度低 |
+| Bookinfo | 4 | あり | 可 | 実質 1 種 | 少 | ○ | — | §13.5 のとおり | `sachidananda2022cola`、`meng2023deepscaler` | 不可 |
+| µSuite | 4 つの OLDI サービス (HDSearch・Router・Set Algebra・Recommend、C++/gRPC) | **未確認** (K8s 向けではない [推測]) | — | 各ベンチマークが別アプリ = 操作が 1 種 | 0 | — | 付属 | 各サービスが 1 つの操作で、共有して通る複数操作という構造ではない | `sriraman2018usuite` (abstract のみ) | 不可 |
+| tracebench (rpcstack) | Alibaba のトレースから gRPC サービス群を生成 (Rust) [原典 README] | あり (kind 用) | — | 入口 `tb-user-<graph>-1` ごと | 設計次第 | — | Poisson の開ループ生成器付き [原典] | 個人リポジトリ (スター 0、ライセンス表記なし)、レイテンシを busy-spin で模擬 | — | 引用不可 (論文なし) |
+| SN / Sock Shop / OB (使用済み) | — | — | — | — | SN 3 / OB・SS は既存実験 | — | — | — | §13 | 比較用 |
+
+### 14.2 呼び出しグラフの行列 (ソースから、静的)
+
+**(a) Train-Ticket** — 方法: 41 個の `*ServiceImpl.java` を raw 取得し (`ts-*` ディレクトリごと)、`ts-xxx-service` の文字列参照を拾って「X → Y」表にした (自分自身は除く)。生成した表を 2026-12-09 に確認 (作業ファイルはスクラッチのみで、リポジトリには置いていない)。主な行 (X → 呼び先):
+- travel → basic, route, seat, train / travel2 → basic, route, seat, train
+- basic → price, route, station, train
+- seat → config, order, order-other / order → station / security → order, order-other
+- preserve → assurance, basic, consign, contacts (コード上の綴りは `contacservice`)、food, order, seat, security, station, travel, user
+- food → station-food, train-food, travel / consign → consign-price / user → auth / auth → verification-code
+- cancel → inside-payment, notification, order, order-other, user / inside-payment → order, order-other, payment
+- rebook → inside-payment, order, order-other, route, seat, train, travel, travel2
+- travel-plan → route-plan, seat, train, travel, travel2
+
+| 操作 | 通るサービス (ゲートウェイ・UI を除く) | 数 |
+|---|---|---|
+| A: 切符検索 (travel の `query`。`/api/v1/travelservice/trips/left` の想定 [推測: パスは controller を未確認]) | travel, basic, price, route, station, train, seat, config, order | 9 |
+| B: 予約 (`/api/v1/preserveservice/preserve` [原典 PreserveController.java]) | preserve, security, contacts, user, auth, assurance, food, station-food, train-food, consign, consign-price, **+ A の 9 つ (preserve→travel, basic, seat, station, order …)** | 約 20 |
+| 共有 (A ∩ B) | travel, basic, route, train, seat, station, order ほか (price, config は basic・seat の下) | **約 9** |
+| B だけ | preserve, security, contacts, user, auth, assurance, food, station-food, train-food, consign, consign-price | 約 11 (β=0 側) |
+| A だけ | (なし) | 0 |
+
+注意: (i) 静的参照で、**実行時に呼ぶ回数・条件分岐は不明**。ρ の差が出る根拠は『検索は条件に合う全列車について basic・seat を繰り返し呼ぶ、予約は 1 本の詳細を 1 回呼ぶ』という私の読み (travel の `query` は 176〜295 行、`getTripAllDetailInfo` は 296 行〜 [原典 `TravelServiceImpl.java`]。ループの有無は精読していない)。(ii) 予約の途中で `security` が過去の注文を数えるために `order` を呼ぶ [原典 security→order。中身は未精読] ので、**order の CPU は注文の蓄積に依存しうる** (SN の A1 と同型。[推測])。(iii) 予約には事前に検索で得た trip・contacts・ログインが要る (別リポジトリの `query_and_preserve` シナリオ)。k6 で 2 つの独立したシナリオにするには前処理が要る。
+
+**(b) Hotel Reservation** — [原典 `hotelReservation/services/frontend/server.go` の各ハンドラ、`search/server.go`]:
+
+| 操作 (HTTP) | 通るサービス |
+|---|---|
+| search (`/hotels`) | frontend → search (→ geo, rate)、frontend → reservation (CheckAvailability)、frontend → profile |
+| recommend (`/recommendations`) | frontend → recommendation、frontend → profile |
+| user (`/user`) | frontend → user |
+| reserve (`/reservation`) | frontend → user (CheckUser)、frontend → reservation (MakeReservation) |
+| review・restaurants・museums・cinema (`/review` ほか) | frontend → user (CheckUser) → review または attractions |
+| 共有 | search × recommend = frontend・profile の 2 つ。search × reserve = frontend・reservation の 2 つ。search × review 系 = frontend のみ |
+
+比: wrk2 の既定は search 0.6／recommend 0.39／user 0.005／reserve 0.005 [原典 `mixed-workload_type_1.lua`]。**フロントエンド以外で共有されるのは profile・reservation・user だけで、操作の対によって 1 つずつ**。→ ρ が有限なサービスは 2〜3。
+
+**(c) Media (DSB)** — 読み (page) の経路は Thrift の `PageService` → movie-review・movie-info・cast-info・plot が**サービス間には存在する**が [原典 `PageHandler.h` の ClientPool]、nginx の location は `/wrk2-api/` の書き込み 6 つだけで [原典 `nginx.conf`]、HTTP から叩ける読みが無い。書き込み (compose) は compose-review → review-storage・user-review・movie-review と、nginx 側の Lua から unique-id・text・rating・movie-id・user を呼ぶ [推測。Lua は未精読]。
+
+**(d) OTel Demo** — 入口 (frontend の API) [原典 `src/frontend/pages/api/`・`gateways/`]: `products` → product-catalog、`recommendations` → recommendation、`data` → ad、`currency` → currency、`cart` → cart、`shipping` → shipping (HTTP)、`checkout` → checkout (`placeOrder`)。checkout の呼び先 [原典 `src/checkout/main.go`]: cart (GetCart・EmptyCart)、product-catalog (GetProduct)、currency (Convert)、payment、shipping (HTTP の `/get-quote`・`/ship-order`)、email (HTTP の `/send_order_confirmation`)、Kafka (`sendToPostProcessor`)。recommendation が product-catalog を呼ぶかは未確認 (ファイルを grep したが該当行が出なかった)。Locust のタスク重み: browse_product 10、get_recommendations 3、get_ads 3、view_cart 3、add_to_cart 2、checkout 1、checkout_multi 1、flood_home 5、ask_agent 3、index 1 [原典 `locustfile.py`]。**`ask_agent` が追加されている (agent・chatbot・mcp のサービスが `src/` に増えた)**。§13.3 の `src/` 一覧はこれらを含んでいない。
+
+**(e) TeaStore** — webui のサーブレットごと [原典 `webui/servlet/*.java` の `LoadBalanced*Operations` の呼び出し]: Index → persistence (getEntities)・image (getWebImage)。Category → persistence・image。Product → persistence・image・recommender (getRecommendations)。Cart → persistence・image・recommender。CartAction (addProductToCart・placeOrder など) → `LoadBalancedStoreOperations`、これは `Service.AUTH` の `cart`・`useractions` を呼ぶ [原典 `LoadBalancedStoreOperations.java` の 56 行ほか]。LoginAction → auth。**browse で auth を呼ぶか (isLoggedIn がセッション内で閉じるか) は未確認**。
+
+**(f) µBench** — 入口は各サービスごとに `NGINX_ip:port/s0`、`/s1`… [原典 Manual.md の冒頭]。サービスの設計: `internal_service` (CPU 負荷。組み込みは `compute_pi`、桁数の範囲 [X, Y] で重さを決める) と `external_services` (呼び先の群と確率)。トレース駆動では POST の本文でサービスの呼び順を指定できる [原典 Manual.md]。→ **操作の種類を入口で分け、1 回あたり CPU を桁数範囲で振れる**。
+
+### 14.3 確かめた根拠 (ファイル・URL) と、確かめられなかったこと
+
+確認した (2026-12-09、すべて GitHub を直接取得):
+- TT: `FudanSELab/train-ticket` (master、最終 push 2025-11-21、Apache-2.0、スター 934)。ツリー一覧、`*ServiceImpl.java` 41 本、`deployment/kubernetes-manifests/quickstart-k8s/yamls/deploy.yaml.sample` (requests/limits、readiness の initialDelay 60 s)、`ts-preserve-service/.../PreserveController.java`、`README.md`。
+- HR/Media: `delimitrou/DeathStarBench` を sparse clone (commit 6ecb097、2024-06-27、§13.3 と同じ版) し、`hotelReservation/services/{frontend,search,...}/server.go`、`wrk2/scripts/hotel-reservation/mixed-workload_type_1.lua`、`mediaMicroservices/nginx-web-server/conf/nginx.conf`、`src/*/…Handler.h`。
+- OTel Demo: `open-telemetry/opentelemetry-demo` (main)。ツリー、`src/checkout/main.go`、`src/load-generator/locustfile.py`、`src/frontend/pages/api/*.ts`。
+- TeaStore: `DescartesResearch/TeaStore` (最終 commit 2025-01-08 = §13.3 と同じ)。`webui` のサーブレット、`LoadBalancedStoreOperations.java`、`examples/httploadgenerator/`。
+- µBench: `mSvcBench/muBench` の `Docs/Manual.md`、`Add-on/HPA/README.md` (最終 push 2025-06-12、LICENSE は BSD 4-Clause (GitHub 表示 NOASSERTION は自動判定の失敗、2026-12-10 確認))。
+- Robot Shop: README と `load-gen/robot-shop.py` のみ。PetClinic・Acme Air: ツリーとリポジトリ情報のみ。
+
+**確かめられず、推測で書いた部分**:
+1. TT の「検索が全列車について basic・seat を繰り返す」(ループの有無を精読していない) と、**検索・予約の 1 回あたり CPU の比がサービスごとにばらける**こと (= ρ が散る見込みの根拠そのもの。実測が要る)。
+2. TT が 1 台 (16 vCPU・数十 GB) に載るか。TT の JVM の起動 CPU が HPA を暴走させるか (§12 の SS と同型なら起きる [推測])。
+3. TT の `getServiceUrl` はポートを付けず `http://ts-xxx-service` を返す。`svc.yaml` の Service ポートとの対応 (ポート 80 か、各サービス固有のポートか) は未確認なので、同居の改造量は未見積り。
+4. OTel Demo で recommendation が product-catalog を呼ぶか。HR の `search` 内部の rate・geo の相対重み。
+5. Bank of Anthos・Robot Shop・PetClinic・Acme Air・eShop・PiggyMetrics の呼び出しグラフ (サービス数が少ないので優先度を下げ、精読していない)。
+6. µBench の同居改造 (宛先を localhost にできるか)。µSuite・TT 論文・µBench 論文の本文 (すべて Crossref の書誌のみ)。
+
+### 14.4 位置関係の判定 (論文)
+
+| 文献 | 判定 | 群 | 理由 |
+|---|---|---|---|
+| `zhou2021trainticket` (TT の出典) | 背景 | 計測対象の出典 | 同居・ρ は扱わない。サービス数の食い違い (41/47/24) に注意。 |
+| `detti2023mubench` | 背景 | 計測手法 | ダミーアプリの生成器。操作ごとに入口を変えられる点が ρ の制御実験に使える。 |
+| `sriraman2018usuite` | 無関係 (混同注意) | — | 『µ』Suite は OLDI 4 サービス (遅延の研究)。µBench と名前が似るが別物。 |
+
+### 14.5 本研究への含意 (私の判断。確定ではない)
+
+- **「A も B も通るサービス数」を先に数えるのが選定の第一基準**。ρ の議論は共有サービス (β>0 かつ ν>0) の中でだけ成り立つ。SN は 3、HR は 2〜3、TT は約 9 (見込み)、OTel Demo・OB は OB 並み。
+- **TT に進むなら先にやること (実機に触れずにできる順)**: (1) `travel` の `query` と `seat` の空席計算のループ・order 呼び出しを精読し、検索・予約の 1 回あたりの呼び数を推定する。(2) `ts-gateway-service` のルート定義で `trips/left`・`preserve` の HTTP パスと認証 (JWT) を確かめる。(3) 負荷スクリプト (k6) の前処理 (login → 検索 → 予約に必要な trip・contacts) を設計する。(4) 1 台に載るかを、requests の合計 (41 × 100m、300Mi) とアイドル CPU の見積りで確かめる。実測はユーザが起動する。
+- **逆に TT が重すぎる場合の次善**: OTel Demo (別言語の OB として) + µBench (ρ を設計して仮説を検証)。
+
+### 14.6 検索の記録 (2026-12-09)
+
+- WebSearch (standard) 4 回: "microservice benchmark application multiple request types Kubernetes autoscaling workload mix benchmark suite comparison TrainTicket TeaStore DeathStarBench µBench" (Dashtbani・ScalerEval・PBScaler・FIRM 等の既知が出た。µBench は出ず)／"µBench microservice benchmarking tool synthetic service-graph workmodel Kubernetes Detti" (µBench の GitHub と TPDS 2023 が出た)／"μSuite: A Benchmark Suite for Microservices Sriraman Wenisch IISWC 2018 ..." (著者サイトの PDF)／"Train-Ticket microservice benchmark system Zhou Peng Xia ..." (41/47/24 の食い違いが出た)。
+- WebSearch (extended) 1 回: "new open-source microservice benchmark application 2025 realistic Kubernetes many services multiple user request types call graphs trace dataset" (µBench・tracebench・DGG (arXiv:2412.19083、生成器で配備可能なアプリではない)・TT・DSB。**新しい複数操作のアプリは出なかった**)。
+- GitHub API 直接取得: 上の 14.3。Crossref: `zhou2021trainticket`、`detti2023mubench`、`sriraman2018usuite`、TeaStore (`kistowski2018teastore`、既存) の DOI を確認。
+- **出なかったもの (空白の根拠、限定付き)**: 「複数の操作 (買う/見る) がそれぞれ多数のサービスを通る、K8s で動く OSS」は、**上記の WebSearch と GitHub の一覧確認の範囲では TT・OB 系・OTel Demo 以外に見つからなかった**。Google Scholar・IEEE Xplore・ACM DL の直接検索はしていないので、存在しないとは断定しない。
+- 取得に失敗: `codeload` の tar.gz は 4〜8 MB で途切れた (2 回)。`git clone` は 100 秒以内に終わらなかった。以後は raw の個別取得で代替。
+
+### 14.7 次に読む／次にやること (優先順)
+
+1. **TT の `TravelServiceImpl.query` (176〜295 行) と `SeatServiceImpl` の空席計算** — 検索 1 回が basic・seat を何回呼ぶかを数える (ρ がばらける見込みの当否が決まる)。
+2. **`ts-gateway-service` のルート設定と、auto-query の `queries.py`** — A・B を k6 のシナリオにできるか、JWT の扱い。
+3. **TT 論文 `zhou2021trainticket` の本文** — 操作 (シナリオ) の定義と、サービス数 41/47 の食い違いの原因。
+4. **µBench 論文 `detti2023mubench` の §評価 (HPA を使う実験があるか)** — 制御実験に使うなら書き方の参考。
+5. OTel Demo の recommendation → product-catalog の確認と、1 台でのメモリ (§13.7 の 4)。
+
+### 14.8 Train-Ticket (TT) のソース精読: 操作ごとの呼び出しグラフ・共有サービス・K8s での動かし方 (2026-12-10、依頼: ρ の比較実験のアプリとして TT を使えるかを、ソースから詳しく調べる)
+
+**方法と確認度**: `FudanSELab/train-ticket` (master、最終 push 2025-11-21、リリース v1.0.0 = 2022-08-09、Apache-2.0、スター 934、open issue 75 件 [原典: GitHub API 2026-12-10]) の `ts-*` 47 ディレクトリの Java・設定ファイル・Dockerfile・K8s マニフェスト・`hack/deploy/*.sh`・Helm サブチャート約 930 ファイルを **raw で個別に取得して精読** (clone・tar.gz は使っていない。クラスタ・docker には触れていない)。記号: **[原典]** = 2026-12-10 にソースを読んで確認 (ファイル:行) / **[推測]** = 私の推論・記憶 / **[未確認]**。論文 `zhou2021trainticket` の本文は今回も未読。**実機で動かしていない**ので、CPU の大小・実際の呼び出し回数は実測が要る。
+**用語の補足 (初学者向け)**: ここで言う「1 回の操作あたりの呼び出し回数」は、ユーザの 1 リクエストが各サービスの**入口 (HTTP ハンドラ) を何回通るか**を数えたもの。CPU 時間ではない (1 回の重さは呼び出しごとに違う)。ρ = ν/β は「1 回あたり CPU (=回数×1 回の重さ)」の比なので、回数の比は ρ の**見込み**にすぎない。
+
+#### 14.8.0 結論 (§14.0 の見込みの確認と訂正)
+
+1. **§14.0 の見込み「検索 (`trips/left`) と予約 (`preserve`) の両方を約 9 サービスが通る」は確認できた**: 共有は travel・basic・station・train・route・price・seat・order・config の **9 サービス** [原典 §14.8.3 の表]。ただし経由する回数は**列車の本数ではなく「条件に合う列車の本数 m」で決まる**。
+2. **訂正 1 (§14.2(a) の推測「検索は条件に合う全列車について basic を繰り返し呼ぶ」は誤り)**: 現行 master で `POST /api/v1/travelservice/trips/left` は **`queryByBatch`** に配線されており [原典 `TravelController.java:113-123`]、**basic は検索 1 回につき 1 回 (まとめ呼び)**。basic の中も station・train・route・price をそれぞれ **1 回ずつ**しか呼ばない [原典 `BasicServiceImpl.java:124-321`]。繰り返すのは **seat だけ (条件に合う列車 1 本につき 2 回 = 1 等席・2 等席)**。§14.2 で数えた `TravelServiceImpl.query` (176-201 行) は**どの controller からも呼ばれない死んだコード** [原典 grep]。「列車ごとに basic を呼ぶ」版は `POST .../trips/left_parallel` (`queryInParallel`、`TravelController.java:134`) の方で、こちらは全列車 (既定データで 5 本) について basic を 1 本ずつ呼ぶ。
+3. **訂正 2 (ρ の散らばり方)**: 検索側の seat・order・config の呼び出し数は **2m 回** (m = 条件に合う列車の本数。既定データで 0〜3 本) で、**検索の「入力 (駅名の組)」を変えるだけで 1 回あたりの比を変えられる** (§14.8.5)。他のサービス (basic・station・train・route・price) は検索 1 回につき**必ず 1 回**。つまり ρ の分布は、アプリでなく**k6 の検索入力で制御できる**。これは SN にない利点。
+4. **予約 (`preserve`) 1 回の呼び出し**: preserve 1、security 1、contacts 1、travel 1、basic 2、station 4、train 2、route 2、price 2、seat 3、**order 5 + order-other 1**、config 2、user 1 (任意: assurance / food (+RabbitMQ) / consign (+consign-price))。予約メールの送信 (RabbitMQ) は**コメントアウトされていて通らない** [原典 `PreserveServiceImpl.java:260-261`]。
+5. **比 (予約÷検索) の見込み** (回数のみ。m = 3 のとき): travel 1、basic 2、station 4、train 2、route 2、price 2、seat 0.5、order 0.83、config 0.33。**幅 0.33〜4 (約 12 倍)**。「basic・train・route・price の 4 つは回数比が全部 2」→ 近い組になる見込み (1 回の重さが同程度なら)。「config 0.33 と station 4」→ 遠い組。**ただし検索は「まとめ呼び」で予約は「1 件呼び」なので 1 回の重さが違い、この比は崩れうる [推測]**。
+6. **推薦: A = 検索 (高速列車、m を 1 と 3 の 2 通りで振る)、B = 予約 (`preserve`、オプション無し)**。共有 9、組は 9C2 = 36。第 2 案 = A = 検索 (高速)、B = 検索 (普通列車 = travel2) (共有 7、ρ は設計した値になり**確認用の制御実験**に向く)。操作ペアの全比較は §14.8.5。
+7. **最大の障害は運用面**: (i) 約 56 Pod (アプリ 46 + 基盤 10)、requests 合計 **約 7 コア・約 19 GiB** (計算は §14.8.7) で、16 vCPU には載るがメモリが機械依存、(ii) **宛先が K8s の Service でなく Nacos (サービス登録簿) 経由のクライアント側負荷分散** → readiness が経路に効かず、HPA の増台直後の Pod に即トラフィックが流れる [推測]、(iii) **同居の改造はイメージの作り直しが要る** (§14.8.6)、(iv) **公式の k6/負荷スクリプトは無く、別リポジトリのスクリプトは今の API と食い違っている** (`startingPlace` と `startPlace`、§14.8.8)、(v) 予約で `orders` 表が増え、**索引が無いので検索 (seat→order) の CPU が蓄積件数に比例して増える**。
+
+#### 14.8.1 構成図 (共有サービス中心。文字の図)
+
+```
+ k6 ──HTTP──> ts-gateway-service (Spring Cloud Gateway, :18888, NodePort 30467)
+              │  各ルートは lb://ts-xxx-service = Nacos 登録簿から宛先を引く (K8s Service を使わない)
+              │  (※ts-ui-dashboard は静的ファイルの nginx。k6 は使わず gateway を直接叩けばよい)
+              ▼
+ ┌─────────────[検索 A: POST travelservice/trips/left]──────────────┐   ┌──[予約 B: POST preserveservice/preserve]──┐
+ │ travel ──1回──> basic ──1回ずつ──> station / train / route / price │   │ preserve                                    │
+ │   │                                                                │   │  ├─> security ──> order, order-other (各1)  │
+ │   └─ 条件に合う列車 m 本 × 2 回 ─> seat ──┬─> order (G/D) か         │   │  ├─> contacts                               │
+ │                                          │   order-other (他) 1回   │   │  ├─> travel(trip_detail) ─> basic ─>… (※)   │
+ │                                          └─> config 1回             │   │  │         └─ 2回 ─> seat ─> order, config  │
+ └────────────────────────────────────────────────────────────────────┘   │  ├─> basic ─> station×2, train, route, price│
+        ▲ 共有 (A も B も通る): travel, basic, station, train,              │  ├─> seat ─> order  (座席割当)              │
+        │ route, price, seat, order, config (9 サービス)                    │  ├─> order (作成)                           │
+                                                                            │  └─> user                                   │
+ 予約だけが通る: preserve, security, contacts, user (+任意 assurance,        └─────────────────────────────────────────────┘
+ food(+RabbitMQ→delivery), consign(+consign-price))
+ (※) travel の trip_detail は basic を 1 回 (単件版 /basic/travel) 呼び、その先で station×2, train, route, price を呼ぶ。
+ DB: 25 サービスが MySQL を使う (クイックスタートでは**1 つの MySQL クラスタ "tsdb" を全サービスが共有**)。basic・seat・preserve は DB を持たない。
+```
+
+#### 14.8.2 呼び出しグラフの根拠 (ファイル:行。すべて [原典] 2026-12-10)
+
+| 操作 | 入口 (controller) | 呼び先 (ソースの根拠) |
+|---|---|---|
+| 検索 (高速) | `POST /api/v1/travelservice/trips/left` `TravelController.java:113-123` → `queryByBatch` (`TravelServiceImpl.java:204-216`) | DB `findAll` (全列車、既定 5 本) → `getTicketsByBatch` (322-377) → **basic `POST /basic/travels` 1 回** (346 付近)。basic の `queryForTravels` (`BasicServiceImpl.java:124-321`) は station `/stations/idlist` 1 回 (184)、train `/trains/byNames` 1 回 (209)、route `/routes/byIds/` 1 回 (232)、price `/prices/byRouteIdsAndTrainTypes` 1 回 (272)。その後、条件に合う列車 (basic が返す trMap) ごとに `setResponse` (`TravelServiceImpl.java:414-`) が **seat `/seats/left_tickets` を 2 回** (426: 1 等、429: 2 等)。seat の `getLeftTicketOfInterval` (`SeatServiceImpl.java:130-203`) は **order `/order/tickets` (G・D 列車、143 行) か order-other (その他、159 行) を 1 回**、さらに config `/configs/DirectTicketAllocationProportion` を 1 回 (`getDirectProportion` 205-219)。 |
+| 検索 (普通) | `POST /api/v1/travel2service/trips/left` `Travel2Controller.java:106-116` | travel2 の `queryByBatch` (`TravelServiceImpl.java:171-`)。構造は上と同じ (travel2 → basic・seat…)。seat は列車番号の頭文字が G・D 以外なので **order-other** を呼ぶ。 |
+| (参考) 検索の別版 | `POST .../trips/left_parallel` `TravelController.java:134` → `queryInParallel` (257-293、スレッド 20 本の固定プール `:49`) | **全列車 (5 本) ぶん basic を 1 本ずつ**呼ぶ (`getTickets` 379-)。basic の単件版 `queryForTravel` (`BasicServiceImpl.java:40-121`) は station 2 回 (49-50)、train 1 (61)、route 1 (73)、条件に合えば price 1 (98)。 |
+| 予約 (高速) | `POST /api/v1/preserveservice/preserve` (`PreserveController.java:32`、`SecurityConfig` は **USER か ADMIN の JWT が必要** `:71`) → `PreserveServiceImpl.preserve` (`:48-264`) | ①security `/securityConfigs/{accountId}` (52) → security は order `/order/security/..` と order-other `/orderOther/security/..` を各 1 回 (`SecurityServiceImpl.java:111-112`、134・149)。②contacts `/contacts/{id}` (62)。③**travel `/trip_detail` (78)** → travel の `getTripAllDetailInfo` (296-) → `getTickets` (379-) → **basic 単件版 1 回** (station 2・train 1・route 1・price 1) + `setResponse` の **seat 2 回** (→ order 2・config 2)。④basic 単件版をもう 1 回 (128-134、同じく下流 5 回)。⑤seat `/seats` を 1 回 (`dipatchSeat` 151 or 160 → `SeatServiceImpl.distributeSeat` 41-116 → order `/order/tickets` 1 回)。⑥order `POST /order` (create、170)。⑦任意: assurance (182)、food (206。`foodType != 0` のときだけ。food は DB に書き、**RabbitMQ へ配達メッセージを送る** `FoodServiceImpl.java:143`)、consign (232。consign → consign-price)。⑧user `/users/id/{id}` (245)。⑨予約メールは**コメントアウト** (261)。 |
+| 予約 (普通) | `POST /api/v1/preserveotherservice/preserveOther` | preserve-other。構造は同じ (travel2・order-other を使う。security は order と order-other の両方を 1 回ずつ呼ぶ [原典 `PreserveOtherServiceImpl.java:351-`])。 |
+| 注文一覧 | `POST /api/v1/orderservice/order/refresh` (`OrderController.java:65`) → `queryOrdersForRefresh` (`OrderServiceImpl.java:192-206`) | **order だけ**。駅名への変換 (station 呼び) は**コメントアウトされている** (200 行。issue #310 も同じ指摘)。UI は order と order-other の両方に 1 回ずつ送る [原典 `client_order_list.js:53-54`]。DB は `findByAccountId` (その人の全注文を取得) なので、その人の注文数に比例して重くなる。 |
+| 支払 | `POST /api/v1/inside_pay_service/inside_payment` | inside-payment (`InsidePaymentServiceImpl.java:46-`) → order GET 1 (51-62) → DB (その人の支払・入金履歴) → 残高不足なら payment `POST` 1 (109-111) → order の状態更新 GET 1 (338-351)。 |
+| ログイン | `POST /api/v1/users/login` (`UserController.java:41`) → `TokenServiceImpl.getToken` | **auth 1 つだけ** (+ `verificationCode` を送ったときだけ verification-code 1)。BCrypt の照合があり CPU が重い [推測。Spring Security の標準]。 |
+| 取消 | `GET /api/v1/cancelservice/cancel/{orderId}/{loginId}` | cancel → order GET 1 → order PUT 1 → inside-payment (払い戻し) 1 → user 1 (`CancelServiceImpl.java:46-120`、283-)。通知メールはコメントアウト (`:93` 付近)。G・D 以外の注文は order で見つからず order-other を引く。 |
+| 変更 (rebook) | `POST /api/v1/rebookservice/rebook` | rebook → inside-payment, order, order-other, route, seat, train, travel, travel2 を呼ぶ (`grep` で確認。**回数は未精読 [未確認]**)。 |
+
+#### 14.8.3 操作 × サービスの 1 回あたり呼び出し回数表 (既定の初期データ、オプション無し、G・D 列車側)
+
+m = 条件に合う列車の本数。`—` は 0。gateway は全操作で 1 回 (表から省く)。数字は**ハンドラ入口の回数** (DB アクセスは含まない)。
+
+| サービス | 検索 S_G | 検索 S_N | 予約 P_G | 予約 P_N | 注文一覧 OL | 支払 Pay | 取消 C | ログイン L |
+|---|---|---|---|---|---|---|---|---|
+| travel | 1 | — | 1 | — | — | — | — | — |
+| travel2 | — | 1 | — | 1 | — | — | — | — |
+| basic | 1 (まとめ) | 1 (まとめ) | 2 (単件) | 2 (単件) | — | — | — | — |
+| station | 1 | 1 | 4 | 4 | — | — | — | — |
+| train | 1 | 1 | 2 | 2 | — | — | — | — |
+| route | 1 | 1 | 2 | 2 | — | — | — | — |
+| price | 1 (m≥1) | 1 (m≥1) | 2 | 2 | — | — | — | — |
+| seat | 2m | 2m | 3 | 3 | — | — | — | — |
+| order | 2m | — | 5 | 1 | 1 | 2 | 2 | — |
+| order-other | — | 2m | 1 | 5 | (1) | — | — | — |
+| config | 2m | 2m | 2 | 2 | — | — | — | — |
+| preserve / preserve-other | — | — | 1 | 1 | — | — | — | — |
+| security | — | — | 1 | 1 | — | — | — | — |
+| contacts | — | — | 1 | 1 | — | — | — | — |
+| user | — | — | 1 | 1 | — | — | 1 | — |
+| inside-payment | — | — | — | — | — | 1 | 1 | — |
+| payment | — | — | — | — | — | (残高不足時 1) | — | — |
+| cancel | — | — | — | — | — | — | 1 | — |
+| auth | — | — | — | — | — | — | — | 1 |
+| 任意の追加 (B のオプション) | | | assurance 1 / food 1 (+RabbitMQ・delivery) / consign 1 (+consign-price 1) | 同左 | | | | |
+
+(注) 各 P の order 5 の内訳: security 経由 1 + seat 経由の左席数 2 (③) + 座席割当 1 (⑤) + 作成 1 (⑥)。S_G(m=0) (一致する列車なし) では basic・station・train・route まで呼んで price 以降は呼ばない (basic の早期 return、`BasicServiceImpl.java:225-264`)。
+
+#### 14.8.4 共有サービスと操作ペアの行列 (両方が通るサービスの数。ρ が有限になりうる数)
+
+| A \ B | S_G | S_N | P_G | P_N | OL | Pay | C | L |
+|---|---|---|---|---|---|---|---|---|
+| **S_G (検索・高速)** | – | 7 | **9** | 8 | 1 | 1 | 1 | 0 |
+| **S_N (検索・普通)** | 7 | – | 8 | **9** | 1 (order-other) | 0 | 0 | 0 |
+| **P_G (予約・高速)** | **9** | 8 | – | 12 | 1 | 1 | 3 (order, user, order-other) | 0 |
+| **P_N (予約・普通)** | 8 | **9** | 12 | – | 1 | 0〜1 | 2〜3 | 0 |
+| OL (注文一覧) | 1 | 1 | 1 | 1 | – | 1 | 1 | 0 |
+| Pay | 1 | 0 | 1 | 0〜1 | 1 | – | 2 (order, inside-payment) | 0 |
+
+- 共有が **8 以上**になるのは「検索 × 予約」「検索 × 検索」「予約 × 予約」の組だけ。**注文一覧・支払・取消・ログインは他の操作とほとんど共有しない** (共有 0〜3)。→ これらを A か B に選ぶと SN と同じ問題 (ρ が測れるサービスが 1〜3 個) になる。
+- ログインは**どの操作とも共有 0** (auth だけ) → ρ の対象外。ただし k6 の前処理として必須。
+
+#### 14.8.5 A・B の選び方の比較 (ρ が有限で互いに異なるサービスをどれだけ作れるか。**すべて回数比からの見込み [推測]**。実測で確かめるまで確定しない)
+
+| 案 | A × B | 共有 | 回数比 ν/β (B÷A) | ρ の散らばり (見込み) | 近い組・遠い組 | 評価 |
+|---|---|---|---|---|---|---|
+| **1 (推奨)** | 検索 S_G (m=3: 例 `Su Zhou`→`Shang Hai`) × 予約 P_G | 9 | travel 1, basic 2, station 4, train 2, route 2, price 2, seat 0.5, order 0.83, config 0.33 | 0.33〜4 (約 12 倍) の多段 | 近い: {basic, train, route, price} (4、6 組)、遠い: station (4) vs config (0.33) など。**36 組すべてが「回数比で何倍離れるか」を持つ** | 共有が最多で、ρ が多段。ただし basic 系 4 つが同値 (2) で**ρ が 3〜4 群に固まる**見込み |
+| **1b** | 検索 S_G (**m=1**: `Shang Hai`→`Su Zhou`) × 予約 P_G | 9 | travel 1, basic 2, station 4, train 2, route 2, price 2, seat 1.5, order 2.5, config 1 | 1〜4 (4 倍) | 近い: basic/train/route/price/seat/order (2 前後、15 組)、遠い: station (4) と travel・config (1) | **m を振ると近い組の集まり方が変わる**ので、案 1 と 1b を両方回すと「同じアプリで ρ の構造を 2 通り」得られる |
+| 1c | 検索 (m=0 : 一致なし) | — | seat・order・config を呼ばない | A が price も呼ばなくなり共有が減る (7) | — | 負荷が軽すぎて意味が薄い |
+| 2 | 検索 S_G (m=3) × 検索 S_N (m=1) | 7 (travel/travel2・order/order-other は片方だけ) | basic・station・train・route・price = 1、seat・config = 1/3 | **2 値だけ** (1 と 0.33) | 近い: 5 つ (10 組)、もう一群 2 つ (seat, config) | **ρ を設計どおりに作れる制御実験**。実アプリの多様性は無い (循環の恐れ、§14.1 の µBench と同じ) |
+| 3 | 予約 P_G × 予約 P_N | 12 | 10 サービスが 1、order 0.2、order-other 5 | 近い 10 (45 組) + 遠い 2 | 大量の「近い組」を作れる。ρ の多様性は無い | **「近い組は損が小さい」側の対照に使える**。遠い組が order/order-other だけ |
+| 4 | 検索 S_G × 注文一覧 OL | 1 (order) | — | 1 つ | — | SN と同じ失敗 (却下) |
+| 5 | 予約 P_G × 取消 C | 3 | order 2/5, user 1, order-other 0 など | 3 つ | — | 少ない (却下) |
+| 6 | 検索 S_G × 予約 P_N | 8 | travel 無し。他は案 1 と同様 (order は予約側 1 のみ) | 案 1 に近い | — | 案 1 の travel を欠いた版 (travel と travel2 の分離を使う案 [推測]) |
+
+- **推奨は案 1 + 1b** (A は同じ検索で入力だけ変える、B は予約)。理由: (a) 共有が 9 と最多、(b) 9 サービスのうち少なくとも seat・order・config は m で 1 回あたりの比を動かせる (ρ の構造を 2 通り得られる)、(c) 予約のオプション (food・consign・assurance) は **B にだけ**サービスを足すので共有数を変えずに B の重さを調整できる。
+- **見込める「組」の数**: 共有 9 → 36 組。うち「近い (回数比が同じ)」は案 1 で 6 組 (basic・train・route・price の 4 つ)、案 1b で 15 組、「遠い (比が 4 倍以上離れる)」は案 1 で station×config・station×seat・station×order (4/0.33=12 倍、4/0.5=8 倍、4/0.83≈5 倍)・travel×station (4 倍) など数組。**ただし ρ は 1 回の重さを含むので、回数比が同じでも近いとは限らない** (basic のまとめ呼びは 5 本ぶんの処理をするので、単件版より 1 回が重い。ρ_basic は 2 より小さくなる見込み [推測])。実測で ρ を出してから「近い／遠い」を決めるのが安全。
+- **travel 1 サービスの扱い**: travel は両操作で 1 回ずつだが、検索 (全列車を読み、5 本ぶんの応答を組み立てる) と予約 (1 本を読む) で 1 回の重さが大きく違う → ρ_travel は 1 から離れる見込み。
+
+#### 14.8.6 周辺アーキテクチャ (共有サービスの言語・DB・キャッシュ・MQ・認証・宛先)
+
+- **言語・フレームワーク**: 47 ディレクトリのうち pom.xml を持つ (= Java) のは 42 (Spring Boot **2.3.12**、Spring Cloud **Hoxton.SR12**、spring-cloud-alibaba **2.2.7**、`pom.xml:14,160,165`)。それ以外: avatar (Python gunicorn 4 ワーカー)・voucher (Python)・ticket-office (Node)・news (Go)・ui-dashboard (OpenResty/nginx)。**共有サービス 9 つ (travel・basic・station・train・route・price・seat・order・config) と gateway は全て Java** [原典]。**Dockerfile は `FROM java:8-jre` + `-Xmx200m` (gateway だけ `-Xmx1024m`)** [原典 各 `Dockerfile`]。`java:8-jre` は Docker Hub から**削除済み** (API が 404、2026-12-10) → **ソースからのビルドは再現できず、公開イメージ `codewisdom/ts-*:1.0.0` (2022-08-08 更新) を使う前提**になる [原典 Docker Hub API]。
+- **DB**: 使うのは **MySQL だけ** (README の「Mongo」は stale。各サービスの Mongo 依存はコメントアウト `ts-order-service/pom.xml:29`)。DB を持つのは 25 サービス (`hack/deploy/gen-mysql-secret.sh` の `svc_list`)。共有サービスのうち **travel・station・train・route・price・config・order は DB あり、basic・seat は DB なし (計算と中継のみ)** [原典]。クイックスタート (`make deploy`) では **全サービスが 1 つの MySQL クラスタ "tsdb" (DB 名 `ts`) を共有** (`utils.sh deploy_tt_mysql_all_in_one`)。`--independent-db` で 25 クラスタに分けられる。
+- **キャッシュ**: アプリに無い (Redis・Cacheable・Caffeine の記述なし、grep)。**検索のたびに DB を引く**。
+- **非同期 (RabbitMQ)**: preserve のメール送信は**コメントアウト** (`PreserveServiceImpl.java:260-261`)。通るのは food (`foodType != 0`) → RabbitMQ → delivery-service と notification のみ。**検索・予約 (オプション無し) の経路には RabbitMQ は載らない** [原典]。
+- **ゲートウェイ・認証**: gateway は **Spring Cloud Gateway** (リアクティブ、`ts-gateway-service/src/main/resources/application.yml`、39 ルート、`lb://` で Nacos から宛先を引く)。流量制限 (Sentinel) は **`admin-basic-info` ルートだけに 20 QPS** (`GatewayConfiguration.java` の `initGatewayRules`) → 検索・予約には**かからない** [原典]。**JWT の検証は gateway ではなく各サービス**が行う (`ts-common` の `JWTFilter`・`JWTUtil`)。有効期限 **1 時間** (`JWTProvider.java:22` = 3,600,000 ms)。署名鍵は固定の文字列 (`"secret"`)。サービスごとの許可: travel・basic・seat・order の検索系は `permitAll`、**preserve は USER か ADMIN が必要** (`preserve/config/SecurityConfig.java:71`)。サービス間の呼び出しでヘッダ (JWT) を**転送するものとしないものが混在** (例: travel→basic は `null`、preserve→order は転送) [原典]。
+- **サービス間の宛先**: コードは `"http://" + serviceName` (例 `http://ts-basic-service`) を**`@LoadBalanced` の RestTemplate** で呼ぶ (`TravelApplication.java` の `@LoadBalanced @Bean restTemplate`、各サービスに `@EnableDiscoveryClient`)。つまり **ホスト名は K8s の Service ではなく Nacos 上のサービス ID**。Spring Cloud Hoxton + alibaba 2.2.x は既定でクライアント側負荷分散に Ribbon を使い、一覧を約 30 秒ごとに更新する [推測。ドキュメント上の既定値。ソースでは未確認]。ポートは Nacos に登録された値 (各サービス固有: travel 12346、basic 15680、seat 18898 など) [原典 `deploy.yaml.sample` と `application.yml`]。`application.yml` の `train-service.url` などは参照されていない残骸 [推測]。
+- **同居の難しさ**: (i) 宛先は Nacos 経由なので、`localhost` に直すには**コードの変更 (RestTemplate の `@LoadBalanced` を外すか、Nacos の登録アドレスを変える) とイメージの作り直し**が要る。ただし `java:8-jre` が消えているので**ベースイメージの差し替えも要る** [原典]。(ii) 各サービスのポートは全て別 (衝突しない) ので、同じ Pod に複数入れること自体は可能 [原典 `deploy.yaml.sample` のポート一覧]。(iii) Nacos へ登録するときの IP は Pod の IP なので、同居させても全コンテナが同じ IP で別ポートに見える (Nacos 経由のままなら**同居しても Pod IP 宛てで localhost にならない**)。→ **TT で「同居」を実験するにはアプリのビルドが要る** (OB・SS は環境変数・Service 名だけで済んだ)。
+
+#### 14.8.7 Kubernetes での動かし方・資源・起動
+
+- **場所**: `deployment/kubernetes-manifests/quickstart-k8s/` (`yamls/deploy.yaml.sample`、`yamls/svc.yaml`、`charts/{mysql,nacos,rabbitmq}`)。入口は `make deploy` (`hack/deploy/deploy.sh` → `utils.sh`)。Helm (`helm install`) で DB・Nacos・RabbitMQ を入れ、`deploy.yaml` (サンプルを `sed` で生成) を `kubectl apply`。公式の Helm チャートは**インフラ 3 つだけ**で、アプリ全体の Helm は無い。**非公式の Helm 化**: `xlab-uiuc/train-ticket` (最終 push 2026-10-03、issue #290 で紹介、`helm install train-ticket .`、OpenEBS の localPV 前提) [原典 README。中身の検証はしていない]。
+- **要求・上限 (アプリ)**: Deployment 46 個 (うち ui-dashboard 1 個は別)。**45 個が requests 100m / 300Mi、limits 500m / 2000Mi**、ui-dashboard が requests 50m / 100Mi、limits 500m / 500Mi [原典 `deploy.yaml.sample` を数えた]。レプリカ 1。`readinessProbe` は **`tcpSocket` (サービスのポート)、`initialDelaySeconds: 60`、`periodSeconds: 10`、`timeoutSeconds: 5`**。**livenessProbe は無い** [原典]。Service は 44 個 (`ts-food-delivery-service`・`ts-wait-order-service` には Service が無い [原典 差集合])。`ts-gateway-service` が NodePort **30467**、`ts-ui-dashboard` が NodePort **32677** [原典 `svc.yaml`]。
+- **基盤 (チャート既定)**: ① nacosdb = RadonDB MySQL (Percona 5.7 + Xenon) **3 レプリカ**、各 mysql 256Mi/100m + xenon 128Mi/50m (limits は 1Gi/500m・256Mi/100m)、PVC 1Gi。② nacos 3 レプリカ (各 requests **500m / 1Gi**、`nacos/templates/statefulset.yaml:8` で `replicas: 3` 固定)。③ rabbitmq 1 (100m/200Mi)。④ tsdb = RadonDB MySQL 3 レプリカ (全サービス共用)。mysql チャートの statefulset に **Pod 反ひも付け (anti-affinity) の記述は見当たらず** (grep)、`replicaCount` は values で変えられる (1 にする分岐あり) → **単一ノードでも 3 レプリカを載せられる見込みだが、DB 複製でノードの CPU が増える。研究用には `replicaCount=1` にするのが妥当 [推測。未検証]**。
+- **requests 合計の計算 [原典の数字からの計算]**: アプリ 45×(100m, 300Mi) + ui(50m, 100Mi) + nacos 3×(500m, 1Gi) + MySQL 6 レプリカ×(150m, 384Mi) + rabbitmq(100m, 200Mi) = **CPU 約 7.05 コア、メモリ約 19,176 Mi ≈ 18.7 GiB**。Pod 数は 46 + 3 (nacos) + 6 (MySQL) + 1 (rabbit) = **56 Pod**。
+- **載るか**: **スケジューリングは requests だけを見る** (MicroK8s 実測済みの既知事項)ので CPU 7 / 16 コアは載る。メモリは requests 19 GiB を超える機械が要る。**実使用は requests を超える**: JVM は `-Xmx200m` でも非ヒープ (Metaspace・スレッド・コードキャッシュ) を足して 1 プロセス 350〜600 MiB 程度が普通 [推測。TT の実測値は文献に見つけていない]。→ **46 JVM で約 16〜28 GiB + MySQL 6 つ + Nacos 3 つ [推測]。16 GiB のマシンでは足りず、32 GiB 以上を推奨**。`limits` メモリ合計は約 88 GiB (オーバーコミット、`-Xmx200m` なので到達しない)。**ユーザのマシンのメモリは未確認なので、載るかは判定保留**。
+- **起動時間**: readiness は 60 秒待つだけ。実際は **1 Pod の起動に 150〜400 秒かかった報告** (issue #289、2025-04、64 コア・128 GB のサーバ 3 台、Spring Boot 1.5.22 のログ = 古い版のイメージを使った可能性) [原典: GitHub issue 本文]。全 46 Pod が Ready になるまで**数分〜十数分**、InitData (CommandLineRunner) が起動のたびに走る [原典 `*/init/InitData.java`]。MicroK8s の既定 PVC には `hostpath-storage` アドオンが要る [推測]。
+- **HPA との相性**: requests が全て 100m なので、**起動時の CPU バーストで利用率が瞬間的に 100% を大きく超える**。limits が 500m でスロットリングされる。§12 の SS と同型 [推測]。さらに **readiness が経路に効かない**: トラフィックは K8s の Service でなく Nacos の登録簿で振り分けられるため、Nacos に登録された (Web サーバが立ち上がった) Pod には、JIT が温まる前でもリクエストが届く [推測。`@LoadBalanced` + Ribbon の仕様からの推論]。
+- **既知の運用上の問題 (issue)**: nacosdb の CrashLoopBackOff (#268、#262)、`make deploy --all` で MySQL が起動しない (#274)、`make deploy` が PV を自動作成しない (#256)、Nacos 再起動後にログインが 503 のまま (#273)、DockerHub のイメージが国内から取れない (#285)、版・ブランチ・イメージの混乱 (#287)。**TT に特有の「検索の応答が遅い」報告**: 20 req/s で 400 ms 超 (#239、2022)、検索・予約が約 7 秒 (#259、2023)。**メンテナの返事は「呼び出し連鎖が長いので資源を増やせ」** (#259 のコメント)。
+
+#### 14.8.8 負荷生成 (k6 から A・B を叩く手順)
+
+**公式の負荷スクリプトは本体リポジトリに無い** (README は別リポジトリ `FudanSELab/train-ticket-auto-query` を案内、issue #131・#266 でも「load generator はあるか」と聞かれている)。auto-query (Python、最終 commit **2022-05-09**) は**今の master と食い違う**ので、そのままは使えない:
+- auto-query は検索に **`startingPlace`** という JSON キーを送る (`queries.py:89,122`)。しかし master の `TripInfo` のフィールドは **`startPlace`** (`TripInfo.java:19`)、UI も `startPlace` を送る (`client_order_list.js:438`)。Jackson は未知のキーを無視するのが Spring Boot の既定なので、**`startingPlace` を送ると `startPlace` が空文字のまま → controller が空の一覧を返す** (`TravelController.java:113-122` の早期 return) [推測。ソースからの推論。実機未確認]。**k6 には `startPlace`・`endPlace`・`departureTime` を送る**。
+
+k6 の手順 (すべて [原典 ソース] からの設計。実機で動かしていない):
+1. **ログイン** (1 回、`setup()`): `POST /api/v1/users/login` に `{"username":"fdse_microservice","password":"111111"}` (**`verificationCode` は付けない** → verification-code サービスを呼ばない `TokenServiceImpl.java`)。応答の `data.userId` と `data.token` を取る。以後 `Authorization: Bearer <token>`。**有効期限 1 時間**なので、1 時間を超える走行では再ログインする。BCrypt の照合は重いので毎リクエストでログインしない。初期ユーザ: `fdse_microservice`/`111111` (USER、userId は `4d2a46c7-71cb-4cf1-b5bb-b68406d9da6f`)、`admin`/`222222` (ADMIN) [原典 `auth/init/InitUser.java`]。issue #175 に「既定の資格情報でログインできない」報告 (2021、古い)。
+2. **検索 A**: `POST /api/v1/travelservice/trips/left` に `{"startPlace":"Su Zhou","endPlace":"Shang Hai","departureTime":"yyyy-MM-dd"}`。**駅名は空白を除き小文字化して照合される** (`StringUtils.String2Lower`、`TripInfo.java:36-38`、`Station.setName`) ので `"Shang Hai"` と `"shanghai"` は同じ。**日付は今日以降でないと空の結果** (`TravelServiceImpl.afterToday`、`:478-`。過去日は `getTickets` が即 return) → k6 実行時に「今日 + k 日」を作る。形式は `yyyy-MM-dd`。**認証は不要** (`permitAll`)。既定データで **m の値**: `Shang Hai`→`Su Zhou` は m=1 (D1345 だけ)、`Su Zhou`→`Shang Hai` は m=3 (G1234・G1236・G1237)、`Nan Jing`→`Shang Hai` は m=3 (G1234・G1235・G1236) [原典: route・trip の InitData を読んで数えた]。普通列車 (travel2): `Shang Hai`→`Nan Jing` は m=1 (Z1234)、`Nan Jing`→`Shang Hai` は m=1 (Z1236)、`Shang Hai`→`Tai Yuan` は m=2 (Z1234・T1235)。
+3. **予約 B の前提データ**: 連絡先は初期データに 2 件ある (`contactsId` = `4d2a46c7-71cb-4cf1-a5bb-b68406d9da6f` と `4d2546c7-71cb-4cf1-a5bb-b68406d9da6f`、accountId は上の userId、`contacts/init/InitData.java`)。**`GET /api/v1/contactservice/contacts/account/{userId}`** で取得も可。保険 (assurance) は `assurance: 0` で不要、食事は `foodType: 0` で不要、託送は `consigneeName` を省けば不要 (RabbitMQ・food・consign を通さない)。`POST /api/v1/preserveservice/preserve` に `{"accountId":<userId>,"contactsId":<id>,"tripId":"D1345","seatType":2 か 3,"date":"yyyy-MM-dd","from":"Shang Hai","to":"Su Zhou","assurance":0,"foodType":0}` (seatType 2 = 1 等、3 = 2 等 `SeatClass.java`)。成功は `status:1`。**`tripId` は検索の結果から取る** (`tripId.type`+`tripId.number`、例 `D`+`1345`)。**`date` は検索と同じ文字列**にする (seat の売れ済み照会は `travelDate` の文字列一致 `findByTravelDateAndTrainNumber`、`OrderServiceImpl.java:55`)。
+4. **座席は枯れない**: 列車種別の座席数は `Integer.MAX_VALUE` (`train/init/InitData.java`)。`max_order_1_hour`・`max_order_not_use` も `Integer.MAX_VALUE` (`security/init/InitData.java`) → 予約が「席なし」「注文が多すぎ」で失敗することは**既定では無い**。
+5. **初期データの量** (既定): 列車 10 本 (travel: G1234・G1235・G1236・G1237・D1345、travel2: Z1234・Z1235・Z1236・T1235・K1345)、経路 約 10〜11 本、駅 13、列車種別 6、ユーザ 2、連絡先 2、注文 数件 (order の `InitData`)。**データは小さい** (travel の `findAll` は 5 行)。
+6. **予約でデータが溜まる影響 [原典 + 推測]**: ① `orders` 表に**索引が無い** (`Order.java` に `@Index` なし) ので、検索の seat が呼ぶ `/order/tickets` (`findByTravelDateAndTrainNumber`) と、予約の security・作成が呼ぶ `findByAccountId` は**全表走査**。注文数に比例して **order と MySQL の CPU が増える** → **A の 1 回あたり CPU (β) が走行中にドリフトする** (SN の A1 と同型)。② 同じ (日付, 列車) の売れ済み席の集合が増え、seat の `isContained` (座席割当、二重ループ `SeatServiceImpl.java:109-111,118-127`) が長くなる。③ 同じアカウントの注文が増えると、予約のたびに security (`findByAccountId`) と order の create (`accountOrders.contains`) が重くなる。**対策案 [推測]**: 日付を k 日に分散、アカウントを複数用意、走行の合間に注文を削除 (`DELETE /api/v1/orderservice/order/{id}` は USER 権限、`OrderController.java:142`)、走行ごとに order の DB を初期化。**対策の効果は未検証**。
+7. **k6 の標的**: gateway を直接 (`<node>:30467` か Service `ts-gateway-service:18888`)。UI (nginx) は不要 (`/api/v1/` を gateway へ転送するだけ `ts-ui-dashboard/nginx.conf`)。
+
+#### 14.8.9 懸念 (§12 との関係、版、壊れやすさ)
+
+1. **Java の起動 CPU と HPA (§12 の SS と同型)**: requests 100m に対し起動時のバーストが大きく、HPA が瞬間的に増台を判断しうる [推測]。1 Pod の起動 150〜400 秒の報告あり (#289)。**HPA の判断が JVM の温まりに引きずられる**ので、実験では「増台直後の Pod の初期 CPU を除外する」手当て (§12.3) が要る。**TT は共有サービスだけで 9 つが Java** (SS より Java の割合が高い)。
+2. **JVM がコンテナの CPU 上限を認識しない可能性**: ベースが `java:8-jre` (Java 8 の古い版の可能性)。8u191 以降はコンテナの CPU 制限を見るが、古い版は見ずに**ホストの全コア数で GC スレッド数などを決める** [推測。`java:8-jre` タグの実体が削除されており版は未確認。公開イメージ `codewisdom/ts-*` が実際にどの JRE かは未確認]。この場合 limits 500m のスロットリングで GC が詰まる。
+3. **版の違い**: リリースは **v1.0.0 (2022-08-09)、v0.2.1、v0.2.0 (2021)** [原典 releases API]。本章で読んだ主要 Java (travel・basic・seat・gateway) の最終変更は**すべて v1.0.0 (`Reconstruction #227`) と同日**、preserve だけ 2022-11-01 (`Hotfix #243`)。公開イメージ `codewisdom/ts-*:1.0.0` は 2022-08-08 更新 (order 系・consign 系は 1.0.1) → **読んだソースは使うイメージとほぼ一致するが、preserve の hotfix 分が 1.0.0 イメージに入っているかは未確認** [原典 + 未確認]。**旧版 (0.2.x) は Spring Boot 1.5 系で、`trips/left` の実装 (travel が basic を列車ごとに呼ぶ) も違う** [推測。issue #289 のログが Spring Boot 1.5.22 だったこと、`TravelServiceImpl` の履歴 (2021-09 "Parallel for travel"、2022-08 "Reconstruction") から]。**issue #287「ブランチ・版・イメージの混乱」**が示すとおり、使う版を固定して記録すること。
+4. **壊れやすさ**: 基盤 (nacosdb・Nacos・tsdb) の起動失敗報告が多い (#268・#262・#246・#274)。Nacos 再起動後にログインが 503 のまま (#273)。HPA の増減でサービスの登録・解除が頻繁に起きると、**古い登録 (Pod が消えたのに残る) へ呼ぶ失敗**が出うる [推測。Ribbon の一覧更新が約 30 秒間隔のため]。
+5. **未解決のデータ不整合**: #308「外部決済が内部残高から引かれる」、#294「データ整合性バグ」、#310「`/order/refresh` が station の名前変換を飛ばす」 (これは本章の読みと一致)。**予約・検索の経路に直接影響するものは見つからなかったが、全件は読んでいない**。
+6. **テスト・負荷の先行例**: HPA 論文 6 本が TT を使う (§13.2)。しかし TT を**複数操作の配合を変えて**使った例は §13 では見つけていない (未確認)。
+
+#### 14.8.10 確かめられなかった点 (推測と明記)
+
+1. **実際の CPU の大小** (1 回あたりの重さ)。回数比 (§14.8.3) を ρ の見込みとしたが、検索の「まとめ呼び」と予約の「単件呼び」の 1 回の重さの違い、travel の応答組み立ての重さ、seat のループの重さは未測定。**ρ が 12 倍開くという見込みは、回数だけの値**。
+2. 46 Pod がユーザの機械 (16 vCPU・メモリ未確認) に載るか。実メモリ使用量。
+3. 公開イメージの JRE の版 (コンテナ CPU 認識の有無)。
+4. Ribbon の更新間隔・クライアント側負荷分散の実際の挙動 (ソースには設定が無く、依存の既定値による)。
+5. `startingPlace` が実際に空の結果を返すか (推測。実機で 1 回叩けば確かめられる)。
+6. rebook・travel-plan (`/travelplanservice/travelPlan/cheapest` など。route-plan → travel・travel2 → seat…) の呼び出し回数 (呼び先は grep、回数は未精読)。
+7. `food` を使う予約の RabbitMQ・delivery-service 側の CPU。
+8. `replicaCount=1` の MySQL・Nacos で本当に起動するか。
+9. issue 75 件は題名の一覧と 5 件の本文だけ。
+10. 論文 `zhou2021trainticket` の本文 (サービス数 41/47 の食い違いの原因)。
+
+#### 14.8.11 検索の記録と、次にやること (2026-12-10)
+
+- **取得**: GitHub API (`git/trees/master?recursive=1` で 3,923 項目、`commits?path=…`、`releases`、`tags`、`issues` 一覧と 5 件の本文・コメント、`repos/xlab-uiuc/train-ticket`)、raw (`ts-*` の `*.java`・`application.yml`・`pom.xml`・`Dockerfile`・`deployment/`・`hack/` の約 930 ファイル。数十秒で完了、`xargs -P 12 curl`)、Docker Hub API (`codewisdom/ts-*` のタグ・更新日、`library/java` タグ)、auto-query リポジトリ (`queries.py`・`scenarios.py`)。WebSearch は使っていない (ソース精読が目的のため)。
+- **次にやること (実機に触れずにできる順)**: (1) 使うマシンのメモリを確認し 46+10 Pod の可否を判定、(2) `xlab-uiuc/train-ticket` の Helm チャートの中身 (単一ノード向けの values) を読む、(3) 公開イメージの JRE の版を Docker Hub のレイヤ情報で確認、(4) k6 スクリプト案 (login → 検索 → 予約) をユーザが書く前提で、本節 §14.8.8 を仕様として渡す、(5) **ユーザが 1 回だけ手で `trips/left` と `preserve` を叩いて**本節の推測 (`startPlace`、m の値、成功応答) を確かめる。
