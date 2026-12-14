@@ -52,6 +52,9 @@ case "$CMD" in
     echo "固定しました ($(date -Is))"; status ;;
   unpin)
     need_root
+    # 2026-11-26 修正: ターボを先に有効にする。no_turbo=1 の間は cpuinfo_max_freq が基本周波数 (P 2100 / E 1500) を
+    #   返すので、先に上限を書くと上限が基本周波数のまま残り、ターボを有効にしても上がらない (11/26 の unpin で実際に起きた)。
+    echo 0 > $C/intel_pstate/no_turbo
     for d in $C/cpu[0-9]*; do
       f=$d/cpufreq; [ -d $f ] || continue
       echo $(cat $f/cpuinfo_min_freq) > $f/scaling_min_freq
@@ -59,7 +62,6 @@ case "$CMD" in
       echo powersave > $f/scaling_governor
       [ -w $f/energy_performance_preference ] && echo balance_performance > $f/energy_performance_preference || true
     done
-    echo 0 > $C/intel_pstate/no_turbo
     echo "解除しました ($(date -Is))"; status ;;
   *) echo "使い方: $0 status | pin [MHz] | unpin" >&2; exit 2 ;;
 esac

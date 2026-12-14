@@ -20,5 +20,7 @@ metadata:
 - **2026-11-14 HPA 機能確認 (ユーザ指示)**: chart の HPA は memory 60% も入り DB まで対象になるため、処理用 12 サービスだけ CPU 60%・1–5 台で apply (`rendered/sn-hpa-cpu60.yaml`)。k6 読み取り 30→300 回/s。HPA は動く (nginx・user-timeline 1→2→1) が、**nginx の 2 台目に k6 の keep-alive 接続が回らず CPU 0m** → 平均 50% で頭打ち、105 回/s しか出ない。記録は `rendered/hpa-test/`、論文メモは related_work.md §9.25。HPA・Job は sn-test に残置。
 - **2026-11-15 公式 wrk2 でも再現**: クラスタ内の作業用 Pod `wrk2` (ubuntu、sn-test) で DSB の wrk2 をビルド (LuaJIT は submodule 2090842 を別取得)。mixed-workload 300 回/s → 到達 38.6 回/s、nginx 2 台目は片方だけ働く (17:52 に入れ替わり、原因未確認)、他 11 サービスは 1 台のまま。記録 `rendered/hpa-wrk2/`、§9.25。
 - **2026-11-16 案 B (ユーザ選択「Bでいい」)**: k6 で毎回接続を張り直す + 公式 mixed を書き写し (`rendered/hpa-k6b/`)。nginx 1→5 台 (上限) で全台に仕事が回った = 振り分けは直る。ただし到達 57 回/s、nginx 全台が絞られ上限 5 台で頭打ち、1 回あたり nginx CPU 約 2.5 倍 (推定)。nginx の keepalive は DSB が意図的に長い (nginx.tpl 40–46 行 keepalive_requests 100000、「実験中は切らない」チェックリスト)。
+- **2026-11-24 張り直しを OB にそろえる (ユーザ指示)**: CLOSE_EVERY=20 (要求 20 回に 1 回 Connection: close) 版を `rendered/hpa-k6c/mixed.js` に作成、未実行。sn-test namespace は 11/24 時点で消えている (いつ消えたか記録なし)。規則はそろうが効き目 (張り直し費用の割合・入口より奥) は未確認 → related_work.md §9.25。11/26 に起動手順 `rendered/hpa-k6c/LAUNCH.md`・k6-job.yaml (env CLOSE_EVERY=20)・watch.sh を用意、グラフ投入スクリプトは scratchpad から `rendered/sn_init_graph.py` へ移した (未実行)。
 
-関連: [[softirq-cpu-metric]] [[grpc-pinning-imbalance]]
+関連: [[softirq-cpu-metric]] [[k6-frontend-pod-pinning]] [[grpc-pinning-imbalance]]
+- **2026-12-02 hpa-k6c 実行**: 全グラフ投入で social-graph-mongodb が 128Mi 超え OOMKilled ×2 (永続ボリューム無し→中身消失。DB 内で件数を数える操作でも落ちた) → DB 系 9 個 768Mi の `rendered/sn-test-mem768.yaml` で立て直し。**namespace を消したら古い port-forward も必ず止める** (8080 を握ったまま残り、新しい転送が張れず投入が 14 分空回りした)。結果: 117 回/s、nginx 偏り 1.10、律速 nginx 100m × 5 台。sn-test は残置 (HPA・k6 Job も)。

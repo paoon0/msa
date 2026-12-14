@@ -260,3 +260,17 @@
 - **MDPI (mdpi.com) は curl・WebFetch とも 403**。PMC に載る Sensors 2020 は取れるが、Electronics は取れない。Europe PMC・PMC で探すか、著者版を探す。ブラウザを装う User-Agent 偽装は権限で拒否される (やらない)。Unpaywall に連絡先メールを付ける照会もしない。
 - 修士論文は DiVA (diva-portal.org) の FULLTEXT01.pdf が直接取れる。HPA の特性評価 (負荷水準 × 立ち上げ時間、各 3 回) の例が見つかった。
 - スクラッチパッドの `pdf/`・`flat/` に過去に取った PDF の txt がある場合は、まず grep する (同じ論文を取り直さない)。
+
+
+---
+
+## (追記 2026-12-09) ベンチマークアプリの呼び出しグラフをソースから確かめる
+
+- **GitHub API は WebSearch 経由でなく curl で直接引ける** (`api.github.com/repos/<owner>/<repo>` で最終 push・ライセンス・archived、`/git/trees/<branch>?recursive=1` で全ファイル一覧)。raw は `raw.githubusercontent.com/<owner>/<repo>/<branch>/<path>`。1 サービス 1 ディレクトリの大きなリポジトリは、一覧から `*ServiceImpl.java` などだけを `xargs -P 16 curl` で取る (Train-Ticket の 41 ファイルが数秒)。`codeload` の tar.gz や `git clone` は 100 秒超で途切れる/遅いので避ける (今回 2 回とも失敗)。
+- **呼び出しグラフの下書きは文字列の grep で作れる**: Train-Ticket は `getServiceUrl("ts-xxx-service")` と書かれているので、ファイルごとに `ts-*-service` を拾えば静的な呼び出し表になる。Go の gRPC は `s.xxxClient.`、DSB の C++ は `ClientPool<ThriftClient<...>>`、OTel Demo は `src/frontend/gateways/` の一覧が入口の呼び先。ただし**静的な参照であって実行時に通る割合ではない** (ρ の判断には実測が要る) ことを必ず添える。
+- **使えない検索語**: 「multiple request types microservice benchmark」では新しいアプリは出ない (既知の TT/DSB/TeaStore/µBench ばかり)。追加の候補探しは arXiv 一覧より GitHub の API で `topics`・スター数・最終 push を見るほうが早い。
+- 関連: related_work.md 14 節。
+
+- **(2026-12-10) 大きな OSS のアーキテクチャは「ツリー一覧 → 必要なファイルだけ raw」で全部読める**: `curl api.github.com/repos/<o>/<r>/git/trees/<branch>?recursive=1` → `blob` の path を `grep -E "\.java$|application.*\.yml$|Dockerfile$|pom.xml$"` で絞り、`xargs -P 12 -I{} curl -s -o` で約 930 ファイルが数十秒 (Train-Ticket)。取得後は `getServiceUrl("ts-...")` の正規表現で「サービス → 呼び先」表を機械的に作り、呼び出し回数は **controller → ServiceImpl のメソッドを実際に追う** (使われていないメソッドが残っていることがある: TT の `TravelServiceImpl.query` は死んだコードで、本当の経路は `queryByBatch`)。
+- **版の確認**: `commits?path=<file>&per_page=4` (最終変更日)、`releases`、Docker Hub は `hub.docker.com/v2/repositories/<org>/<image>/tags?page_size=5` で更新日が取れる (`library/java` の `8-jre` が 404 = ベースイメージ消滅、など再現性の問題が分かる)。issue は `issues?state=open&per_page=50` の題名を眺め、気になるものだけ `issues/<n>` と `/comments` を読む。
+- **別リポジトリの負荷スクリプトは本体の現行 API と食い違っていることがある**: TT の auto-query (2022-05) は `startingPlace`、本体は `startPlace`。スクリプトの JSON キーを本体の DTO (`TripInfo.java`) と突き合わせる。
