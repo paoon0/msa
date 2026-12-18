@@ -274,3 +274,11 @@
 - **(2026-12-10) 大きな OSS のアーキテクチャは「ツリー一覧 → 必要なファイルだけ raw」で全部読める**: `curl api.github.com/repos/<o>/<r>/git/trees/<branch>?recursive=1` → `blob` の path を `grep -E "\.java$|application.*\.yml$|Dockerfile$|pom.xml$"` で絞り、`xargs -P 12 -I{} curl -s -o` で約 930 ファイルが数十秒 (Train-Ticket)。取得後は `getServiceUrl("ts-...")` の正規表現で「サービス → 呼び先」表を機械的に作り、呼び出し回数は **controller → ServiceImpl のメソッドを実際に追う** (使われていないメソッドが残っていることがある: TT の `TravelServiceImpl.query` は死んだコードで、本当の経路は `queryByBatch`)。
 - **版の確認**: `commits?path=<file>&per_page=4` (最終変更日)、`releases`、Docker Hub は `hub.docker.com/v2/repositories/<org>/<image>/tags?page_size=5` で更新日が取れる (`library/java` の `8-jre` が 404 = ベースイメージ消滅、など再現性の問題が分かる)。issue は `issues?state=open&per_page=50` の題名を眺め、気になるものだけ `issues/<n>` と `/comments` を読む。
 - **別リポジトリの負荷スクリプトは本体の現行 API と食い違っていることがある**: TT の auto-query (2022-05) は `startingPlace`、本体は `startPlace`。スクリプトの JSON キーを本体の DTO (`TripInfo.java`) と突き合わせる。
+
+## 2026-12-14 追記 (A 群の精読で分かったこと)
+
+- 2 段組の PDF は `pdftotext -layout` だと列が混ざる。**`pdftotext` (オプションなし) のほうが段落ごとに読める**。
+- この環境には python が無い (`py` ランチャーのみ)。Crossref の確認は `node` の `fetch('https://api.crossref.org/works/<DOI>')` か `works?query.bibliographic=<題>` で行える。
+- **DOI を記憶で書かない**: Meng 2010 (ICAC) の DOI を `...1809067` と思い込んだが、Crossref で引くと別の論文 (Watson ほか) だった。正しくは `10.1145/1809049.1809052`。書誌は必ず Crossref で引いて確かめる。
+- 「同居・統合」の論文は、**評価アプリが Online Boutique か**を最初に確認する (Ghemawat 2023 は OB + HPA で評価していた。abstract には出ない)。参照文献リストで "Online boutique" を grep すると速い。
+- 拡張版 (journal) が「extended version of [X]」と書いていれば、拡張版を読めば元版の内容は足りる (Fusionize++ と Fusionize IC2E 2022)。
