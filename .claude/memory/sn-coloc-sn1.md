@@ -32,3 +32,5 @@ metadata:
 - 2026-12-17 coloc-sn2 スモーク完了: smoke2 (私のバグ ARM 未復元で 0 点中止) → smoke2b (分離 5/5、同居切替で ConfigMap 名の大文字 pA がサーバに拒否され中止) → smoke2c (同居のみ 15/15、05:58 完了)。20 点とも取りこぼし・失敗 0、start_ok/frames_ok/localhost_ok 1、冷却待ち 0 s。教訓: マニフェストは --dry-run=server で検査する。印: 枠の小さい social-graph・unique-id 等が窓の中で台数変化 (partial_pods)。記録 rendered/coloc-sn2/LAUNCH.md。
 - 2026-12-17 アヌビス点検 2 回目 = 条件付きで本番へ (事前登録必須、Δρ 有限の組は今の配合で全部 損 0 予測)。ユーザ決定: 近い組として compose+text (pD)・compose+unique-id (pE) を追加 (g≈0 どうし)。本番 約 31 h の見込み。pD・pE は未スモーク。
 - 2026-12-17 coloc-sn2 配合を変更: 基準 U400C100 のまま、U400C100/U800C0/U0C200/U200C200/U800C50 (OB と同じく片方 0 を含む)。冷却待ちは既定で入っている。新配合と pD・pE は未スモーク。
+- 2026-12-18 smoke3 完走 (30 点、見込み 35/35)、アヌビス点検 3 回目 = 条件付き go (Δρ 有限の組は今の配合で区別不可 = 二択の主張まで)。ユーザ「指紋を取ってから本計測でいい」→ PREREG-main.md・analyze_main.py の sha256 を run.log に残して main1 起動。サービス別 CPU 合計 (途中 Pod で過大) は coloc_point.py から削除 (12/18 ユーザ指示)、CPU は主張に使わない。
+- 2026-12-19 main1 完走 135 点: 予測どおり 104/104 (議論の余地あり 1 = pA cyc3 U800C0 compose+pstore が 3→2 に一時減)。経路同じ = 損 0、経路違い = 基準以外で全回 +2 台。記録 = rendered/coloc-sn2/LAUNCH.md「main1」。未了: Δρ 小の組 (12/17 タスク)、アヌビスの結果点検、rendered/ は git 外 (コミット先未決)。
