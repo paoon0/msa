@@ -10,6 +10,81 @@
 
 ---
 
+## 0. 引用の必要度一覧 (2026-12-14 作成。修士論文向け、現行の主張 = スケールの親和性 [[pitch-scale-affinity]] に対して)
+
+**印**: ◎ 必須 (引かないと「既出」「根拠なし」と言われる、本文の主張を直接支える) / ○ 推奨 (引くと論が強くなる。群ごとに数本選ぶ) / △ 必要に応じて (その章・アプリ・限界を書くときだけ。引かなくても論は成り立つ)。
+**群**: A 同居・統合 / B HPA・オートスケール / C 需要モデル・相関統合 / D 計測の作法 / E ベンチマーク (§9.37)。
+**読了**: ★ = 原典の本文を確認済み、☆ = abstract・要約・grep のみ (**引用前に本文を読む**)、— = 書誌のみ。**bib 未登録**のものは key 欄に「(未登録)」。
+判定は Claude の案。ユーザと相談して確定する (2026-12-14 時点で未確定)。
+
+### ◎ 必須 (16 本。2026-12-14 に A 群・Verma・Hassan・Sock Shop を bib 登録し、未登録は 0 本)
+
+| key | 群 | 何のために引くか | 読了 |
+|---|---|---|---|
+| `wickramanayaka2022` | A | 通信量 (affinity) で同居相手を選ぶ先行研究。本研究の比較相手 (FOSE で引用済み) | ★ |
+| `buzato2025` | A | SS でサービスを束ね HPA と組む。結論が同方向なので差分を書かないと既出扱い (§9.4) | ★ (第 4〜7 章) |
+| `buzato2026ijnc` | A | 同上の査読付き拡張版 (IJNC)。HPA 下の反復の先行例も兼ねる | ★ (主要節) |
+| `alvaro2024notnets` | A | 業務ロジックに使われる CPU は約 25% (Facebook 報告は 40%) で残りは通信処理 = 同居で通信を減らす動機。同居そのものではなく CXL 共有メモリで RPC を迂回する提案 | ★ (2026-12-14 全文) |
+| `ghemawat2023modern` | A | 論理的に分けて物理的にまとめて配置する提案。**評価対象が Online Boutique + HPA** で本研究と同じアプリ。プロセス統合 (Pod 内別コンテナではない) | ★ (2026-12-14 全文) |
+| `hassan2020granularity` (bib 登録済 2026-12-14) | A | 粒度の動的評価が未着手という空白の根拠 (systematic mapping) | ★相当 (§4) |
+| `k8shpa` | B | HPA のアルゴリズム (Deployment 単位で台数、利用率の比で決定) = 本研究の干渉の前提 | ★ (公式 doc) |
+| `sachidananda2022cola` | B | OB で HPA を評価した代表。別 Pod 前提 = 同居は対象外 | ★ |
+| `nguyen2020hpa` | B・D | HPA の特性評価の代表。手順・反復 10 回の先行例 | ★ |
+| `stewart2005nsdi` | C | 種類別 CPU を分離で測り回帰で予測 = ρ の測り方の元祖 | ★ |
+| `verma2009consolidation` (bib 登録済 2026-12-14) | C | 負荷の相関で統合 (ずれる相手ほど得)。本研究は逆向き | ★ |
+| `onlineboutique` | E | 対象アプリ (FOSE で引用済み) | — |
+| `sockshop` (bib 登録済 2026-12-14) | E | 2 つ目の対象アプリ | — |
+| `gan2019dsb` | E・D | SN を使うなら必須。ターボ無効の先例も兼ねる | ★ |
+| `shetty2025cpulimits` | D・B | limits を縮めない設定の根拠。本研究の実測 (limits を縮めると桁で悪化) と一致 | ★ (本文通読、図は未読) |
+| `linuxcgroupv2` | D | 主指標の CPU を cgroup で測ること、CPU 時間が時間基準であること | ★ (公式 doc) |
+
+### ○ 推奨 (31 本、うち bib 未登録 3)
+
+| key | 群 | 何のために引くか | 読了 |
+|---|---|---|---|
+| `zhu2022meshinsight` | A・D | 通信・サイドカーのオーバーヘッドの分解計測。ターボ無効の先例も兼ねる | ★ |
+| `schirmer2024fusionizepp` (+ `schirmer2022fusionize`) | A | FaaS の関数融合 = 「まとめる」研究の別分野の例 | ★ Fusionize++ 全文 (2026-12-14)。IC2E 2022 版は書誌のみ |
+| `meng2010multiplexing` | C | 相関を使った VM の多重化。Verma と並べる | ☆ (bib 登録済 2026-12-14) |
+| `singh2010mixaware` | C | 同じ要求率でも配合で CPU 需要が変わる = ρ を測る動機 | ★ |
+| `zhang2008regression` | C | 配合から CPU 需要を回帰する代表 (§6.5 で上位 2 位) | ☆ |
+| `spinner2015demand` | C | 需要推定手法の比較 (共線性の議論) | ☆ |
+| `chen2026adascale` | B・C | 配合の変動を見るマイクロサービスのスケール。最近接なので差分を書く | ☆ |
+| `ahmad2024smarthpa` | B・E | OB で HPA を改良 | ★ (評価節) |
+| `baarzi2021showar` | B・E | 水平 + 垂直の right-sizing。OB・SN・TT | ★ (grep) |
+| `qiu2020firm` | B | 配合の構成比を状態に入れる資源管理 | ☆ (grep) |
+| `luo2023erms` | B | 共有マイクロサービスの資源管理 | — (README のみ) |
+| `zhang2021sinan` | B | ML による資源管理。SN の配合 | ☆ |
+| `xie2024pbscaler` | B・E | ボトルネックを見るスケール。OB・TT | ☆ (grep) |
+| `wang2024autothrottle` | B | requests と limits の両方を扱う資源管理 | ☆ (grep) |
+| `serracanta2025hpastability` | B | HPA の制御ループの安定性 = 台数の揺れの議論 | ★ |
+| `casalicchio2019perf` | B・D | HPA の性能指標の検討 | ★ |
+| `podolskiy2019scalex` | D | 落ち着くまでの時間を定義するなら必須に格上げ | ★ |
+| `henning2024theodolite` | D | 反復 3 回の理由「時間と統計の妥協点」 | ☆ (grep) |
+| `nilsen2023gke` | D | 反復 3 回・段階負荷の先行例 (修士論文、査読なし) | ★ (方法節) |
+| `papadopoulos2021principles` | D | クラウド性能評価の再現性の原則 (環境を書く) | ☆ (一部) |
+| `hoefler2015benchmarking` | D | 固定できない要因の扱い・文書化の原則 | ☆ (一部) |
+| `maricq2018taming` | D | 性能のばらつきと反復の必要性 | ☆ (grep) |
+| `fried2020caladan` | D | ターボ無効の先例 | ★ |
+| `ousterhout2019shenango` | D | ターボ無効の先例 | ★ |
+| `savasci2024pads` | D | ターボ無効 + performance ガバナの先例 | ★ |
+| `k8sprobes` | D | readiness probe の仕様 = Ready 落ちの議論 | ★ (公式 doc) |
+| `lazowska1984qsp` | D | 利用率の法則 (U = X·S)。枠の式の理論的な裏付け | ★ (第 3 章) |
+| `jain1991art` | D | 性能評価の作法の定番 | ☆ (一部) |
+| `zhou2021trainticket` | E | TT を使うなら必須に格上げ | — |
+| `dsbsocialnet` | E | SN の負荷の配合を使うなら | ★ (ソース) |
+| `schone2024alderlake` | D | P/E コア混在を限界に書くとき | ☆ (一部) |
+
+### △ 必要に応じて (残り全部)
+
+- **B (HPA 論文、E の「広く使われている」の候補として各アプリ 2〜3 本選ぶ)**: `meng2023deepscaler`・`wen2025statuscale`・`xie2026scalereval`・`dashtbani2025stalex`・`santos2023gymhpa`・`li2026autoslo`・`ahmad2025securesmart`・`nguyen2022graphphpa`・`park2021graf`・`goli2021waterfall`・`horn2022moha`・`shi2023nodens`・`ghosh2024surgeguard`・`fettes2023reclaimer`・`wang2026sloscaler`・`habibi2026arbiter`・`tang2026morphis`・`hamzeh2026mash2`・`wanigasooriya2026nimbusguard`・`soule2025karma`・`chaves2026neuroscaler`・`tymoshenko2026platformatic`・`joyce2024hpaml`・`pozdniakova2024slahpa` (☆ 本文未読)・`bhardwaj2023cilantro`・`hossen2022`・`nunes2024`・`dashtbani2025`・`gias2019atom`・`bauer2017proactive`・`sachidananda2024erlang`・`chow2022deeprest`・`alghadban2026driftguard`・`wijaya2026hpakeda` (査読なし)。**`punniyamoorthy2025slocost` は対象アプリが書かれておらず引用に不向き**。
+- **C (需要推定・待ち行列の理論、ρ の数理を詳しく書くとき)**: `pacifici2008cpu`・`kalbasi2012dec`・`kalbasi2010thesis`・`stewart2007nonstat`・`kraft2009valuetools`・`jindal2019msc`・`denning1978operational`・`zahorjan1982bjb`・`balbo1996common`・`balbo1997multiple`・`anselmi2010bottleneck`・`zhang2012dvfs` (DVFS 補正)。
+- **D (周波数・ばらつきを詳しく書くとき)**: `chen2019parties`・`lo2015heracles`・`savasci2024slopower`・`saez2022thread`・`gouicem2020hertz`・`tirmazi2020borg`・`avritzer2020`・`camilli2022`・`rahman2019`。
+- **負荷の配合・強度の決め方 (§10・§11)**: `kistowski2015build`・`specpower2008design`・`nisthandbook`・`tpcc510`・`tpcw2000smith`・`menasce2002tpcw`・`specweb2005faq`・`cosmosdbru` (査読なし)・`calzarossa2016workload`・`eismann2020perftester`・`kistowski2018teastore`。
+- **Java の起動 (SS の限界、§12)**: `gkestartupboost`・`springcrac`・`jep515`・`barrett2017warmup`。
+- **3 つ目のアプリ候補 (§14)**: `detti2023mubench`・`sriraman2018usuite`・`otel2026demo`。
+
+---
+
 ## 1. 直接の先行研究(同居・統合そのもの)
 
 ### 1.1 Wickramanayaka, Keppitiyagama, Thilakarathna (2022)
@@ -54,13 +129,21 @@ DOI: 10.4038/icter.v15i3.7251 (オープンアクセス)
 - 結果: colocation で通信 **52〜57% 減**、さらに merging で **+13%**、合計 **58.5% 減**・
   実行時間 **13.4% 短縮**。
 
-### 1.2 Alvaro et al. (2024) — NotNets
-"NotNets: Accelerating Microservices by Bypassing the Network", arXiv:2404.06581
+### 1.2 Alvaro et al. (2024) — NotNets ★本文確認 (2026-12-14, arXiv PDF 全文)
+Alvaro, Adiletta, Cockroft, Hady, Illikkal, Ramos, Tsai, Soulé, "NotNets: Accelerating Microservices by Bypassing the Network", arXiv:2404.06581 [cs.DC] (2024-04-09, 8 ページ 3 図)。
+URL: https://arxiv.org/abs/2404.06581 / bib: `alvaro2024notnets`。掲載会議は PDF にも arXiv ページにも無い (プレプリント)。
 
-- マイクロサービスでは CPU サイクルの **25〜40% しか業務ロジックに使われない**。
-  残りは通信処理(シリアライズ / HTTP / gRPC コア / カーネル)に費やされる。
-- CXL 共有メモリで RPC をネットワークバイパスし、echo レイテンシを**約1桁削減**。
-- 「通信オーバーヘッドを物理的に消すと大きく効く」ことの定量的裏付けとして引用。
+- **何を減らすか**: マイクロサービス間の RPC の通信処理 (カーネル往復・L7 HTTP・TLS・メモリ確保など)。まとめる単位は「ホスト」「Pod」ではなく、**CXL 3.0 の共有メモリ上のメッセージで RPC を代替し、ネットワークを迂回する** (プロセスは別のまま)。「同居」の提案ではない。
+- **動機の数値 (§1, §2)**: §1 で Facebook の報告として「業務ロジックに使われる計算サイクルは 40% だけ、残りは通信」。§2 の自前計測 (DeathStarBench HotelReservation、8 サービス、mixed-workload_type_1 を 30 分、Go の pprof) では「全サービスで有用な仕事に使われる CPU サイクルは約 25%」(Fig. 1b)。**旧メモの「25〜40%」は、この 2 つの数を並べたもの**。なお本文は「業務ロジック = 25%」であって「通信 = 75%」とは書いていない (残りには gRPC Core・Transport・Serialization・Kernel の内訳がある)。
+- **効果の数値 (§5.2, Table 2)**: 単一ホスト (原文表記は「Google Cloud Platform ec-standard-4」、4 vCPU・16 GB。e2 の誤記かは未確認) で echo RPC の遅延 (μs) は http2 が avg 209 / p99 507 / p99.9 1430、NotNets 試作 (System V 共有メモリ + 循環バッファ、ポーリング) が 30.9 / 97.5 / 420、シリアライズも省くと 8.29 / 23.9 / 187。本文は「ほぼ 1 桁の改善」。**平均で 6.8 倍・25 倍**であり、旧メモの「約 1 桁」は妥当。CPU 使用量・スループット・オートスケールは測っていない。
+- **ベースライン**: gRPC (HTTP/2) の通常の経路 (同一ホスト上の client/server の echo)。サービスメッシュのサイドカーは「あれば 2 倍になる」と §4.1 で言及するのみで測っていない。
+- **測定環境**: §2 の内訳は Intel VTune (microbench) と pprof (HotelReservation)。K8s・HPA・Pod は出てこない。
+- **相手の選び方**: 扱わない (全部の RPC に適用する提案)。
+- **オートスケール**: §4.2 で「共有メモリのプールにサーバを足すスケールアウトを採る」と書くのみ。まとめるとスケールの単位が粗くなる問題は**触れていない** (grep: autoscal / granular / HPA / Pod / Kubernetes いずれも本文に無し)。
+- **静的/動的**: 該当しない (機構の提案)。
+- **位置関係: 背景 (A 群の動機づけ)。衝突しない。** 本研究の「同居で通信 CPU が下がる」理由づけ (通信処理が CPU の大半を占める) を支える。ただし **CXL 共有メモリという別の機構**であり、K8s の Pod 内 localhost 通信ではない。
+- **Related Work 差分 1 文案**: 「NotNets は RPC をネットワークごと共有メモリで置き換えて通信オーバーヘッドを消す提案で、echo の遅延を平均 209 μs から 30.9 μs に下げた。本研究はコンテナ分離を保ったまま Pod 内に同居させ、HPA の台数の刻みとの相互作用を測る。」
+- **引用時の注意**: 「25〜40%」を引くなら「§2: 約 25% (自前計測)、§1: Facebook 報告 40%」と出所を分ける。
 
 ---
 
@@ -236,21 +319,29 @@ URL: https://arxiv.org/abs/2607.15681
   目的は**個々のサービスの台数決定と配置**であり、**どのサービスを同居させるか**の選択ではない。HPA の整数台数ずれによる予約枠の損も扱わない。
   引用して差分（同居の相手選び vs 台数・配置決定）を明示するとよい。全文未読のため引用前に精読を。
 
-#### 6.3.2 Ghemawat, Grandl, Petrovic, Whittaker, Patel, Posva, Vahdat (2023) — abstract／検索要約のみ
-"Towards Modern Development of Cloud Applications", *HotOS 2023*. URL: https://sigops.org/s/conferences/hotos/2023/papers/ghemawat.pdf
-- 要点: アプリを論理的モノリス（コンポーネント集合）として書き、**分割・同居・複製の決定を実行時が自動で行う**。最大 15× 低遅延、9× 低コスト（自己評価）。
-- **本研究との関係: 相補的（観点(2)）。** 同居の決定を自動化する主張だが、同居の基準は通信コスト削減が中心（要約範囲）で、
-  HPA の整数台数や需要の向きは扱わない（未精読のため断定は避ける）。Service Weaver の祖。「モノリス化の動機」の引用先。
+#### 6.3.2 Ghemawat, Grandl, Petrovic, Whittaker, Patel, Posva, Vahdat (2023) — ★本文確認 (2026-12-14, 著者サイト PDF 全文)
+"Towards Modern Development of Cloud Applications", *HotOS '23*, pp. 110--117. DOI: 10.1145/3593856.3595909 (Crossref で確認)。URL: https://sigops.org/s/conferences/hotos/2023/papers/ghemawat.pdf。bib: `ghemawat2023modern`。
+- **何をまとめるか**: アプリを「論理的なモノリス (component の集合)」として書き、実行時が component を**同一 OS プロセスにまとめるか**・複製するか・配置するかを決める (§2, §3.1, §4.1)。同じプロセス内の呼び出しは通常のメソッド呼び出しで、別プロセスなら RPC (§3.1, Fig. 1)。**単位は OS プロセス**で、Pod 内の別コンテナではない。独自のシリアライズ形式 (フィールド番号・型情報を符号化しない) と TCP 上の独自転送を使う (§6.1)。
+- **評価 (§6.1, Table 2)**: 対象は **Online Boutique (本文は "popular web application [41]"、ref [41] = "Online boutique"、11 サービス、gRPC + Kubernetes)**。各言語実装が混在するので全部 Go に移植して比較。Locust で定率負荷、**両方とも「container replicas を自動で増減」(HPA を使うと §6 に明記)**。QPS 10000 で、ベースライン = 移植した通常のマイクロサービス構成 (どれも同居なし): 平均 78 コア・中央値遅延 5.47 ms。提案 (同居なし) 28 コア・2.66 ms。**11 component を 1 プロセスに全部まとめると 9 コア・0.38 ms**。abstract の「遅延最大 15 倍・コスト最大 9 倍」はこの全部入りの値 (78/9 = 8.7、5.47/0.38 = 14.4。**私の計算**)。同居なしの 78 → 28 コアは「ほとんどが独自シリアライズと転送のおかげ」と §6.1 に明記。つまり**同居の効果と、シリアライズ形式を変えた効果が混ざっている**。
+- **指標**: 定常状態で使われた CPU コア数 (HPA 後) と中央値遅延。ノード数・測定点・反復回数・負荷の配合は書かれていない。単一ノードか複数ノードかも不明 (GKE deployer の言及はある)。
+- **まとめる相手の選び方**: 実行時が呼び出しグラフ (chatty な component) から決める想定 (§3.1「2 つの chatty な component を同じプロセスに」、§5.1「call graph から critical path・bottleneck・chatty component を特定して co-location を決める」)。**評価では選んでおらず全部入りのみ**。アルゴリズムは未提示。
+- **オートスケールの扱い**: 実行時が component ごとの replica 数を負荷で増減する (§3.1)。**まとめるとスケール単位が粗くなる問題には触れていない**。ただし §1 は、開発者が分割する理由の 1 つとして「(1) 性能向上: 別々のバイナリは独立にスケールでき、資源利用が良くなる」を挙げており、**独立スケールの利点を認識している**。反論は「over-split するとオーバーヘッドが積み上がる (C1)」。§8.1 は「複数バイナリが必要な場合は未対応、できるだけ少ない本数にまとめるべき」。
+- **静的/動的**: 実行時が動的に決める構想 (プロトタイプの評価は静的な 2 構成)。
+- **位置関係: 相補 (A 群、最近傍の 1 本)。衝突はしない。** 理由: (a) 単位が OS プロセス・再コンパイル・独自 RPC (本研究は Pod 内の別コンテナ・別イメージのまま・gRPC のまま)、(b) ベースラインに「分離 + HPA」を選ぶ点は同じだが、評価は**全部入りのみ**で部分的な相手選びがなく、HPA 下の台数の刻みの議論もない、(c) 指標は総コア数と遅延で softirq は見ない。**最も注意すべき点**: **同じアプリ (Online Boutique) と HPA で「まとめると CPU が減る」を既に示している**。したがって「OB を同居させると CPU が減る」という主張だけでは新規でない。本研究の売りは「部分的にまとめる相手選び × HPA の台数の刻み」に絞る。
+- **Related Work 差分 1 文案**: 「Ghemawat らは Online Boutique を 1 プロセスに全部まとめると HPA 下で 78 コアが 9 コアになると報告したが、これは独自シリアライズへの置換を含む全部入りの 1 点であり、部分的な相手選びと台数の刻みは扱っていない。本研究は Pod 内のコンテナ同居で、通信コストを下げる効果と HPA の刻みによる予約枠の増加を、同居の相手ごとに測る。」
+- **査読で突かれうる点**: 「Ghemawat らが OB で既出では」→ 上の (a)(b)(c) と、78 → 28 コアが同居でなく通信実装の差である点 (§6.1 の原文) で答える。
 
-#### 6.3.3 Fusionize / Fusionize++ / Konflux（FaaS の関数融合）— abstract のみ
-- Schirmer, Scheuner, Pfandzelter, Bermbach, "Fusionize++: Improving Serverless Application Performance Using Dynamic Task Inlining and
-  Infrastructure Optimization", *IEEE Trans. Cloud Computing* (DOI 10.1109/TCC.2024.3451108), arXiv:2311.04875。
-  細粒度関数の融合で遅延・コスト 35% 超削減。実行時監視で融合構成を動的に調整。
-- Kowallik, Schirmer, Bermbach, "Konflux: Optimized Function Fusion for Serverless Applications", arXiv:2601.11156 (2026-01)。
-  融合構成を局所エミュレートして評価。最適構成は課金モデルに強く依存。
-- **本研究との関係: 相補的／類比。** 「細かい単位を同じ実行単位にまとめると通信オーバーヘッドが減る」点は同じ主題の別基盤（FaaS）。
-  FaaS は課金が実行時間比例でスケールが関数単位自動のため、**HPA の整数台数・予約枠の損**という本研究の損の機構は無い。
-  相手選びの基準は呼び出しパターン（通信）で、需要の向きではない（abstract 範囲）。
+#### 6.3.3 Fusionize / Fusionize++ / Konflux (FaaS の関数融合) — ★Fusionize++ は本文確認 (2026-12-14, arXiv:2311.04875v2 全文)。IC2E 2022 版と Konflux は未読
+- Schirmer, Scheuner, Pfandzelter, Bermbach, "FUSIONIZE++: Improving Serverless Application Performance Using Dynamic Task Inlining and Infrastructure Optimization", *IEEE Trans. Cloud Computing* 12(4):1172--1185, 2024, DOI 10.1109/TCC.2024.3451108 (Crossref 確認)。bib: `schirmer2024fusionizepp`。冒頭に「IC2E 2022 の Fusionize [18] の拡張版」とある。
+- 元版: Schirmer ほか, "Fusionize: Improving Serverless Application Performance through Feedback-Driven Function Fusion", *IEEE IC2E 2022*, pp. 85--95, DOI 10.1109/IC2E55432.2022.00017 (Crossref で書誌のみ確認、本文未読)。bib: `schirmer2022fusionize`。
+- Kowallik, Schirmer, Bermbach, "Konflux: Optimized Function Fusion for Serverless Applications", arXiv:2601.11156 (2026-01-16)。Crossref には IC2E 2026 (pp. 137--147) として登録。未読 (書誌のみ。bib 未登録)。
+- **何をまとめるか**: FaaS の「task (開発者が書く細かい関数)」を、同じ「function (AWS Lambda にデプロイする単位)」の中にインライン展開する (fusion group, §3.1)。まとめる単位は**同一関数 = 同一プロセス内の関数呼び出し**。目的は呼び出しオーバーヘッド (HTTP で約 50 ms、§2)、二重課金 (同期呼び出しで待つ側も課金される)、cold start の連鎖の削減。
+- **評価 (§5)**: AWS Lambda (Node.js)。3 つのユースケース。TREE (合成)、IOT、WEB (**microservices-demo [28] を 17 task に改作した EC サイト、DynamoDB 使用**。frontend・cart・checkout・メール送信・決済など)。負荷は 10 rps を 100 秒 (OPT)、5→40 rps の階段 (SCALE)。ベースライン = 全 task が別関数 (setup_remote、全呼び出しが HTTPS)。指標 = 中央値の request-response 遅延と呼び出し 1 回あたりの課金額。abstract の「35% 超」は **IoT の例** (IOT-OPT: コスト 36% 減 22.9→16.8 $pmi、遅延 37% 減 237→171 ms)。WEB-OPT はコスト半減 (1.9→0.82 $pmi)、遅延は 59→57 ms でほぼ同じ (§5.4)。WEB-SCALE: opt は remote と同じ遅延 65 ms、local は 460 ms (7 倍遅い)。
+- **相手の選び方**: ヒューリスティック。**同期呼び出しは同じ group にまとめ、非同期呼び出しは別 group に切り出す** (§4 Path Optimization)。実行時の監視から呼び出しグラフを作り、1000 リクエストごとに最適化して再デプロイ (動的、§3.2, §5.3.1)。通信量や需要の向きは見ない。「全部まとめる (setup_local)」は cold start では安いが遅延が桁で悪い (TREE-COLD で 23,882 ms 対 5,380 ms)、つまり**全部入りも分離も最適ではない**と書く点は本研究と同じ向き。
+- **オートスケールの扱い**: FaaS 基盤が関数単位で自動で増やす (§2)。本文の SCALE 実験は「負荷を階段状に増やしたとき cold start がどうなるか」で、**関数をまとめるとスケール単位が粗くなる問題・台数の刻みによる予約枠の増加は議論していない** (課金は実行時間比例で、確保した枠という概念が無い)。§6 でも触れていない。
+- **限界 (§6)**: 評価は CPU 計算と DynamoDB のみ、他サービスの性能変動は未検証。最適化戦略 (ヒューリスティック) は主題でないと断っている。WEB-OPT で呼び出しの種類ごとに最適な fusion が違いうる (「root task ごとに別の setup」) と書く。
+- **位置関係: 相補 (類比、A 群の別分野)。衝突しない。** 理由: 基盤が FaaS (課金が実行時間比例・スケールが関数単位の自動) で、HPA の整数台数・予約枠の損という機構が存在しない。指標は課金額と遅延で softirq や CPU 時間ではない。選び方は同期/非同期の呼び出しの性質で、通信量でも需要の向きでもない。
+- **Related Work 差分 1 文案**: 「Fusionize は FaaS で細かい関数を同一関数にインライン展開し、同期呼び出しを融合して課金額と遅延を 35% 以上下げた (IoT の例)。FaaS では課金が実行時間に比例するため、まとめたことによる台数の刻みの粗さは問題にならない。本研究の対象はコンテナオーケストレータの HPA で、この点が損になりうる。」
 
 #### 6.3.4 Erms — ASPLOS 2023 — abstract（検索要約）のみ
 "Erms: Efficient Resource Management for Shared Microservices with SLA Guarantees", *ASPLOS 2023*. DOI: 10.1145/3567955.3567964（ACM 検索ヒット URL 由来、本文未取得）
@@ -821,6 +912,10 @@ HPA は実運用でも周波数で変わる CPU 時間を見て台数を決め�
 - [ ] **(2026-11-10 追加、アヌビス対処案の判定) 実測で分かったこと 2 つ**: (1) SS の Java 4 コンテナの JVM は `openjdk 1.8.0_111` でコンテナを認識しない (UseContainerSupport / ActiveProcessorCount 無し)。ノード 16 コアを前提に `CICompilerCount=12`・`ParallelGCThreads=13` (`java -XX:+PrintFlagsFinal -version` を buygroup の shipping で実行、主任も再確認)。限界 / 実験環境の節に書く。(2) 温まった Pod でも 15 s 単位の単発の跳ねがある。台数固定 `sockshop/experiments/results-mix-cpu3b-series.csv` で「Pod の中央値 + 0.7×枠」を超えるサンプルの割合は shipping 2.8% (58/2092、最大 235m = 枠 18m の 1300%)、queue-master 1.6%、orders 0.9%、carts 0%。readiness 遅延では消せない → HPA 側の対策 (scaleUp の様子見) が要る理由として方法節に書く。出所スクリプト: TODO (アヌビスと主任のその場の python、ファイル化していない)。
 - [ ] **対処案の判定 (アヌビス 2026-11-10、未実施)**: 推奨 = readiness 180 s + scaleUp stabilizationWindow 120 s・policy Percent 100/60s + WARM 300 s + 暴走の印 (最大台数 = HPA_MAX など) を付けて全件報告 (除外しない)。不可 = controller-manager フラグ (Ready 後に効かない)、CPU limit 引き下げ (スロットリング)、ウォームアップ延長だけ (減るのを待つだけ、上から下りた台数は OB と比べられない)。要修正 = JVM スレッド数の明示 (枠と ρ の取り直しが要る)、開始台数の変更 (感度分析として)、枠の下限。書くこと: scaleUp の設定を OB と変えるなら OB で同じ設定の対照を取り「台数が変わらない」と示す / arm1 では Go の payment・user も 180 s Ready にならない非対称を限界に書く / 「arm1 の損は JVM 1 つの跳ねが Pod 全体を引きずった作りものでは」への対照 (分離と arm1 の予測超えの増加回数を並べる)。引用前に原典確認: K8s HPA doc の behavior 節、KEP-853、JDK-8146115 (8u191 のコンテナ対応)。
 - bib key と確認度: `dashtbani2025` ★本文 / `k8shpa` ★原文 / `k8sprobes` ★原文 / `gkestartupboost` ★原文 (ベンダ記事) / `springcrac` ★原文 (一部) / `jep515` ★原文 (Summary) / `barrett2017warmup` abstract のみ (引用前に読む)。BlaBlaCar は本文未取得のため bib に入れていない。
+- [ ] **(2026-12-18 ユーザ方針、値は未決) 暴走対策の方向**: (1) HPA の増設窓を大きくする (ユーザ「かなり大きくしてみてもいい」「増えるのが遅れるのは仕方ない」)。方法節に値と理由 (温まった Pod でも 15 s 単位の単発の跳ね、§9.16 の実測 (2)) を書く。OB は 30 s なので、OB で同じ窓の対照を取るか OB も取り直す (アヌビス 11/10)。追従が遅れる分の取りこぼしは結果として全件報告。(2) 枠に下限を付けず、基準配合の負荷を重くして枠を大きくする (ユーザ案)。12/18 具体化: ρ の格子で購入 b を強め、基準配合を購入寄りにする (購入専用のサービスの枠は基準の b に比例するため)。方法節: 格子と基準の購入比を OB (b50v150) と変えた理由 = Java の購入側サービスの枠が小さく、単発の跳ねで台数が暴走したため。方法節: 基準配合の選び方と、OB の基準 (b50v150・3 台) との違い。限界: 重い基準では 1 台の front-end が頭打ちになり D1 を 1 台で実測できない → 回帰式からの算出か 2 台合計にしたと書く。
+- [ ] **(2026-12-18 ユーザ決定) 基準配合の D1 は回帰式からの外挿**: ユーザ「回帰の式で外挿しよう。それが一番理にかなっている」。理由 = SS の front-end は Node.js 単一スレッドで 1 台約 1.04 コアが上限 (ターボ無しの周波数固定でさらに下がる見込み)、購入寄りの重い基準を 1 台で実測すると front-end が律速して全サービスの CPU が下がる。方法節: 「基準配合の 1 台の CPU は、格子 (1 台、頭打ちの手前) の回帰式 c+βb+νv から求め、枠 = D1/1.5 とした」。OB は基準 b50v150 を 1 台で実測した (式が同じでも D1 の出し方が違う) ことを明記。査読への備え: 外挿の妥当性 = 格子内の直線の当てはまり (R²・残差) と、基準配合の 2 台の実測との比較 (実施するかは未決)。限界: 格子の外で CPU が直線から曲がる可能性 (OB で 1 台 b100v150 は飽和で外した経緯、§9.31)。不採用にした案 = front-end の複数プロセス化 (独自イメージ)、front-end だけ台数を増やして測る。
+- [ ] **(2026-12-18 ユーザ決定) 時間設計はアプリごとに決め、OB とそろえない = 限界として書く**: ユーザ「基本的に時間設計はOBと揃えなくてもいい。アプリケーションによって計測時間が異なるのは研究の限界である」。SS は増設窓を長くする (Java の単発の跳ね対策) ので、ウォームアップと計測時間も伸ばす (ユーザ「計測時間は伸ばした方がいい。台数が揺れたとき面倒なことになる」)。方法節: アプリごとの HPA 窓・WARM・MEAS の表と、SS で伸ばした理由 (台数固定 mc3b で Java の跳ねが最長 49 s、HPA から見て約 100 s)。限界節: 時間設定がアプリ間で異なるため、アプリ間の損の大きさの直接比較はしない (比べるのは各アプリ内の分離 vs 同居)。値 (12/18 計画書 `sockshop/experiments/PLAN-ss-hpa1.md`、理由と経緯もそこ): 増設 180 / 減少 120 / WARM 600 / MEAS 600 s。WARM はスモークで台数が最後に変わった時刻の 95 パーセンタイルを測って確かめる。跳ねの持続時間の出所 `sockshop/experiments/analyze_spike_runs.js` → `analysis-spike-runs.txt`。
+- [ ] **訂正 (2026-12-18)**: smoke-hpa-arm1-ready180 の shipping 1 台目の跳ね (負荷開始 47〜63 s、327→827%) は、慣らし 300 s (b20v100) の後なので「最初のリクエストでの JIT」ではない (Claude の説明を訂正)。2 回目 (新しい Pod の Ready 直後 249〜345 s、252→363%) は慣らしを受けていない Pod なので JIT の可能性が残る。正体 (GC か等) は未確認。
 
 ### 9.17 3 つ目のアプリの選定と、HPA 論文でのベンチマークの使われ方 (2026-11-10 追加。詳細は §13)
 
@@ -1120,6 +1215,38 @@ HPA は実運用でも周波数で変わる CPU 時間を見て台数を決め�
 - [ ] **アヌビス点検 2 回目 (2026-12-17、smoke2b/2c の 20 点から、読むだけ)**: 総合 = 条件付きで本番に進める。取得の面は掲載可 (取りこぼし 0・窓の失敗 0・start_ok 20/20・窓 280.0 s、台数の時間平均と Pod 数が一致、帰属させた損と namespace 全体の予約の差が 0.023 コア以内)。**本番前に必須**: (1) 事前登録 (組 × 配合の予測台数・予測損、判定規則 = 最頻値の不一致、損の式、解析スクリプト)。rho-sn1 の一次式 + HPA 規則でスモークの 20 点の予測は全部当たる = 後から書くと当てはめに見える。(2) 検証の形: 今の 5 配合では Δρ 有限の組の予測が全部 損 0、経路違いは基準以外 4/4 引きずり → Δρ の大小は区別できない。(a) 「経路が同じか違うか」の二択 + 投稿側の同経路対照 compose+text、または (b) 読みどうしが割れる配合 (例 U200C300: utl 2 台・nginx 1 台・pstore 境目。C=300 は rho-sn1 の範囲外の外挿、投稿 +18 万件/点) を足す。**推奨**: 同居の後に分離を 1〜2 サイクル足して時間のドリフト確認 (CPU・softirq の交絡) / やり直しは新しい OUT に (鍵に起動回が無く記録が混ざる) / 窓の途中だけの Pod の CPU が 6〜47% 過大 (cpu-raw から解析側で直す) / 損は台数の差で数え、コアは参考 (枠の大きさで決まるので Δρ の効果として並べない) / 組とアームが 1 対 1 の交絡は限界に書く / compose+text は text の利用率の揺れ (24〜107%) によるノイズの引きずりを別区分に。**OB との比較**: Δρ の数値・回数をアプリ間で並べるのは不可 (枠 ÷1.0 で段が粗い・ρ の測り方の違い)、予測の的中率と「経路違いは引きずる」の質的一致まで。所要 約 24 h (pD を足すと約 28 h)。痛い査読コメント = 「Δρ 有限の組は 1 回も引きずっていない」→ (b) で反論可。
 - [ ] **アヌビス点検 3 回目 (2026-12-18、smoke3 の 30 点から、読むだけ)**: 総合 = 条件付き go。取得の面 = 損 (時間平均の台数) を results.csv から 35 行すべて再現、予約の差と一致 (ずれは組の外の小さいサービスの揺れで最大 58 m)、smoke2 と重なる配合で台数・予約が完全一致、smoke3 の見込みは PLAN-smoke3.md の sha256 で事前固定を確認 (35/35 的中)。**必須**: (1) 事前登録ファイルを coloc-sn2/ に置いてから起動 (予測台数・損、判定 = 最頻値の不一致、同数・揺れの扱い、小さいサービスの揺れは別区分、除外条件、主単位 = 引きずられた側の台数 [台]・m は参考、分離の基準 = 12 回平均と分かれ方) / (2) 主張の形: 今の 5 配合では Δρ 有限の組は全て損 0 予測 = 「経路が同じか違うか」の二択しか言えない (Δρ 0.216 と 0.399 の区別は不可)。段階を見るなら読みどうしが割れる配合 (例 U600C50、推測・境目なので先にスモーク) / (3) CPU・softirq を出すなら途中 Pod の時間重み補正と、node CPU・softirq の生カウンタ保存 (今は coloc_point.py 215-216 行で increase()、11/20 の規則に反し出し直せない)。出さないなら事前登録に書く / (4) 新しい組・配合は 1 点でも実機で通す / (5) 分離を同居の後に足すならサイクル番号の重複を避ける仕組み。**限界節に書く**: 組とアームが 1 対 1 / 経路違いの 4 組は全て compose を含み独立でない (pD・pE が損 0 なので「compose なら何でも引きずる」ではないことは示せる) / 5 配合は組の結果で実質 3 種類 / 枠を基準 2 台で作ったので基準の損 0 は自明 / 単一ノード・最大 3 台の粗い段 / localhost の確認は ESTABLISHED の本数で通信量ではない。サイクル: 同居 3 は妥当 (境目は U200C200 の utl 1 台 67〜71% のみ)、分離 12 は過剰だが害は時間だけ (前 9〜10・後 2〜3 に分ける案)。出所: `~/ダウンロード/DeathStarBench/rendered/coloc-sn2/smoke3/results.csv`・`smoke3-pairs.csv`・`hpa-timeline.csv`・`cpu-raw.csv`。本番の解析スクリプト TODO。
 - [ ] **本番 main1 の結果 (2026-12-19、事前登録 PREREG-main.md に対して)**: 同居 105 個 (7 組 × 5 配合 × 3 回) = 有効 104・議論の余地あり 1・除外 0、予測どおり 104/104。経路が同じ組 (nginx+utl・utl+pstore・compose+text・compose+unique-id) は全配合で損 0、経路違い 3 組 (compose+pstore/nginx/utl) は基準以外の 4 配合で全回引きずり (+2 台)。分離 12 回は組のサービスで sd 0。**本文に書く形は事前登録 §1 の二択まで** (Δρ 0.216 と 0.399 は区別できない)。限界は事前登録 §9。CPU は主張に使わない (§7)。出所: `~/ダウンロード/DeathStarBench/rendered/coloc-sn2/main1/main-pairs-summary.csv`・`main-sep-baseline.csv` (analyze_main.py)。TODO: アヌビスに結果の点検。
+
+### 9.37 Related Work の構成と、各群の引用の仕方 (ユーザ決定 2026-12-14) — Related Work・方法節・実験環境の節
+
+修士論文の Related Work と、方法節・実験環境の節での引用の役割をユーザと決めた。売りは「必要台数の伸び方が揃う相手と同居しないと HPA で無駄が出る」([[pitch-scale-affinity]])。
+
+- **A 群 = 同居・統合そのもの (確定)**: 差分を必ず書く (書かないと既出扱い)。候補 `wickramanayaka2022` (ICTer)、`buzato2025`・`buzato2026ijnc`、NotNets (Alvaro 2024, arXiv:2404.06581)、Ghemawat ほか 2023、Fusionize。書き方は「通信量 (affinity) で相手を選ぶ／束ねる。本研究は台数の伸び方 (ρ) も見る」。
+- **B 群 = オートスケール (HPA) (確定)**: 背景。競合ではない。`k8shpa`、`sachidananda2022cola`、`qiu2020firm`、`luo2023erms`、`baarzi2021showar` など。「台数は決めるが、同居 (Pod 内の複数コンテナ) を前提にしていない」(§13.10.0: 29 本中 0 本)。
+- **C 群 = 需要モデル・相関統合 (確定)**: ρ の祖先として引く。競合ではない。
+  - 測り方の元祖: `stewart2005nsdi` (★原典確認、§6.1.1)。分離で種類別 CPU を測り回帰で配置後を予測 = 本研究の β・ν の測り方と同じ手順。「既存手法に倣った」と書ける。
+  - 考え方の対比: Verma ほか 2009 (★原典確認、§6.2.1)。ピークがずれる相手ほど得 (統合)。本研究は逆向きで、伸び方が揃う相手ほど損がない (HPA が Pod 単位で台数を決めるため)。
+  - 文言案: 「サービスの CPU 需要をリクエスト種類ごとに分解して予測する手法は Stewart らに遡る。負荷の相関を統合の判断に使う研究もあるが、そこではピークがずれる相手ほど得をする。HPA 下の Pod 同居では、逆に伸び方が揃う相手ほど損がない。」
+- **D 群 = 計測の作法**: ユーザ「必要ないかも、逆に引用できる論文があればほしい」。**設定は論文に倣って決めたものではない**ので「[X] に倣って」とは書かない。「先行研究と同水準」「先行研究でも同様の扱い」の**補強**として引く。候補 (§9.27・§9.29・§9.30 から):
+  - 反復回数 3〜12 回: `nguyen2020hpa` (10)・`buzato2026ijnc` (6)・`henning2024theodolite` (3、理由「時間と統計の妥協点」)・`nilsen2023gke` (3)。
+  - HPA 実験の手順 (一定レートを変えて台数・性能を読む): `nguyen2020hpa`、`sachidananda2022cola`、`buzato2026ijnc`。「同じ測定窓」とは書けない (§9.27)。
+  - 周波数固定 (ターボ無効の先例): `gan2019dsb`・`fried2020caladan`・`ousterhout2019shenango`・`zhu2022meshinsight`・`savasci2024pads` + Intel Datasheet・Linux intel_pstate 文書 (§9.30)。
+  - limits を縮めない: `shetty2025cpulimits` (§9.23)。
+  - [ ] ユーザに候補一覧を見せて、使うものを決める (未決)。
+- **E 群 = ベンチマーク選定 (方針決定)**: ユーザ「水平スケーリングを研究した論文で幅広く利用されているから、でいいかも」。根拠は §13.10.1 の集計 (HPA 論文 29 本中 OB 9 (SHOWAR 訂正後)・SS 6・SN 5)。文言案: 「対象アプリには、水平スケーリングの研究で広く評価に使われている Online Boutique と Sock Shop を用いた [COLA, SHOWAR, Smart HPA, PBScaler, Buzato ほか]。」引く論文の組 (各アプリから 2〜3 本) は未決。SN・TT を使う場合は同表から足す。
+- [x] **bib に無い重要文献を追加する** (2026-12-14 完了): `verma2009consolidation`・`meng2010multiplexing`・`hassan2020granularity`・`alvaro2024notnets`・`ghemawat2023modern`・`schirmer2024fusionizepp`・`schirmer2022fusionize`・`sockshop` を fose2026.bib に追加。NotNets・Ghemawat・Fusionize++ は本文精読済み (§1.2・§6.3.2・§6.3.3、§9.38)。Meng・Hassan・Fusionize (IC2E 2022) は書誌のみ。
+- [ ] **§1〜§5 が古い**: 2026-06 の再構成のままで、主張が「同居で CPU/req が下がる」。A・B 群の表を作るときに現行の主張 (スケールの親和性) へ書き直す。
+- [ ] 次の手順: A 群の文献ごとに「何を言っているか／本研究との違い」を 1 行ずつの表にする。
+
+### 9.38 A 群の精読結果 (NotNets・Ghemawat・Fusionize) と Related Work の書き方 (2026-12-14 追加。詳細は §1.2・§6.3.2・§6.3.3)
+
+- [ ] **Related Work (A 群) に Ghemawat ほか 2023 を必ず入れ、差分を書く** (`ghemawat2023modern`、★本文確認 2026-12-14)。理由: **評価対象が Online Boutique + HPA で本研究と同じ** (§6.1、ref [41] = "Online boutique")。全部入り 1 プロセスで 78 コア → 9 コア、中央値遅延 5.47 → 0.38 ms (Table 2)。ただし同居なしでも 78 → 28 コアで、「ほとんどは独自シリアライズと転送のおかげ」(§6.1 の趣旨) なので、同居の効果と通信実装の差が混ざる。差分: (a) 単位が OS プロセス・独自 RPC (本研究は Pod 内の別コンテナ・gRPC のまま)、(b) 部分的な相手選びが無い (全部入りのみ)、(c) HPA の台数の刻みに触れない、(d) softirq を見ない。
+  - 査読で「OB の同居は既出では」と言われたら: 上の差分と、本研究の売りは「CPU が減る」ことではなく「相手選び × HPA の刻み」であること ([[pitch-scale-affinity]])。
+  - 触れてはいけない書き方: 「OB を同居させると CPU が減ることを初めて示した」は Ghemawat と衝突するので書かない。
+- [ ] **Ghemawat §1 の原文**を、スケール単位の論点の引用に使える: 開発者が分割する理由の 1 つ「(1) It improves performance. Separate binaries can be scaled independently, leading to better resource utilization.」 (§1)。同居すると独立スケールが失われる、という本研究の論点を、先行研究も**分割の利点として認識している**ことの根拠になる。ただし彼らはこの点を評価していない。
+- [ ] **NotNets の数字の引き方** (`alvaro2024notnets`): 「業務ロジックに使われる CPU サイクルは約 25% (自前計測、DeathStarBench HotelReservation、Fig. 1b、§2)。Facebook 報告は 40% (§1)」と出所を分ける。「通信が 75%」とは本文に書かれていない。静的に CPU 内訳を引く動機づけとして使い、同居の効果の根拠にはしない (NotNets は CXL 共有メモリの提案で、同居ではない)。
+- [ ] **Fusionize (`schirmer2024fusionizepp`) の引き方**: 「関数融合 (FaaS) では同期呼び出しを融合し非同期は分ける」。課金が実行時間比例でスケールが関数単位なので、台数の刻みの損が出ない、と書いて本研究の問題設定の違いを示す。abstract の「35% 超」は IoT の例 (IOT-OPT 36%/37%) で、WEB (microservices-demo 改作 17 task) はコスト半減・遅延ほぼ同じ (§5.4)。**「35% 削減」を一般的な効果として書かない。**
+- [ ] **A 群の比較表の列** (3 本 + ICTer + Buzato): まとめる単位 / ベースライン / 指標 / 相手の選び方 / オートスケールの扱い / 静的か動的か。この 3 本のうちオートスケールの刻みを論じたものは 0 本 (Ghemawat は HPA を使うが刻みの議論なし、NotNets は言及のみ、Fusionize は FaaS で機構が無い)。「空白」として書くなら、検索範囲 = 本節の読了 3 本 + §6.4 の WebSearch に限ると添える。
+- [ ] 未読で残るもの: Fusionize IC2E 2022 (書誌のみ)、Konflux (arXiv:2601.11156、Crossref では IC2E 2026 掲載、書誌のみ・bib 未登録)、Meng 2010 (abstract のみ)、Hassan 2020 (本文は読まない方針)。引用前に必要なら読む。
 
 ## 10. 負荷の配合 (workload mix) と強度を、測定点としてどう決めるか (2026-10-19)
 
