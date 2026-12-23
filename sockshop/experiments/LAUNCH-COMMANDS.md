@@ -158,3 +158,11 @@ JAVA_READY_DELAY=180 POINTS="b16v160" CYCLES=1 CSV=/home/mizuki/ダウンロー�
 ```sh
 CYCLES=1 nohup bash /home/mizuki/ダウンロード/msa/sockshop/experiments/measure-stress2.sh > /home/mizuki/ダウンロード/msa/sockshop/experiments/stdout-stress2.txt 2>&1 &
 ```
+
+## smoke-ss-pin (周波数固定の ρ 計測 mix-cpu4b に向けたスモーク)
+- 2026-12-23 14:35:53 起動 (ログの START 14:35:53、版の行 commit=c8bae6e dirty=0)。ユーザ「全てやっておいていいよ」(計画書・スモーク・コミット)。計画 `PLAN-ss-rho-pin1.md` §7。起動前に周波数固定を確認 (cpu0 2100/2100、cpu8 1500/1500、no_turbo=1)。ブロック前の固定確認も通った。3 点 × 1 台・2 台 × 1 サイクル、見込み約 45 分。結果: **実行 (DONE 15:24:29、exit 0、6/6 点)**。取りこぼし 0・失敗 0・order_failed 0・除外 0。close_every=20、new_conns ≈ 要求数÷20 + VU 数 (b0v140 2550 / b40 1450 / b20v35 1360)。k6 の imageID = 固定した digest (Prometheus kube_pod_container_info で確認)。**carts の 1 Pod が 2 台ブロックの立ち上げ直後 (15:00:33 起動 → 15:01:14) に OOMKilled (メモリ上限 500Mi) で 1 回再起動**。最初の計測窓 (15:09〜) より前なので値には入っていない。過去の mix-cpu3b・stress2・smoke-ss-times2 のログでは再起動 0。
+
+```sh
+cd /home/mizuki/ダウンロード/msa && CLOSE_EVERY=20 SEED=20261223 PIN_CHECK=1 POINTS="b40 b0v140 b20v35" REPLICAS="1 2" CYCLES=1 CSV=/home/mizuki/ダウンロード/msa/sockshop/experiments/smoke/smoke-ss-pin-20261223.csv nohup bash /home/mizuki/ダウンロード/msa/sockshop/experiments/measure-mix-cpu.sh > /home/mizuki/ダウンロード/msa/sockshop/experiments/smoke/stdout-smoke-ss-pin-20261223.txt 2>&1 &
+```
+- 2026-12-23 追記 (smoke-ss-pin の後): ユーザ了承「いいよ」で `../normal/carts.yaml`・`orders.yaml`・`shipping.yaml`・`queue-master.yaml` のメモリ上限を 500Mi → 1000Mi (requests・CPU 上限は不変、JAVA_OPTS の -Xmx128m も不変)。スモーク中の最大使用量 carts 436 / shipping 404 / orders 392 / queue-master 357 MiB、ノードの空きは最小 20.3 / 30.9 GiB。CPU: 計測窓の中の絞りは最大 2.2%、Java は Pod の起動直後だけ上限 2000m に当たる (期間全体の絞り 1.7〜4.0%、OOMKilled した carts のコンテナは 55.9%)。本走はこの変更の後のマニフェストで測る。

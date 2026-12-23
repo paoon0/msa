@@ -35,7 +35,7 @@ spec:
             memory: 300Mi
           limits:
             cpu: 2000m
-            memory: 500Mi
+            memory: 1000Mi   # 2026-12-23 500Mi→1000Mi (ユーザ了承)。smoke-ss-pin で carts が起動直後に OOMKilled、Java 4 つは最大 357〜436Mi。ヒープは -Xmx128m 固定なので CPU には効かない見込み
         ports:
         - containerPort: 80
         securityContext:
