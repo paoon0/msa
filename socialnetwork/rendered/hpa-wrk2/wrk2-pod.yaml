@@ -1,0 +1,11 @@
+# wrk2 をクラスタ内でビルド・実行するための作業用 Pod (ホストに gcc/docker が無いため)
+apiVersion: v1
+kind: Pod
+metadata: { name: wrk2 }
+spec:
+  restartPolicy: Never
+  containers:
+  - name: wrk2
+    image: ubuntu:22.04
+    command: ["sleep","infinity"]
+    resources: { requests: { cpu: "1", memory: 512Mi }, limits: { cpu: "4", memory: 2Gi } }

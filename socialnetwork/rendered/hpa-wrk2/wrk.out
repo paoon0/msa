@@ -1,0 +1,297 @@
+Running 10m test @ http://nginx-thrift:8080/wrk2-api/home-timeline/read
+  4 threads and 100 connections
+
+  Thread calibration: mean lat.: 2499.720ms, rate sampling interval: 9510ms
+  Thread calibration: mean lat.: 2731.014ms, rate sampling interval: 10018ms
+  Thread calibration: mean lat.: 2413.089ms, rate sampling interval: 9699ms
+  Thread calibration: mean lat.: 2622.642ms, rate sampling interval: 11157ms
+reconnect_socket
+reconnect_socket
+reconnect_socket
+reconnect_socket
+reconnect_socket
+reconnect_socket
+reconnect_socket
+reconnect_socket
+reconnect_socket
+reconnect_socket
+reconnect_socket
+reconnect_socket
+reconnect_socket
+reconnect_socket
+reconnect_socket
+reconnect_socket
+reconnect_socket
+reconnect_socket
+reconnect_socket
+reconnect_socket
+reconnect_socket
+reconnect_socket
+reconnect_socket
+reconnect_socket
+reconnect_socket
+reconnect_socket
+reconnect_socket
+reconnect_socket
+reconnect_socket
+reconnect_socket
+reconnect_socket
+reconnect_socket
+reconnect_socket
+reconnect_socket
+reconnect_socket
+reconnect_socket
+reconnect_socket
+reconnect_socket
+reconnect_socket
+reconnect_socket
+reconnect_socket
+reconnect_socket
+reconnect_socket
+reconnect_socket
+reconnect_socket
+reconnect_socket
+reconnect_socket
+reconnect_socket
+reconnect_socket
+reconnect_socket
+reconnect_socket
+reconnect_socket
+reconnect_socket
+reconnect_socket
+reconnect_socket
+reconnect_socket
+reconnect_socket
+reconnect_socket
+reconnect_socket
+reconnect_socket
+reconnect_socket
+reconnect_socket
+reconnect_socket
+reconnect_socket
+reconnect_socket
+reconnect_socket
+reconnect_socket
+reconnect_socket
+reconnect_socket
+reconnect_socket
+reconnect_socket
+reconnect_socket
+reconnect_socket
+reconnect_socket
+reconnect_socket
+reconnect_socket
+reconnect_socket
+reconnect_socket
+reconnect_socket
+reconnect_socket
+reconnect_socket
+reconnect_socket
+reconnect_socket
+reconnect_socket
+reconnect_socket
+reconnect_socket
+reconnect_socket
+reconnect_socket
+reconnect_socket
+reconnect_socket
+reconnect_socket
+reconnect_socket
+reconnect_socket
+reconnect_socket
+reconnect_socket
+reconnect_socket
+reconnect_socket
+reconnect_socket
+reconnect_socket
+reconnect_socket
+reconnect_socket
+reconnect_socket
+reconnect_socket
+reconnect_socket
+reconnect_socket
+reconnect_socket
+reconnect_socket
+reconnect_socket
+reconnect_socket
+reconnect_socket
+reconnect_socket
+reconnect_socket
+reconnect_socket
+reconnect_socket
+reconnect_socket
+reconnect_socket
+reconnect_socket
+reconnect_socket
+reconnect_socket
+reconnect_socket
+reconnect_socket
+reconnect_socket
+reconnect_socket
+reconnect_socket
+reconnect_socket
+reconnect_socket
+reconnect_socket
+reconnect_socket
+reconnect_socket
+reconnect_socket
+reconnect_socket
+reconnect_socket
+reconnect_socket
+reconnect_socket
+reconnect_socket
+reconnect_socket
+reconnect_socket
+reconnect_socket
+reconnect_socket
+reconnect_socket
+reconnect_socket
+reconnect_socket
+reconnect_socket
+reconnect_socket
+reconnect_socket
+reconnect_socket
+reconnect_socket
+reconnect_socket
+reconnect_socket
+reconnect_socket
+reconnect_socket
+reconnect_socket
+reconnect_socket
+reconnect_socket
+reconnect_socket
+reconnect_socket
+reconnect_socket
+reconnect_socket
+reconnect_socket
+reconnect_socket
+reconnect_socket
+reconnect_socket
+reconnect_socket
+reconnect_socket
+reconnect_socket
+reconnect_socket
+reconnect_socket
+reconnect_socket
+reconnect_socket
+reconnect_socket
+reconnect_socket
+reconnect_socket
+reconnect_socket
+reconnect_socket
+reconnect_socket
+reconnect_socket
+reconnect_socket
+reconnect_socket
+reconnect_socket
+reconnect_socket
+reconnect_socket
+reconnect_socket
+reconnect_socket
+reconnect_socket
+reconnect_socket
+reconnect_socket
+reconnect_socket
+
+-----------------------------------------------------------------------
+Test Results @ http://nginx-thrift:8080/wrk2-api/home-timeline/read 
+  Thread Stats   Avg      Stdev     99%   +/- Stdev
+    Latency     3.09m     2.62m    8.64m    62.01%
+    Req/Sec     8.75      5.55    29.00     86.64%
+  Latency Distribution (HdrHistogram - Recorded Latency)
+ 50.000%    2.21m 
+ 75.000%    5.16m 
+ 90.000%    7.32m 
+ 99.000%    8.64m 
+ 99.900%    8.97m 
+ 99.990%    9.17m 
+ 99.999%    9.25m 
+100.000%    9.25m 
+
+  Detailed Percentile spectrum:
+       Value   Percentile   TotalCount 1/(1-Percentile)
+
+     953.855     0.000000            1         1.00
+   16343.039     0.100000         2184         1.11
+   34668.543     0.200000         4364         1.25
+   60227.583     0.300000         6546         1.43
+   90963.967     0.400000         8730         1.67
+  132710.399     0.500000        10911         2.00
+  163446.783     0.550000        12003         2.22
+  200671.231     0.600000        13095         2.50
+  236584.959     0.650000        14186         2.86
+  272891.903     0.700000        15280         3.33
+  309329.919     0.750000        16368         4.00
+  329777.151     0.775000        16912         4.44
+  351010.815     0.800000        17460         5.00
+  376963.071     0.825000        18002         5.71
+  397148.159     0.850000        18551         6.67
+  418119.679     0.875000        19094         8.00
+  428343.295     0.887500        19369         8.89
+  439615.487     0.900000        19643        10.00
+  449052.671     0.912500        19914        11.43
+  458751.999     0.925000        20186        13.33
+  468451.327     0.937500        20459        16.00
+  474218.495     0.943750        20594        17.78
+  479199.231     0.950000        20729        20.00
+  483917.823     0.956250        20866        22.86
+  489684.991     0.962500        21001        26.67
+  495452.159     0.968750        21139        32.00
+  498073.599     0.971875        21210        35.56
+  500957.183     0.975000        21274        40.00
+  504365.055     0.978125        21342        45.71
+  507772.927     0.981250        21412        53.33
+  511442.943     0.984375        21479        64.00
+  513540.095     0.985938        21515        71.11
+  515375.103     0.987500        21547        80.00
+  517210.111     0.989062        21581        91.43
+  519307.263     0.990625        21616       106.67
+  521928.703     0.992188        21652       128.00
+  522977.279     0.992969        21667       142.22
+  524550.143     0.993750        21683       160.00
+  525860.863     0.994531        21700       182.86
+  527433.727     0.995313        21718       213.33
+  529006.591     0.996094        21735       256.00
+  529793.023     0.996484        21745       284.44
+  530841.599     0.996875        21753       320.00
+  532152.319     0.997266        21760       365.71
+  532676.607     0.997656        21768       426.67
+  534773.759     0.998047        21777       512.00
+  535822.335     0.998242        21782       568.89
+  536346.623     0.998437        21785       640.00
+  536870.911     0.998633        21790       731.43
+  537919.487     0.998828        21796       853.33
+  538443.775     0.999023        21798      1024.00
+  539492.351     0.999121        21801      1137.78
+  540016.639     0.999219        21802      1280.00
+  541065.215     0.999316        21806      1462.86
+  542638.079     0.999414        21807      1706.67
+  544210.943     0.999512        21809      2048.00
+  545259.519     0.999561        21810      2275.56
+  545783.807     0.999609        21811      2560.00
+  546308.095     0.999658        21813      2925.71
+  546308.095     0.999707        21813      3413.33
+  547880.959     0.999756        21814      4096.00
+  548929.535     0.999780        21816      4551.11
+  548929.535     0.999805        21816      5120.00
+  548929.535     0.999829        21816      5851.43
+  548929.535     0.999854        21816      6826.67
+  549978.111     0.999878        21818      8192.00
+  549978.111     0.999890        21818      9102.22
+  549978.111     0.999902        21818     10240.00
+  549978.111     0.999915        21818     11702.86
+  549978.111     0.999927        21818     13653.33
+  549978.111     0.999939        21818     16384.00
+  549978.111     0.999945        21818     18204.44
+  549978.111     0.999951        21818     20480.00
+  555220.991     0.999957        21819     23405.71
+  555220.991     1.000000        21819          inf
+#[Mean    =   185491.887, StdDeviation   =   157376.429]
+#[Max     =   554696.704, Total count    =        21819]
+#[Buckets =           27, SubBuckets     =         2048]
+-----------------------------------------------------------------------
+  23184 requests in 10.00m, 49.03MB read
+  Socket errors: connect 0, read 187, write 0, timeout 68
+  Non-2xx or 3xx responses: 109
+Requests/sec:     38.63  
+Transfer/sec:     83.66KB

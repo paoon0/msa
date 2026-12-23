@@ -1,0 +1,73 @@
+================ RUN_COLOC START 2026-12-14T21:07:38+09:00 cycles=1..1 arms_odd=[sep coloc-compose coloc-htl] mixes=[U400C100 U200C200] start_replicas=1 warm=300s meas=240s prefill=150000 prewarm=60s@U400 seed=20261214 manifest=/home/mizuki/ダウンロード/DeathStarBench/rendered/rho-sn/sn-test-state3-nosave.yaml no_turbo=1 commit=6ecb097 ================
+  setup_rho.sh = rho-sn と同一
+  rho.js = rho-sn と同一
+  k6-job.tmpl.yaml = rho-sn と同一
+  memstats.py = rho-sn と同一
+  sha256 (起動時のファイルの中身。結果の再現・取り違え確認用):
+7f221c120e5ed7d3c35615ecd0729f93a7425e62f5d519c09a4eb1a71534b9f6  coloc-sn1/PLAN-v2.md
+ef4aeb40456eb7f7b1c36482caab2c252080d5f1a714ba824287dfc979589bae  coloc-sn1/analyze_coloc.py
+9c9dc57d58de3193c7ffa2e23e50c21a3ad25d2374c34da343a480acb020c5ab  coloc-sn1/check_arm.py
+02caab1b2ad67d379e8348fb4ec4bf262bb6178a1b062f1b546d251f4035eda0  coloc-sn1/coloc_point.py
+00d30dd2ecd364dc7a58629613619822895f298d4e9b58edc67fe855245dedac  coloc-sn1/hpa_sample.py
+43a010776e8fb2cbd72d80ffdf02633f46c81449131bd8f39ffaae8b97879c3c  coloc-sn1/make_manifests.py
+b7a12a9648534ffa1787102a40e1ed440f66e70a72f5ba99e72e3ba6135ebb6f  coloc-sn1/memstats.py
+ebb29bac58552816eff7d729689197439cc57d2d3d07bd8b103a061ccd5bae1a  coloc-sn1/compose-service-coloc.yaml
+2cc797af2775b069b2f17e9a89c0fd2faf40b25296b059baba5b6241cfa7937f  coloc-sn1/compose-service-sep.yaml
+fc3dc7c88468ddcdaff62dc72b2a5136996903b35b5c177076e48eb492ed10ed  coloc-sn1/hpa-coloc-compose.yaml
+a5f08db25be802993183a5d43821fa2e3379e02f461fe4e567136e9d17a932b5  coloc-sn1/hpa-coloc-htl.yaml
+a924db6fb298082ccc4c5dc81d28ca94e92f977de49990a1f9103cc3a55b3609  coloc-sn1/hpa-sep.yaml
+f59992b2824baf8e898bfbdb4f98293e828ce6cb9004fa6050e587034b2d84d7  coloc-sn1/htl-service-coloc.yaml
+d2d96e0644bdd38a786a5aa2bf5fc82cb0b799cd1df1bcdf6c0759d5fda220e7  coloc-sn1/htl-service-sep.yaml
+a5ff1b1092c3cbcc2f07aa85778b3afa768d77a3a7f95f538ba3493bbfa0dee7  coloc-sn1/k6-job.tmpl.yaml
+2929bd34816fb24c9199a24b631d73b2949ad0c3757f67482ddbdb3da2d4e36a  coloc-sn1/nginx-compose-coloc.yaml
+41b2db8cda08275423dfa3d8053d73d0b19a44f6b58e077bc521bff135b14604  coloc-sn1/nginx-htl-coloc.yaml
+3dd62de6abb2794719b1ed948f3a37ad96ac3630966a579c8bdc652948625968  coloc-sn1/nginx-thrift-sep.yaml
+d058d5e66c14ed20081d31864c1764ff65c2bcef7ae17e046368b09e47bdb053  coloc-sn1/patch-compose-97m.json
+381922b89b9261398ccbae212a0483342980d9ef7fd1b8021295fa7c5e64f040  coloc-sn1/patch-htl-30m.json
+2a408675ca1c578fa02a179ebc96dd04e0ea443374201d0ae7c27aad1bcc9dd2  coloc-sn1/run_coloc.sh
+593244199019282cafd555ba3ded68c32f91096e37783165bfa954a42be5516b  coloc-sn1/setup_rho.sh
+005d37d817b99ea47e49d126b7a8cca631b3c49f1db477200bc05d0cbf05c04f  coloc-sn1/rho.js
+################ CYCLE 1 2026-12-14T21:07:38+09:00 ################
+  立て直し: count users=962 followers=37624 index url-shorten.shortened_url = true index post.post_id = true index user.user_id = true index user-timeline.user_id = true index social-graph.user_id = true redis home-timeline-redis save=[] redis social-graph-redis save=[] redis user-timeline-redis save=[] SETUP OK 2026-12-14T21:09:26+09:00 
+  投入 1: 2026-12-14T21:15:52+09:00 need=150000 {"rate_u":0,"rate_c":400,"warmup_s":0,"measure_s":376,"close_every":20,"k6_start_ms":1797250170050,"k6_summary_ms":1797250546239,"compose":{"started_win":150401,"achieved":400.0026595744681,"dropped_win":0,"reqs_win":150401,"failed_win":0,"failed_rate_win":0,"p50_ms":5.016758,"p95_ms":6.103587,"p99_ms":7.050426,"max_ms":52.578953,"reqs":150401,"failed_rate":0,"dropped":0,"p95_ms_all":6.103587}}
+  温め: 2026-12-14T21:16:58+09:00 {"rate_u":400,"rate_c":0,"warmup_s":0,"measure_s":60,"close_every":20,"k6_start_ms":1797250554563,"k6_summary_ms":1797250614599,"uread":{"started_win":24001,"achieved":400.01666666666665,"dropped_win":0,"reqs_win":24001,"failed_win":0,"failed_rate_win":0,"p50_ms":7.994895,"p95_ms":10.964264,"p99_ms":13.094137,"max_ms":27.670752,"reqs":24001,"failed_rate":0,"dropped":0,"p95_ms_all":10.964264}}
+---- cyc1 アーム sep に切り替え 2026-12-14T21:16:58+09:00 ----
+  アーム確認 [switch] sep ×1: OK arm=sep n=1 nginx=1 compose_pods=1 htl_pods=1 (compose HTTP 200)
+  順番 (seed=20261214, cyc=1, arm=sep): U400C100 U200C200
+==== [cyc1][sep] 1/2 U400C100 (U=400 C=100 回/s) 2026-12-14T21:17:36+09:00 ====
+  アーム確認 [point-start] sep ×1: OK arm=sep n=1 nginx=1 compose_pods=1 htl_pods=1 (compose HTTP 200)
+  -> U 400.0/400 C 100.0/100 回/s  取りこぼし(窓) U=0 C=0  p50 U=6.9 C=5.9 ms  投稿 150403→204404
+     台数(窓の時間平均/最頻/最小-最大): nginx=2.0/2/2-2 compose=3.0/3/3-3 htl=2.8/3/2-3 同居Pod=-/-/---  (記録 14 個)
+     CPU nginx=1913.9 m compose=149.0 m htl=45.9 m  ノード=4.627 コア 周波数=1.623 GHz 温度=50.0℃  status=partial_pods=1
+==== [cyc1][sep] 2/2 U200C200 (U=200 C=200 回/s) 2026-12-14T21:27:16+09:00 ====
+  アーム確認 [point-start] sep ×1: OK arm=sep n=1 nginx=1 compose_pods=1 htl_pods=1 (compose HTTP 200)
+  -> U 200.0/200 C 200.0/200 回/s  取りこぼし(窓) U=0 C=0  p50 U=6.9 C=5.7 ms  投稿 204405→312406
+     台数(窓の時間平均/最頻/最小-最大): nginx=1.0/1/1-1 compose=4.0/4/4-4 htl=4.9/5/4-5 同居Pod=-/-/---  (記録 14 個)
+     CPU nginx=1023.3 m compose=279.7 m htl=85.8 m  ノード=4.017 コア 周波数=1.62 GHz 温度=50.0℃  status=ok
+---- cyc1 アーム coloc-compose に切り替え 2026-12-14T21:37:28+09:00 ----
+  アーム確認 [switch] coloc-compose ×1: OK arm=coloc-compose n=1 nginx=1 compose_pods=0 htl_pods=1 (compose HTTP 200)
+  順番 (seed=20261214, cyc=1, arm=coloc-compose): U400C100 U200C200
+==== [cyc1][coloc-compose] 1/2 U400C100 (U=400 C=100 回/s) 2026-12-14T21:38:07+09:00 ====
+  アーム確認 [point-start] coloc-compose ×1: OK arm=coloc-compose n=1 nginx=1 compose_pods=0 htl_pods=1 (compose HTTP 200)
+  -> U 400/400 C 100.0/100 回/s  取りこぼし(窓) U=0 C=0  p50 U=6.8 C=6.0 ms  投稿 312408→366409
+     台数(窓の時間平均/最頻/最小-最大): nginx=-/-/--- compose=-/-/--- htl=2.3/2/2-3 同居Pod=3.0/3/3-3  (記録 14 個)
+     CPU nginx=1901.8 m compose=151.0 m htl=64.1 m  ノード=4.685 コア 周波数=1.6 GHz 温度=49.85℃  status=partial_pods=1
+==== [cyc1][coloc-compose] 2/2 U200C200 (U=200 C=200 回/s) 2026-12-14T21:47:48+09:00 ====
+  アーム確認 [point-start] coloc-compose ×1: OK arm=coloc-compose n=1 nginx=1 compose_pods=0 htl_pods=1 (compose HTTP 200)
+  -> U 200/200 C 200.0/200 回/s  取りこぼし(窓) U=0 C=0  p50 U=6.9 C=5.8 ms  投稿 366410→474411
+     台数(窓の時間平均/最頻/最小-最大): nginx=-/-/--- compose=-/-/--- htl=4.3/4/4-5 同居Pod=4.1/4/4-5  (記録 14 個)
+     CPU nginx=1206.0 m compose=313.2 m htl=108.2 m  ノード=4.24 コア 周波数=1.625 GHz 温度=50.0℃  status=partial_pods=4
+---- cyc1 アーム coloc-htl に切り替え 2026-12-14T21:58:00+09:00 ----
+  アーム確認 [switch] coloc-htl ×1: OK arm=coloc-htl n=1 nginx=1 compose_pods=1 htl_pods=0 (compose HTTP 200)
+  順番 (seed=20261214, cyc=1, arm=coloc-htl): U200C200 U400C100
+==== [cyc1][coloc-htl] 1/2 U200C200 (U=200 C=200 回/s) 2026-12-14T21:58:39+09:00 ====
+  アーム確認 [point-start] coloc-htl ×1: OK arm=coloc-htl n=1 nginx=1 compose_pods=1 htl_pods=0 (compose HTTP 200)
+  -> U 200.0/200 C 200.0/200 回/s  取りこぼし(窓) U=0 C=0  p50 U=6.9 C=5.9 ms  投稿 474413→582413
+     台数(窓の時間平均/最頻/最小-最大): nginx=-/-/--- compose=5.0/5/5-5 htl=-/-/--- 同居Pod=4.0/4/4-4  (記録 15 個)
+     CPU nginx=1042.2 m compose=285.2 m htl=85.0 m  ノード=4.156 コア 周波数=1.663 GHz 温度=49.85℃  status=ok
+==== [cyc1][coloc-htl] 2/2 U400C100 (U=400 C=100 回/s) 2026-12-14T22:08:18+09:00 ====
+  アーム確認 [point-start] coloc-htl ×1: OK arm=coloc-htl n=1 nginx=1 compose_pods=1 htl_pods=0 (compose HTTP 200)
+  -> U 400/400 C 100.0/100 回/s  取りこぼし(窓) U=0 C=0  p50 U=6.8 C=6.2 ms  投稿 582414→636415
+     台数(窓の時間平均/最頻/最小-最大): nginx=-/-/--- compose=3.0/3/3-3 htl=-/-/--- 同居Pod=2.3/2/2-3  (記録 14 個)
+     CPU nginx=2296.3 m compose=150.3 m htl=57.1 m  ノード=4.636 コア 周波数=1.586 GHz 温度=49.85℃  status=partial_pods=2
+DONE 2026-12-14T22:18:31+09:00

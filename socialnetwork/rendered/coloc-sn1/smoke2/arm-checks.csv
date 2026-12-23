@@ -1,0 +1,10 @@
+﻿cycle,arm,time,when,expected_replicas,result
+1,sep,2026-12-14T21:17:35+09:00,switch,1,"OK arm=sep n=1 nginx=1 compose_pods=1 htl_pods=1 compose_http=200"
+1,sep,2026-12-14T21:17:37+09:00,point-start,1,"OK arm=sep n=1 nginx=1 compose_pods=1 htl_pods=1 compose_http=200"
+1,sep,2026-12-14T21:27:50+09:00,point-start,1,"OK arm=sep n=1 nginx=1 compose_pods=1 htl_pods=1 compose_http=200"
+1,coloc-compose,2026-12-14T21:38:06+09:00,switch,1,"OK arm=coloc-compose n=1 nginx=1 compose_pods=0 htl_pods=1 compose_http=200"
+1,coloc-compose,2026-12-14T21:38:09+09:00,point-start,1,"OK arm=coloc-compose n=1 nginx=1 compose_pods=0 htl_pods=1 compose_http=200"
+1,coloc-compose,2026-12-14T21:48:22+09:00,point-start,1,"OK arm=coloc-compose n=1 nginx=1 compose_pods=0 htl_pods=1 compose_http=200"
+1,coloc-htl,2026-12-14T21:58:38+09:00,switch,1,"OK arm=coloc-htl n=1 nginx=1 compose_pods=1 htl_pods=0 compose_http=200"
+1,coloc-htl,2026-12-14T21:58:40+09:00,point-start,1,"OK arm=coloc-htl n=1 nginx=1 compose_pods=1 htl_pods=0 compose_http=200"
+1,coloc-htl,2026-12-14T22:08:52+09:00,point-start,1,"OK arm=coloc-htl n=1 nginx=1 compose_pods=1 htl_pods=0 compose_http=200"

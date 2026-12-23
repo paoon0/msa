@@ -1,0 +1,102 @@
+{
+    "apiVersion": "v1",
+    "items": [
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-18T10:17:36Z",
+            "involvedObject": {
+                "apiVersion": "autoscaling/v2",
+                "kind": "HorizontalPodAutoscaler",
+                "name": "compose-post-service",
+                "namespace": "sn-test",
+                "resourceVersion": "37039280",
+                "uid": "fb7c8bb8-f1b2-4f6b-a0cb-3c76de00c75b"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-18T10:17:36Z",
+            "message": "New size: 2; reason: All metrics below target",
+            "metadata": {
+                "creationTimestamp": "2026-12-18T10:17:36Z",
+                "name": "compose-post-service.18f251b902c3f17c",
+                "namespace": "sn-test",
+                "resourceVersion": "37039335",
+                "uid": "ff720962-d2a6-4d76-b8c5-e1c482fcd8a4"
+            },
+            "reason": "SuccessfulRescale",
+            "reportingComponent": "horizontal-pod-autoscaler",
+            "reportingInstance": "",
+            "source": {
+                "component": "horizontal-pod-autoscaler"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-18T10:17:51Z",
+            "involvedObject": {
+                "apiVersion": "autoscaling/v2",
+                "kind": "HorizontalPodAutoscaler",
+                "name": "compose-post-service",
+                "namespace": "sn-test",
+                "resourceVersion": "37039334",
+                "uid": "fb7c8bb8-f1b2-4f6b-a0cb-3c76de00c75b"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-18T10:17:51Z",
+            "message": "New size: 1; reason: All metrics below target",
+            "metadata": {
+                "creationTimestamp": "2026-12-18T10:17:51Z",
+                "name": "compose-post-service.18f251bc81f1a368",
+                "namespace": "sn-test",
+                "resourceVersion": "37039404",
+                "uid": "e2b6b716-58a4-44a6-ad08-3ac566387587"
+            },
+            "reason": "SuccessfulRescale",
+            "reportingComponent": "horizontal-pod-autoscaler",
+            "reportingInstance": "",
+            "source": {
+                "component": "horizontal-pod-autoscaler"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-18T10:17:51Z",
+            "involvedObject": {
+                "apiVersion": "autoscaling/v2",
+                "kind": "HorizontalPodAutoscaler",
+                "name": "nginx-thrift",
+                "namespace": "sn-test",
+                "resourceVersion": "37039332",
+                "uid": "fdb7519b-cde8-4379-8498-5b37c4c9b8ff"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-18T10:17:51Z",
+            "message": "New size: 1; reason: All metrics below target",
+            "metadata": {
+                "creationTimestamp": "2026-12-18T10:17:51Z",
+                "name": "nginx-thrift.18f251bc81c74b4f",
+                "namespace": "sn-test",
+                "resourceVersion": "37039401",
+                "uid": "5f9a16ee-318f-4d73-98d2-2960e2da39c9"
+            },
+            "reason": "SuccessfulRescale",
+            "reportingComponent": "horizontal-pod-autoscaler",
+            "reportingInstance": "",
+            "source": {
+                "component": "horizontal-pod-autoscaler"
+            },
+            "type": "Normal"
+        }
+    ],
+    "kind": "List",
+    "metadata": {
+        "resourceVersion": ""
+    }
+}

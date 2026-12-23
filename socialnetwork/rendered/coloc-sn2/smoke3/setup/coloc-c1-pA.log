@@ -1,0 +1,16 @@
+delete ns 2026-12-17T21:10:29+09:00
+applied 2026-12-17T21:11:12+09:00
+ready 2026-12-17T21:11:36+09:00 pods=27
+curl 200
+graph 2026-12-17T21:12:15+09:00 register: {200: 962} follow: {200: 37624} 
+count users=962 followers=37624
+index url-shorten.shortened_url = true
+index post.post_id = true
+index user.user_id = true
+index user-timeline.user_id = true
+index social-graph.user_id = true
+redis home-timeline-redis save=[]
+redis social-graph-redis save=[]
+redis user-timeline-redis save=[]
+No resources found in sn-test namespace.
+SETUP OK 2026-12-17T21:12:19+09:00

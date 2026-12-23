@@ -1,0 +1,71 @@
+{
+    "apiVersion": "v1",
+    "items": [
+        {
+            "apiVersion": "v1",
+            "count": 2,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-14T12:18:46Z",
+            "involvedObject": {
+                "apiVersion": "autoscaling/v2",
+                "kind": "HorizontalPodAutoscaler",
+                "name": "home-timeline-service",
+                "namespace": "sn-test",
+                "resourceVersion": "35853713",
+                "uid": "d773c3ec-389f-45cf-b1f4-6c0e75014c5d"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-14T12:22:02Z",
+            "message": "New size: 3; reason: cpu container resource utilization (percentage of request) above target",
+            "metadata": {
+                "creationTimestamp": "2026-12-14T12:18:46Z",
+                "name": "home-timeline-service.18f11e038de359c8",
+                "namespace": "sn-test",
+                "resourceVersion": "35854556",
+                "uid": "bb5da296-e8b0-4e15-a1a7-b3e2821a5a67"
+            },
+            "reason": "SuccessfulRescale",
+            "reportingComponent": "horizontal-pod-autoscaler",
+            "reportingInstance": "",
+            "source": {
+                "component": "horizontal-pod-autoscaler"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 2,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-14T12:20:32Z",
+            "involvedObject": {
+                "apiVersion": "autoscaling/v2",
+                "kind": "HorizontalPodAutoscaler",
+                "name": "home-timeline-service",
+                "namespace": "sn-test",
+                "resourceVersion": "35854174",
+                "uid": "d773c3ec-389f-45cf-b1f4-6c0e75014c5d"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-14T12:25:32Z",
+            "message": "New size: 2; reason: All metrics below target",
+            "metadata": {
+                "creationTimestamp": "2026-12-14T12:20:32Z",
+                "name": "home-timeline-service.18f11e1c082a0ae4",
+                "namespace": "sn-test",
+                "resourceVersion": "35855318",
+                "uid": "2627b750-9be5-4b79-972c-99492735b044"
+            },
+            "reason": "SuccessfulRescale",
+            "reportingComponent": "horizontal-pod-autoscaler",
+            "reportingInstance": "",
+            "source": {
+                "component": "horizontal-pod-autoscaler"
+            },
+            "type": "Normal"
+        }
+    ],
+    "kind": "List",
+    "metadata": {
+        "resourceVersion": ""
+    }
+}

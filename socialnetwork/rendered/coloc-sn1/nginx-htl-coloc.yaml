@@ -1,0 +1,132 @@
+# coloc-sn1 coloc-htl アーム用: nginx-thrift の Pod に home-timeline-service のコンテナを足した Deployment (make_manifests.py が生成)。
+# nginx コンテナ requests.cpu 1367m、home-timeline-service コンテナ requests.cpu 30m。limits は元のまま (12800m)。
+# home-timeline-service のコンテナ定義 (image・command・ports・resources・volumeMounts) と volume (home-timeline-service-config) は元の Deployment からそのまま移した。
+# Pod の hostname は nginx-thrift のまま (home-timeline-service 側の hostname は捨てる)。home-timeline-service Deployment は 0 台にする (run_coloc.sh が kubectl scale)。
+# 通信は localhost にしない (Service 経由のまま)。
+# Source: social-network/charts/nginx-thrift/templates/deployment.yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    service: nginx-thrift
+  name: nginx-thrift
+spec: 
+  replicas: 1
+  selector:
+    matchLabels:
+      service: nginx-thrift
+  template:
+    metadata:
+      labels:
+        service: nginx-thrift
+        app: nginx-thrift
+    spec: 
+      containers:
+      - name: "nginx-thrift"
+        image: docker.io/yg397/openresty-thrift:xenial
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 8080
+        env:
+        - name: fqdn_suffix
+          value: ".sn-test.svc.cluster.local"
+                   
+        resources:
+          limits:
+            cpu: 12800m
+            memory: 512Mi
+          requests:
+            cpu: 1367m
+            memory: 512Mi        
+        volumeMounts:
+        - name: nginx-thrift-config
+          mountPath: /usr/local/openresty/nginx/jaeger-config.json
+          subPath: jaeger-config.json
+        - name: nginx-thrift-config
+          mountPath: /usr/local/openresty/nginx/conf/nginx.conf
+          subPath: nginx.conf
+        - name: lua-scripts
+          mountPath: /usr/local/openresty/nginx/lua-scripts
+        - name: lua-thrift
+          mountPath: /usr/local/openresty/lualib/thrift
+        - name: pages
+          mountPath: /usr/local/openresty/nginx/pages
+        - name: gen-lua
+          mountPath: /gen-lua
+        - name: keys
+          mountPath: /keys
+
+      - name: "home-timeline-service"
+        image: docker.io/deathstarbench/social-network-microservices:latest
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 9090
+        command: 
+        - HomeTimelineService           
+        resources:
+          limits:
+            cpu: 12800m
+            memory: 128Mi
+          requests:
+            cpu: 30m
+            memory: 128Mi        
+        volumeMounts:
+        - name: home-timeline-service-config
+          mountPath: /social-network-microservices/config/jaeger-config.yml
+          subPath: jaeger-config.yml
+        - name: home-timeline-service-config
+          mountPath: /social-network-microservices/config/service-config.json
+          subPath: service-config.json
+      initContainers:
+      - name: "alpine-container"
+        image: docker.io/alpine/git:latest
+        imagePullPolicy: IfNotPresent
+        command: 
+        - /bin/sh
+        resources:
+          limits:
+            cpu: 12800m
+            memory: 512Mi
+          requests:
+            cpu: 100m
+            memory: 512Mi
+        args:
+        - -c
+        - cp -r /DeathStarBench/socialNetwork/gen-lua/* /gen-lua/ && cp -r /DeathStarBench/socialNetwork/docker/openresty-thrift/lua-thrift/* /lua-thrift/ && cp -r /DeathStarBench/socialNetwork/nginx-web-server/lua-scripts/* /lua-scripts/ && cp -r /DeathStarBench/socialNetwork/nginx-web-server/pages/* /pages/ && cp /DeathStarBench/socialNetwork/keys/* /keys/         
+        volumeMounts:
+        - name: dsb-fork
+          mountPath: /DeathStarBench
+          readOnly: true
+        - name: lua-scripts
+          mountPath: /lua-scripts
+        - name: lua-thrift
+          mountPath: /lua-thrift
+        - name: pages
+          mountPath: /pages
+        - name: gen-lua
+          mountPath: /gen-lua
+        - name: keys
+          mountPath: /keys
+      volumes:
+      - name: home-timeline-service-config
+        configMap:
+          name: home-timeline-service
+      - name: dsb-fork
+        hostPath:
+          path: /home/mizuki/ダウンロード/DeathStarBench/rendered/dsb-fork-0d49cb4d37
+          type: Directory
+      - name: nginx-thrift-config
+        configMap:
+          name: nginx-thrift
+      - name: lua-scripts
+        emptyDir: {}
+      - name: pages
+        emptyDir: {}
+      - name: gen-lua
+        emptyDir: {}
+      - name: lua-thrift
+        emptyDir: {}
+      - name: keys
+        emptyDir: {}
+      hostname: nginx-thrift
+      restartPolicy: Always

@@ -1,0 +1,794 @@
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+
+     execution: local
+        script: /scripts/mixed.js
+        output: -
+
+     scenarios: (100.00%) 1 scenario, 2000 max VUs, 4m30s max duration (incl. graceful stop):
+              * mixed: 1200.00 iterations/s for 4m0s (maxVUs: 200-2000, gracefulStop: 30s)
+
+
+running (0m01.0s), 0250/0252 VUs, 812 complete and 0 interrupted iterations
+mixed   [   0% ] 0250/0252 VUs  0m01.0s/4m0s  1200.00 iters/s
+
+running (0m02.0s), 0394/0400 VUs, 1609 complete and 0 interrupted iterations
+mixed   [   1% ] 0393/0400 VUs  0m02.0s/4m0s  1200.00 iters/s
+
+running (0m03.0s), 0537/0537 VUs, 2425 complete and 0 interrupted iterations
+mixed   [   1% ] 0537/0537 VUs  0m03.0s/4m0s  1200.00 iters/s
+
+running (0m04.0s), 0671/0680 VUs, 3230 complete and 0 interrupted iterations
+mixed   [   2% ] 0671/0680 VUs  0m04.0s/4m0s  1200.00 iters/s
+
+running (0m05.0s), 0821/0830 VUs, 4011 complete and 0 interrupted iterations
+mixed   [   2% ] 0821/0830 VUs  0m05.0s/4m0s  1200.00 iters/s
+
+running (0m06.0s), 0962/0969 VUs, 4802 complete and 0 interrupted iterations
+mixed   [   2% ] 0962/0969 VUs  0m06.0s/4m0s  1200.00 iters/s
+
+running (0m07.0s), 1126/1134 VUs, 5557 complete and 0 interrupted iterations
+mixed   [   3% ] 1126/1134 VUs  0m07.0s/4m0s  1200.00 iters/s
+
+running (0m08.0s), 1274/1282 VUs, 6333 complete and 0 interrupted iterations
+mixed   [   3% ] 1274/1282 VUs  0m08.0s/4m0s  1200.00 iters/s
+
+running (0m09.0s), 1439/1439 VUs, 7102 complete and 0 interrupted iterations
+mixed   [   4% ] 1439/1439 VUs  0m09.0s/4m0s  1200.00 iters/s
+
+running (0m10.0s), 1593/1593 VUs, 7896 complete and 0 interrupted iterations
+mixed   [   4% ] 1593/1593 VUs  0m10.0s/4m0s  1200.00 iters/s
+
+running (0m11.0s), 1746/1749 VUs, 8684 complete and 0 interrupted iterations
+mixed   [   5% ] 1746/1749 VUs  0m11.0s/4m0s  1200.00 iters/s
+
+running (0m12.0s), 1884/1885 VUs, 9447 complete and 0 interrupted iterations
+mixed   [   5% ] 1884/1885 VUs  0m12.0s/4m0s  1200.00 iters/s
+time="2026-12-02T08:28:21Z" level=warning msg="Insufficient VUs, reached 2000 active VUs and cannot initialize more" executor=constant-arrival-rate scenario=mixed
+
+running (0m13.0s), 1999/2000 VUs, 10205 complete and 0 interrupted iterations
+mixed   [   5% ] 1999/2000 VUs  0m13.0s/4m0s  1200.00 iters/s
+
+running (0m14.0s), 1997/2000 VUs, 10985 complete and 0 interrupted iterations
+mixed   [   6% ] 1997/2000 VUs  0m14.0s/4m0s  1200.00 iters/s
+
+running (0m15.0s), 1995/2000 VUs, 11783 complete and 0 interrupted iterations
+mixed   [   6% ] 1995/2000 VUs  0m15.0s/4m0s  1200.00 iters/s
+
+running (0m16.0s), 1998/2000 VUs, 12540 complete and 0 interrupted iterations
+mixed   [   7% ] 1999/2000 VUs  0m16.0s/4m0s  1200.00 iters/s
+time="2026-12-02T08:28:24Z" level=warning msg="The test has generated metrics with 100402 unique time series, which is higher than the suggested limit of 100000 and could cause high memory usage. Consider not using high-cardinality values like unique IDs as metric tags or, if you need them in the URL, use the name metric tag or URL grouping. See https://grafana.com/docs/k6/latest/using-k6/tags-and-groups/ for details." component=metrics-engine-ingester
+
+running (0m17.0s), 1992/2000 VUs, 13315 complete and 0 interrupted iterations
+mixed   [   7% ] 1992/2000 VUs  0m17.0s/4m0s  1200.00 iters/s
+
+running (0m18.0s), 1994/2000 VUs, 14091 complete and 0 interrupted iterations
+mixed   [   7% ] 1994/2000 VUs  0m18.0s/4m0s  1200.00 iters/s
+
+running (0m19.0s), 2000/2000 VUs, 14854 complete and 0 interrupted iterations
+mixed   [   8% ] 2000/2000 VUs  0m19.0s/4m0s  1200.00 iters/s
+
+running (0m20.0s), 2000/2000 VUs, 15638 complete and 0 interrupted iterations
+mixed   [   8% ] 2000/2000 VUs  0m20.0s/4m0s  1200.00 iters/s
+
+running (0m21.0s), 1990/2000 VUs, 16408 complete and 0 interrupted iterations
+mixed   [   9% ] 1990/2000 VUs  0m21.0s/4m0s  1200.00 iters/s
+
+running (0m22.0s), 1999/2000 VUs, 17192 complete and 0 interrupted iterations
+mixed   [   9% ] 1999/2000 VUs  0m22.0s/4m0s  1200.00 iters/s
+
+running (0m23.0s), 1999/2000 VUs, 17980 complete and 0 interrupted iterations
+mixed   [  10% ] 2000/2000 VUs  0m23.0s/4m0s  1200.00 iters/s
+
+running (0m24.0s), 2000/2000 VUs, 18742 complete and 0 interrupted iterations
+mixed   [  10% ] 2000/2000 VUs  0m24.0s/4m0s  1200.00 iters/s
+
+running (0m25.0s), 2000/2000 VUs, 19514 complete and 0 interrupted iterations
+mixed   [  10% ] 2000/2000 VUs  0m25.0s/4m0s  1200.00 iters/s
+
+running (0m26.0s), 1995/2000 VUs, 20264 complete and 0 interrupted iterations
+mixed   [  11% ] 1995/2000 VUs  0m26.0s/4m0s  1200.00 iters/s
+
+running (0m27.0s), 2000/2000 VUs, 21020 complete and 0 interrupted iterations
+mixed   [  11% ] 2000/2000 VUs  0m27.0s/4m0s  1200.00 iters/s
+
+running (0m28.0s), 1996/2000 VUs, 21827 complete and 0 interrupted iterations
+mixed   [  12% ] 1995/2000 VUs  0m28.0s/4m0s  1200.00 iters/s
+
+running (0m29.0s), 2000/2000 VUs, 22582 complete and 0 interrupted iterations
+mixed   [  12% ] 2000/2000 VUs  0m29.0s/4m0s  1200.00 iters/s
+
+running (0m30.0s), 1999/2000 VUs, 23370 complete and 0 interrupted iterations
+mixed   [  12% ] 1999/2000 VUs  0m30.0s/4m0s  1200.00 iters/s
+
+running (0m31.0s), 1993/2000 VUs, 24160 complete and 0 interrupted iterations
+mixed   [  13% ] 1993/2000 VUs  0m31.0s/4m0s  1200.00 iters/s
+
+running (0m32.0s), 2000/2000 VUs, 24899 complete and 0 interrupted iterations
+mixed   [  13% ] 2000/2000 VUs  0m32.0s/4m0s  1200.00 iters/s
+
+running (0m33.0s), 1996/2000 VUs, 25667 complete and 0 interrupted iterations
+mixed   [  14% ] 1996/2000 VUs  0m33.0s/4m0s  1200.00 iters/s
+time="2026-12-02T08:28:42Z" level=warning msg="The test has generated metrics with 200383 unique time series, which is higher than the suggested limit of 100000 and could cause high memory usage. Consider not using high-cardinality values like unique IDs as metric tags or, if you need them in the URL, use the name metric tag or URL grouping. See https://grafana.com/docs/k6/latest/using-k6/tags-and-groups/ for details." component=metrics-engine-ingester
+
+running (0m34.0s), 1995/2000 VUs, 26409 complete and 0 interrupted iterations
+mixed   [  14% ] 1995/2000 VUs  0m34.0s/4m0s  1200.00 iters/s
+
+running (0m35.0s), 1991/2000 VUs, 27225 complete and 0 interrupted iterations
+mixed   [  15% ] 1991/2000 VUs  0m35.0s/4m0s  1200.00 iters/s
+
+running (0m36.0s), 2000/2000 VUs, 27980 complete and 0 interrupted iterations
+mixed   [  15% ] 2000/2000 VUs  0m36.0s/4m0s  1200.00 iters/s
+
+running (0m37.0s), 1998/2000 VUs, 28722 complete and 0 interrupted iterations
+mixed   [  15% ] 1998/2000 VUs  0m37.0s/4m0s  1200.00 iters/s
+
+running (0m38.0s), 1997/2000 VUs, 29503 complete and 0 interrupted iterations
+mixed   [  16% ] 1997/2000 VUs  0m38.0s/4m0s  1200.00 iters/s
+
+running (0m39.0s), 1996/2000 VUs, 30263 complete and 0 interrupted iterations
+mixed   [  16% ] 1996/2000 VUs  0m39.0s/4m0s  1200.00 iters/s
+
+running (0m40.0s), 1994/2000 VUs, 31031 complete and 0 interrupted iterations
+mixed   [  17% ] 1994/2000 VUs  0m40.0s/4m0s  1200.00 iters/s
+
+running (0m41.0s), 1986/2000 VUs, 31791 complete and 0 interrupted iterations
+mixed   [  17% ] 1986/2000 VUs  0m41.0s/4m0s  1200.00 iters/s
+
+running (0m42.0s), 1997/2000 VUs, 32548 complete and 0 interrupted iterations
+mixed   [  17% ] 1997/2000 VUs  0m42.0s/4m0s  1200.00 iters/s
+
+running (0m43.0s), 2000/2000 VUs, 33291 complete and 0 interrupted iterations
+mixed   [  18% ] 2000/2000 VUs  0m43.0s/4m0s  1200.00 iters/s
+
+running (0m44.0s), 1991/2000 VUs, 34068 complete and 0 interrupted iterations
+mixed   [  18% ] 1991/2000 VUs  0m44.0s/4m0s  1200.00 iters/s
+
+running (0m45.0s), 1999/2000 VUs, 34858 complete and 0 interrupted iterations
+mixed   [  19% ] 1999/2000 VUs  0m45.0s/4m0s  1200.00 iters/s
+
+running (0m46.0s), 1997/2000 VUs, 35656 complete and 0 interrupted iterations
+mixed   [  19% ] 1997/2000 VUs  0m46.0s/4m0s  1200.00 iters/s
+
+running (0m47.0s), 1999/2000 VUs, 36422 complete and 0 interrupted iterations
+mixed   [  20% ] 1999/2000 VUs  0m47.0s/4m0s  1200.00 iters/s
+
+running (0m48.0s), 1998/2000 VUs, 37197 complete and 0 interrupted iterations
+mixed   [  20% ] 1998/2000 VUs  0m48.0s/4m0s  1200.00 iters/s
+
+running (0m49.0s), 2000/2000 VUs, 37976 complete and 0 interrupted iterations
+mixed   [  20% ] 2000/2000 VUs  0m49.0s/4m0s  1200.00 iters/s
+
+running (0m50.0s), 1998/2000 VUs, 38753 complete and 0 interrupted iterations
+mixed   [  21% ] 1998/2000 VUs  0m50.0s/4m0s  1200.00 iters/s
+
+running (0m51.0s), 1993/2000 VUs, 39494 complete and 0 interrupted iterations
+mixed   [  21% ] 1993/2000 VUs  0m51.0s/4m0s  1200.00 iters/s
+
+running (0m52.0s), 1999/2000 VUs, 40247 complete and 0 interrupted iterations
+mixed   [  22% ] 1999/2000 VUs  0m52.0s/4m0s  1200.00 iters/s
+
+running (0m53.0s), 2000/2000 VUs, 41010 complete and 0 interrupted iterations
+mixed   [  22% ] 2000/2000 VUs  0m53.0s/4m0s  1200.00 iters/s
+
+running (0m54.0s), 1999/2000 VUs, 41794 complete and 0 interrupted iterations
+mixed   [  22% ] 1999/2000 VUs  0m54.0s/4m0s  1200.00 iters/s
+
+running (0m55.0s), 1998/2000 VUs, 42561 complete and 0 interrupted iterations
+mixed   [  23% ] 1998/2000 VUs  0m55.0s/4m0s  1200.00 iters/s
+
+running (0m56.0s), 2000/2000 VUs, 43313 complete and 0 interrupted iterations
+mixed   [  23% ] 2000/2000 VUs  0m56.0s/4m0s  1200.00 iters/s
+
+running (0m57.0s), 2000/2000 VUs, 44094 complete and 0 interrupted iterations
+mixed   [  24% ] 2000/2000 VUs  0m57.0s/4m0s  1200.00 iters/s
+
+running (0m58.0s), 1994/2000 VUs, 44864 complete and 0 interrupted iterations
+mixed   [  24% ] 1994/2000 VUs  0m58.0s/4m0s  1200.00 iters/s
+
+running (0m59.0s), 2000/2000 VUs, 45620 complete and 0 interrupted iterations
+mixed   [  25% ] 2000/2000 VUs  0m59.0s/4m0s  1200.00 iters/s
+
+running (1m00.0s), 1996/2000 VUs, 46416 complete and 0 interrupted iterations
+mixed   [  25% ] 1996/2000 VUs  1m00.0s/4m0s  1200.00 iters/s
+
+running (1m01.0s), 1998/2000 VUs, 47198 complete and 0 interrupted iterations
+mixed   [  25% ] 1998/2000 VUs  1m01.0s/4m0s  1200.00 iters/s
+
+running (1m02.0s), 2000/2000 VUs, 47996 complete and 0 interrupted iterations
+mixed   [  26% ] 2000/2000 VUs  1m02.0s/4m0s  1200.00 iters/s
+
+running (1m03.0s), 1993/2000 VUs, 48772 complete and 0 interrupted iterations
+mixed   [  26% ] 1993/2000 VUs  1m03.0s/4m0s  1200.00 iters/s
+
+running (1m04.0s), 1993/2000 VUs, 49569 complete and 0 interrupted iterations
+mixed   [  27% ] 1993/2000 VUs  1m04.0s/4m0s  1200.00 iters/s
+
+running (1m05.0s), 2000/2000 VUs, 50335 complete and 0 interrupted iterations
+mixed   [  27% ] 2000/2000 VUs  1m05.0s/4m0s  1200.00 iters/s
+
+running (1m06.0s), 1998/2000 VUs, 51111 complete and 0 interrupted iterations
+mixed   [  27% ] 1998/2000 VUs  1m06.0s/4m0s  1200.00 iters/s
+
+running (1m07.0s), 1992/2000 VUs, 51900 complete and 0 interrupted iterations
+mixed   [  28% ] 1992/2000 VUs  1m07.0s/4m0s  1200.00 iters/s
+
+running (1m08.0s), 2000/2000 VUs, 52655 complete and 0 interrupted iterations
+mixed   [  28% ] 2000/2000 VUs  1m08.0s/4m0s  1200.00 iters/s
+
+running (1m09.0s), 1997/2000 VUs, 53423 complete and 0 interrupted iterations
+mixed   [  29% ] 1997/2000 VUs  1m09.0s/4m0s  1200.00 iters/s
+
+running (1m10.0s), 1997/2000 VUs, 54159 complete and 0 interrupted iterations
+mixed   [  29% ] 1997/2000 VUs  1m10.0s/4m0s  1200.00 iters/s
+
+running (1m11.0s), 2000/2000 VUs, 54942 complete and 0 interrupted iterations
+mixed   [  30% ] 2000/2000 VUs  1m11.0s/4m0s  1200.00 iters/s
+
+running (1m12.0s), 2000/2000 VUs, 55686 complete and 0 interrupted iterations
+mixed   [  30% ] 2000/2000 VUs  1m12.0s/4m0s  1200.00 iters/s
+
+running (1m13.0s), 1997/2000 VUs, 56442 complete and 0 interrupted iterations
+mixed   [  30% ] 1997/2000 VUs  1m13.0s/4m0s  1200.00 iters/s
+time="2026-12-02T08:29:22Z" level=warning msg="The test has generated metrics with 400210 unique time series, which is higher than the suggested limit of 100000 and could cause high memory usage. Consider not using high-cardinality values like unique IDs as metric tags or, if you need them in the URL, use the name metric tag or URL grouping. See https://grafana.com/docs/k6/latest/using-k6/tags-and-groups/ for details." component=metrics-engine-ingester
+
+running (1m14.0s), 2000/2000 VUs, 57206 complete and 0 interrupted iterations
+mixed   [  31% ] 2000/2000 VUs  1m14.0s/4m0s  1200.00 iters/s
+
+running (1m15.0s), 1995/2000 VUs, 57963 complete and 0 interrupted iterations
+mixed   [  31% ] 1995/2000 VUs  1m15.0s/4m0s  1200.00 iters/s
+
+running (1m16.0s), 1995/2000 VUs, 58759 complete and 0 interrupted iterations
+mixed   [  32% ] 1995/2000 VUs  1m16.0s/4m0s  1200.00 iters/s
+
+running (1m17.0s), 2000/2000 VUs, 59517 complete and 0 interrupted iterations
+mixed   [  32% ] 2000/2000 VUs  1m17.0s/4m0s  1200.00 iters/s
+
+running (1m18.0s), 2000/2000 VUs, 60285 complete and 0 interrupted iterations
+mixed   [  32% ] 2000/2000 VUs  1m18.0s/4m0s  1200.00 iters/s
+
+running (1m19.0s), 1996/2000 VUs, 61021 complete and 0 interrupted iterations
+mixed   [  33% ] 1995/2000 VUs  1m19.0s/4m0s  1200.00 iters/s
+
+running (1m20.0s), 1999/2000 VUs, 61774 complete and 0 interrupted iterations
+mixed   [  33% ] 1999/2000 VUs  1m20.0s/4m0s  1200.00 iters/s
+
+running (1m21.0s), 1998/2000 VUs, 62533 complete and 0 interrupted iterations
+mixed   [  34% ] 1998/2000 VUs  1m21.0s/4m0s  1200.00 iters/s
+
+running (1m22.0s), 1996/2000 VUs, 63290 complete and 0 interrupted iterations
+mixed   [  34% ] 1996/2000 VUs  1m22.0s/4m0s  1200.00 iters/s
+
+running (1m23.0s), 1999/2000 VUs, 64063 complete and 0 interrupted iterations
+mixed   [  35% ] 1999/2000 VUs  1m23.0s/4m0s  1200.00 iters/s
+
+running (1m24.0s), 1994/2000 VUs, 64853 complete and 0 interrupted iterations
+mixed   [  35% ] 1994/2000 VUs  1m24.0s/4m0s  1200.00 iters/s
+
+running (1m25.0s), 1997/2000 VUs, 65601 complete and 0 interrupted iterations
+mixed   [  35% ] 1997/2000 VUs  1m25.0s/4m0s  1200.00 iters/s
+
+running (1m26.0s), 2000/2000 VUs, 66355 complete and 0 interrupted iterations
+mixed   [  36% ] 2000/2000 VUs  1m26.0s/4m0s  1200.00 iters/s
+
+running (1m27.0s), 1997/2000 VUs, 67126 complete and 0 interrupted iterations
+mixed   [  36% ] 1997/2000 VUs  1m27.0s/4m0s  1200.00 iters/s
+
+running (1m28.0s), 1991/2000 VUs, 67896 complete and 0 interrupted iterations
+mixed   [  37% ] 1991/2000 VUs  1m28.0s/4m0s  1200.00 iters/s
+
+running (1m29.0s), 2000/2000 VUs, 68662 complete and 0 interrupted iterations
+mixed   [  37% ] 2000/2000 VUs  1m29.0s/4m0s  1200.00 iters/s
+
+running (1m30.0s), 1998/2000 VUs, 69433 complete and 0 interrupted iterations
+mixed   [  37% ] 1998/2000 VUs  1m30.0s/4m0s  1200.00 iters/s
+
+running (1m31.0s), 2000/2000 VUs, 70182 complete and 0 interrupted iterations
+mixed   [  38% ] 2000/2000 VUs  1m31.0s/4m0s  1200.00 iters/s
+
+running (1m32.0s), 2000/2000 VUs, 70957 complete and 0 interrupted iterations
+mixed   [  38% ] 2000/2000 VUs  1m32.0s/4m0s  1200.00 iters/s
+
+running (1m33.0s), 2000/2000 VUs, 71724 complete and 0 interrupted iterations
+mixed   [  39% ] 2000/2000 VUs  1m33.0s/4m0s  1200.00 iters/s
+
+running (1m34.0s), 1994/2000 VUs, 72445 complete and 0 interrupted iterations
+mixed   [  39% ] 1993/2000 VUs  1m34.0s/4m0s  1200.00 iters/s
+
+running (1m35.0s), 2000/2000 VUs, 73188 complete and 0 interrupted iterations
+mixed   [  40% ] 2000/2000 VUs  1m35.0s/4m0s  1200.00 iters/s
+
+running (1m36.0s), 2000/2000 VUs, 73941 complete and 0 interrupted iterations
+mixed   [  40% ] 2000/2000 VUs  1m36.0s/4m0s  1200.00 iters/s
+
+running (1m37.0s), 1997/2000 VUs, 74684 complete and 0 interrupted iterations
+mixed   [  40% ] 1997/2000 VUs  1m37.0s/4m0s  1200.00 iters/s
+
+running (1m38.0s), 2000/2000 VUs, 75448 complete and 0 interrupted iterations
+mixed   [  41% ] 2000/2000 VUs  1m38.0s/4m0s  1200.00 iters/s
+
+running (1m39.0s), 2000/2000 VUs, 76166 complete and 0 interrupted iterations
+mixed   [  41% ] 2000/2000 VUs  1m39.0s/4m0s  1200.00 iters/s
+
+running (1m40.0s), 2000/2000 VUs, 76916 complete and 0 interrupted iterations
+mixed   [  42% ] 2000/2000 VUs  1m40.0s/4m0s  1200.00 iters/s
+
+running (1m41.0s), 2000/2000 VUs, 77674 complete and 0 interrupted iterations
+mixed   [  42% ] 2000/2000 VUs  1m41.0s/4m0s  1200.00 iters/s
+
+running (1m42.0s), 2000/2000 VUs, 78450 complete and 0 interrupted iterations
+mixed   [  42% ] 2000/2000 VUs  1m42.0s/4m0s  1200.00 iters/s
+
+running (1m43.0s), 1993/2000 VUs, 79203 complete and 0 interrupted iterations
+mixed   [  43% ] 1993/2000 VUs  1m43.0s/4m0s  1200.00 iters/s
+
+running (1m44.0s), 1998/2000 VUs, 79949 complete and 0 interrupted iterations
+mixed   [  43% ] 1998/2000 VUs  1m44.0s/4m0s  1200.00 iters/s
+
+running (1m45.0s), 1998/2000 VUs, 80740 complete and 0 interrupted iterations
+mixed   [  44% ] 1998/2000 VUs  1m45.0s/4m0s  1200.00 iters/s
+
+running (1m46.0s), 2000/2000 VUs, 81476 complete and 0 interrupted iterations
+mixed   [  44% ] 2000/2000 VUs  1m46.0s/4m0s  1200.00 iters/s
+
+running (1m47.0s), 2000/2000 VUs, 82230 complete and 0 interrupted iterations
+mixed   [  45% ] 2000/2000 VUs  1m47.0s/4m0s  1200.00 iters/s
+
+running (1m48.0s), 1993/2000 VUs, 82984 complete and 0 interrupted iterations
+mixed   [  45% ] 1993/2000 VUs  1m48.0s/4m0s  1200.00 iters/s
+
+running (1m49.0s), 1994/2000 VUs, 83740 complete and 0 interrupted iterations
+mixed   [  45% ] 1994/2000 VUs  1m49.0s/4m0s  1200.00 iters/s
+
+running (1m50.0s), 1994/2000 VUs, 84501 complete and 0 interrupted iterations
+mixed   [  46% ] 1994/2000 VUs  1m50.0s/4m0s  1200.00 iters/s
+
+running (1m51.0s), 1998/2000 VUs, 85238 complete and 0 interrupted iterations
+mixed   [  46% ] 1998/2000 VUs  1m51.0s/4m0s  1200.00 iters/s
+
+running (1m52.0s), 2000/2000 VUs, 85990 complete and 0 interrupted iterations
+mixed   [  47% ] 2000/2000 VUs  1m52.0s/4m0s  1200.00 iters/s
+
+running (1m53.0s), 1993/2000 VUs, 86762 complete and 0 interrupted iterations
+mixed   [  47% ] 1993/2000 VUs  1m53.0s/4m0s  1200.00 iters/s
+
+running (1m54.0s), 1997/2000 VUs, 87525 complete and 0 interrupted iterations
+mixed   [  47% ] 1997/2000 VUs  1m54.0s/4m0s  1200.00 iters/s
+
+running (1m55.0s), 1990/2000 VUs, 88285 complete and 0 interrupted iterations
+mixed   [  48% ] 1990/2000 VUs  1m55.0s/4m0s  1200.00 iters/s
+
+running (1m56.0s), 1994/2000 VUs, 88994 complete and 0 interrupted iterations
+mixed   [  48% ] 1994/2000 VUs  1m56.0s/4m0s  1200.00 iters/s
+
+running (1m57.0s), 2000/2000 VUs, 89728 complete and 0 interrupted iterations
+mixed   [  49% ] 2000/2000 VUs  1m57.0s/4m0s  1200.00 iters/s
+
+running (1m58.0s), 1998/2000 VUs, 90492 complete and 0 interrupted iterations
+mixed   [  49% ] 1998/2000 VUs  1m58.0s/4m0s  1200.00 iters/s
+
+running (1m59.0s), 1995/2000 VUs, 91238 complete and 0 interrupted iterations
+mixed   [  50% ] 1995/2000 VUs  1m59.0s/4m0s  1200.00 iters/s
+
+running (2m00.0s), 1997/2000 VUs, 91984 complete and 0 interrupted iterations
+mixed   [  50% ] 1997/2000 VUs  2m00.0s/4m0s  1200.00 iters/s
+
+running (2m01.0s), 1998/2000 VUs, 92753 complete and 0 interrupted iterations
+mixed   [  50% ] 1998/2000 VUs  2m01.0s/4m0s  1200.00 iters/s
+
+running (2m02.0s), 2000/2000 VUs, 93518 complete and 0 interrupted iterations
+mixed   [  51% ] 2000/2000 VUs  2m02.0s/4m0s  1200.00 iters/s
+
+running (2m03.0s), 1994/2000 VUs, 94280 complete and 0 interrupted iterations
+mixed   [  51% ] 1994/2000 VUs  2m03.0s/4m0s  1200.00 iters/s
+
+running (2m04.0s), 1992/2000 VUs, 95056 complete and 0 interrupted iterations
+mixed   [  52% ] 1992/2000 VUs  2m04.0s/4m0s  1200.00 iters/s
+
+running (2m05.0s), 1999/2000 VUs, 95764 complete and 0 interrupted iterations
+mixed   [  52% ] 1999/2000 VUs  2m05.0s/4m0s  1200.00 iters/s
+
+running (2m06.0s), 2000/2000 VUs, 96515 complete and 0 interrupted iterations
+mixed   [  52% ] 2000/2000 VUs  2m06.0s/4m0s  1200.00 iters/s
+
+running (2m07.0s), 1998/2000 VUs, 97283 complete and 0 interrupted iterations
+mixed   [  53% ] 1998/2000 VUs  2m07.0s/4m0s  1200.00 iters/s
+
+running (2m08.0s), 1997/2000 VUs, 98030 complete and 0 interrupted iterations
+mixed   [  53% ] 1997/2000 VUs  2m08.0s/4m0s  1200.00 iters/s
+
+running (2m09.0s), 1996/2000 VUs, 98774 complete and 0 interrupted iterations
+mixed   [  54% ] 1996/2000 VUs  2m09.0s/4m0s  1200.00 iters/s
+
+running (2m10.0s), 1999/2000 VUs, 99510 complete and 0 interrupted iterations
+mixed   [  54% ] 1999/2000 VUs  2m10.0s/4m0s  1200.00 iters/s
+
+running (2m11.0s), 1998/2000 VUs, 100265 complete and 0 interrupted iterations
+mixed   [  55% ] 1997/2000 VUs  2m11.0s/4m0s  1200.00 iters/s
+
+running (2m12.0s), 1992/2000 VUs, 101057 complete and 0 interrupted iterations
+mixed   [  55% ] 1992/2000 VUs  2m12.0s/4m0s  1200.00 iters/s
+
+running (2m13.0s), 2000/2000 VUs, 101845 complete and 0 interrupted iterations
+mixed   [  55% ] 2000/2000 VUs  2m13.0s/4m0s  1200.00 iters/s
+
+running (2m14.0s), 1996/2000 VUs, 102590 complete and 0 interrupted iterations
+mixed   [  56% ] 1996/2000 VUs  2m14.0s/4m0s  1200.00 iters/s
+
+running (2m15.0s), 1993/2000 VUs, 103318 complete and 0 interrupted iterations
+mixed   [  56% ] 1993/2000 VUs  2m15.0s/4m0s  1200.00 iters/s
+
+running (2m16.0s), 1998/2000 VUs, 104076 complete and 0 interrupted iterations
+mixed   [  57% ] 1997/2000 VUs  2m16.0s/4m0s  1200.00 iters/s
+
+running (2m17.0s), 1999/2000 VUs, 104819 complete and 0 interrupted iterations
+mixed   [  57% ] 1999/2000 VUs  2m17.0s/4m0s  1200.00 iters/s
+
+running (2m18.0s), 1999/2000 VUs, 105572 complete and 0 interrupted iterations
+mixed   [  57% ] 1999/2000 VUs  2m18.0s/4m0s  1200.00 iters/s
+
+running (2m19.0s), 2000/2000 VUs, 106319 complete and 0 interrupted iterations
+mixed   [  58% ] 2000/2000 VUs  2m19.0s/4m0s  1200.00 iters/s
+
+running (2m20.0s), 1999/2000 VUs, 107100 complete and 0 interrupted iterations
+mixed   [  58% ] 1999/2000 VUs  2m20.0s/4m0s  1200.00 iters/s
+
+running (2m21.0s), 1991/2000 VUs, 107846 complete and 0 interrupted iterations
+mixed   [  59% ] 1990/2000 VUs  2m21.0s/4m0s  1200.00 iters/s
+
+running (2m22.0s), 2000/2000 VUs, 108629 complete and 0 interrupted iterations
+mixed   [  59% ] 2000/2000 VUs  2m22.0s/4m0s  1200.00 iters/s
+
+running (2m23.0s), 2000/2000 VUs, 109399 complete and 0 interrupted iterations
+mixed   [  60% ] 2000/2000 VUs  2m23.0s/4m0s  1200.00 iters/s
+
+running (2m24.0s), 2000/2000 VUs, 110140 complete and 0 interrupted iterations
+mixed   [  60% ] 2000/2000 VUs  2m24.0s/4m0s  1200.00 iters/s
+
+running (2m25.0s), 1999/2000 VUs, 110939 complete and 0 interrupted iterations
+mixed   [  60% ] 1999/2000 VUs  2m25.0s/4m0s  1200.00 iters/s
+
+running (2m26.0s), 1998/2000 VUs, 111685 complete and 0 interrupted iterations
+mixed   [  61% ] 1998/2000 VUs  2m26.0s/4m0s  1200.00 iters/s
+
+running (2m27.0s), 1993/2000 VUs, 112424 complete and 0 interrupted iterations
+mixed   [  61% ] 1993/2000 VUs  2m27.0s/4m0s  1200.00 iters/s
+
+running (2m28.0s), 2000/2000 VUs, 113180 complete and 0 interrupted iterations
+mixed   [  62% ] 2000/2000 VUs  2m28.0s/4m0s  1200.00 iters/s
+
+running (2m29.0s), 2000/2000 VUs, 113928 complete and 0 interrupted iterations
+mixed   [  62% ] 2000/2000 VUs  2m29.0s/4m0s  1200.00 iters/s
+
+running (2m30.0s), 2000/2000 VUs, 114668 complete and 0 interrupted iterations
+mixed   [  62% ] 2000/2000 VUs  2m30.0s/4m0s  1200.00 iters/s
+
+running (2m31.0s), 2000/2000 VUs, 115415 complete and 0 interrupted iterations
+mixed   [  63% ] 2000/2000 VUs  2m31.0s/4m0s  1200.00 iters/s
+
+running (2m32.0s), 1998/2000 VUs, 116160 complete and 0 interrupted iterations
+mixed   [  63% ] 1998/2000 VUs  2m32.0s/4m0s  1200.00 iters/s
+
+running (2m33.0s), 2000/2000 VUs, 116899 complete and 0 interrupted iterations
+mixed   [  64% ] 2000/2000 VUs  2m33.0s/4m0s  1200.00 iters/s
+
+running (2m34.0s), 1994/2000 VUs, 117653 complete and 0 interrupted iterations
+mixed   [  64% ] 1994/2000 VUs  2m34.0s/4m0s  1200.00 iters/s
+
+running (2m35.0s), 1998/2000 VUs, 118415 complete and 0 interrupted iterations
+mixed   [  65% ] 1998/2000 VUs  2m35.0s/4m0s  1200.00 iters/s
+
+running (2m36.0s), 1994/2000 VUs, 119159 complete and 0 interrupted iterations
+mixed   [  65% ] 1994/2000 VUs  2m36.0s/4m0s  1200.00 iters/s
+
+running (2m37.0s), 2000/2000 VUs, 119906 complete and 0 interrupted iterations
+mixed   [  65% ] 2000/2000 VUs  2m37.0s/4m0s  1200.00 iters/s
+
+running (2m38.0s), 1998/2000 VUs, 120647 complete and 0 interrupted iterations
+mixed   [  66% ] 1998/2000 VUs  2m38.0s/4m0s  1200.00 iters/s
+
+running (2m39.0s), 2000/2000 VUs, 121389 complete and 0 interrupted iterations
+mixed   [  66% ] 2000/2000 VUs  2m39.0s/4m0s  1200.00 iters/s
+
+running (2m40.0s), 1992/2000 VUs, 122143 complete and 0 interrupted iterations
+mixed   [  67% ] 1992/2000 VUs  2m40.0s/4m0s  1200.00 iters/s
+
+running (2m41.0s), 2000/2000 VUs, 122875 complete and 0 interrupted iterations
+mixed   [  67% ] 2000/2000 VUs  2m41.0s/4m0s  1200.00 iters/s
+
+running (2m42.0s), 2000/2000 VUs, 123629 complete and 0 interrupted iterations
+mixed   [  67% ] 2000/2000 VUs  2m42.0s/4m0s  1200.00 iters/s
+
+running (2m43.0s), 1999/2000 VUs, 124393 complete and 0 interrupted iterations
+mixed   [  68% ] 1999/2000 VUs  2m43.0s/4m0s  1200.00 iters/s
+
+running (2m44.0s), 2000/2000 VUs, 125123 complete and 0 interrupted iterations
+mixed   [  68% ] 2000/2000 VUs  2m44.0s/4m0s  1200.00 iters/s
+
+running (2m45.0s), 2000/2000 VUs, 125889 complete and 0 interrupted iterations
+mixed   [  69% ] 2000/2000 VUs  2m45.0s/4m0s  1200.00 iters/s
+
+running (2m46.0s), 2000/2000 VUs, 126622 complete and 0 interrupted iterations
+mixed   [  69% ] 2000/2000 VUs  2m46.0s/4m0s  1200.00 iters/s
+
+running (2m47.0s), 1996/2000 VUs, 127353 complete and 0 interrupted iterations
+mixed   [  70% ] 1996/2000 VUs  2m47.0s/4m0s  1200.00 iters/s
+
+running (2m48.0s), 1999/2000 VUs, 128061 complete and 0 interrupted iterations
+mixed   [  70% ] 1999/2000 VUs  2m48.0s/4m0s  1200.00 iters/s
+
+running (2m49.0s), 1999/2000 VUs, 128772 complete and 0 interrupted iterations
+mixed   [  70% ] 1999/2000 VUs  2m49.0s/4m0s  1200.00 iters/s
+
+running (2m50.0s), 1994/2000 VUs, 129551 complete and 0 interrupted iterations
+mixed   [  71% ] 1994/2000 VUs  2m50.0s/4m0s  1200.00 iters/s
+
+running (2m51.0s), 2000/2000 VUs, 130286 complete and 0 interrupted iterations
+mixed   [  71% ] 2000/2000 VUs  2m51.0s/4m0s  1200.00 iters/s
+
+running (2m52.0s), 1997/2000 VUs, 131017 complete and 0 interrupted iterations
+mixed   [  72% ] 1997/2000 VUs  2m52.0s/4m0s  1200.00 iters/s
+
+running (2m53.0s), 2000/2000 VUs, 131770 complete and 0 interrupted iterations
+mixed   [  72% ] 2000/2000 VUs  2m53.0s/4m0s  1200.00 iters/s
+
+running (2m54.0s), 2000/2000 VUs, 132513 complete and 0 interrupted iterations
+mixed   [  72% ] 2000/2000 VUs  2m54.0s/4m0s  1200.00 iters/s
+
+running (2m55.0s), 2000/2000 VUs, 133275 complete and 0 interrupted iterations
+mixed   [  73% ] 2000/2000 VUs  2m55.0s/4m0s  1200.00 iters/s
+
+running (2m56.0s), 2000/2000 VUs, 134018 complete and 0 interrupted iterations
+mixed   [  73% ] 2000/2000 VUs  2m56.0s/4m0s  1200.00 iters/s
+
+running (2m57.0s), 2000/2000 VUs, 134735 complete and 0 interrupted iterations
+mixed   [  74% ] 2000/2000 VUs  2m57.0s/4m0s  1200.00 iters/s
+
+running (2m58.0s), 1999/2000 VUs, 135485 complete and 0 interrupted iterations
+mixed   [  74% ] 1999/2000 VUs  2m58.0s/4m0s  1200.00 iters/s
+
+running (2m59.0s), 2000/2000 VUs, 136224 complete and 0 interrupted iterations
+mixed   [  75% ] 2000/2000 VUs  2m59.0s/4m0s  1200.00 iters/s
+time="2026-12-02T08:31:08Z" level=warning msg="The test has generated metrics with 800170 unique time series, which is higher than the suggested limit of 100000 and could cause high memory usage. Consider not using high-cardinality values like unique IDs as metric tags or, if you need them in the URL, use the name metric tag or URL grouping. See https://grafana.com/docs/k6/latest/using-k6/tags-and-groups/ for details." component=metrics-engine-ingester
+
+running (3m00.0s), 2000/2000 VUs, 136971 complete and 0 interrupted iterations
+mixed   [  75% ] 2000/2000 VUs  3m00.0s/4m0s  1200.00 iters/s
+
+running (3m01.0s), 1992/2000 VUs, 137700 complete and 0 interrupted iterations
+mixed   [  75% ] 1992/2000 VUs  3m01.0s/4m0s  1200.00 iters/s
+
+running (3m02.0s), 2000/2000 VUs, 138423 complete and 0 interrupted iterations
+mixed   [  76% ] 2000/2000 VUs  3m02.0s/4m0s  1200.00 iters/s
+
+running (3m03.0s), 1998/2000 VUs, 139170 complete and 0 interrupted iterations
+mixed   [  76% ] 1998/2000 VUs  3m03.0s/4m0s  1200.00 iters/s
+
+running (3m04.0s), 1994/2000 VUs, 139916 complete and 0 interrupted iterations
+mixed   [  77% ] 1994/2000 VUs  3m04.0s/4m0s  1200.00 iters/s
+time="2026-12-02T08:31:13Z" level=warning msg="Request Failed" error="Get \"http://nginx-thrift:8080/wrk2-api/home-timeline/read?user_id=426&start=29&stop=39\": request timeout"
+
+running (3m05.0s), 1996/2000 VUs, 140673 complete and 0 interrupted iterations
+mixed   [  77% ] 1996/2000 VUs  3m05.0s/4m0s  1200.00 iters/s
+time="2026-12-02T08:31:13Z" level=warning msg="Request Failed" error="Get \"http://nginx-thrift:8080/wrk2-api/user-timeline/read?user_id=703&start=51&stop=61\": request timeout"
+time="2026-12-02T08:31:13Z" level=warning msg="Request Failed" error="Get \"http://nginx-thrift:8080/wrk2-api/home-timeline/read?user_id=437&start=9&stop=19\": request timeout"
+time="2026-12-02T08:31:14Z" level=warning msg="Request Failed" error="Get \"http://nginx-thrift:8080/wrk2-api/home-timeline/read?user_id=405&start=7&stop=17\": request timeout"
+
+running (3m06.0s), 2000/2000 VUs, 141415 complete and 0 interrupted iterations
+mixed   [  77% ] 2000/2000 VUs  3m06.0s/4m0s  1200.00 iters/s
+
+running (3m07.0s), 2000/2000 VUs, 142160 complete and 0 interrupted iterations
+mixed   [  78% ] 2000/2000 VUs  3m07.0s/4m0s  1200.00 iters/s
+
+running (3m08.0s), 2000/2000 VUs, 142890 complete and 0 interrupted iterations
+mixed   [  78% ] 2000/2000 VUs  3m08.0s/4m0s  1200.00 iters/s
+time="2026-12-02T08:31:16Z" level=warning msg="Request Failed" error="Get \"http://nginx-thrift:8080/wrk2-api/home-timeline/read?user_id=388&start=96&stop=106\": request timeout"
+time="2026-12-02T08:31:16Z" level=warning msg="Request Failed" error="Get \"http://nginx-thrift:8080/wrk2-api/home-timeline/read?user_id=734&start=22&stop=32\": request timeout"
+time="2026-12-02T08:31:16Z" level=warning msg="Request Failed" error="Get \"http://nginx-thrift:8080/wrk2-api/home-timeline/read?user_id=828&start=42&stop=52\": request timeout"
+
+running (3m09.0s), 1992/2000 VUs, 143666 complete and 0 interrupted iterations
+mixed   [  79% ] 1992/2000 VUs  3m09.0s/4m0s  1200.00 iters/s
+time="2026-12-02T08:31:17Z" level=warning msg="Request Failed" error="Get \"http://nginx-thrift:8080/wrk2-api/home-timeline/read?user_id=437&start=16&stop=26\": request timeout"
+time="2026-12-02T08:31:18Z" level=warning msg="Request Failed" error="Get \"http://nginx-thrift:8080/wrk2-api/user-timeline/read?user_id=560&start=99&stop=109\": request timeout"
+
+running (3m10.0s), 1990/2000 VUs, 144412 complete and 0 interrupted iterations
+mixed   [  79% ] 1990/2000 VUs  3m10.0s/4m0s  1200.00 iters/s
+time="2026-12-02T08:31:18Z" level=warning msg="Request Failed" error="Get \"http://nginx-thrift:8080/wrk2-api/home-timeline/read?user_id=530&start=96&stop=106\": request timeout"
+
+running (3m11.0s), 2000/2000 VUs, 145174 complete and 0 interrupted iterations
+mixed   [  80% ] 2000/2000 VUs  3m11.0s/4m0s  1200.00 iters/s
+time="2026-12-02T08:31:20Z" level=warning msg="Request Failed" error="Get \"http://nginx-thrift:8080/wrk2-api/home-timeline/read?user_id=791&start=11&stop=21\": request timeout"
+time="2026-12-02T08:31:20Z" level=warning msg="Request Failed" error="Get \"http://nginx-thrift:8080/wrk2-api/user-timeline/read?user_id=535&start=59&stop=69\": request timeout"
+
+running (3m12.0s), 2000/2000 VUs, 145909 complete and 0 interrupted iterations
+mixed   [  80% ] 2000/2000 VUs  3m12.0s/4m0s  1200.00 iters/s
+time="2026-12-02T08:31:20Z" level=warning msg="Request Failed" error="Get \"http://nginx-thrift:8080/wrk2-api/home-timeline/read?user_id=744&start=36&stop=46\": request timeout"
+
+running (3m13.0s), 2000/2000 VUs, 146653 complete and 0 interrupted iterations
+mixed   [  80% ] 2000/2000 VUs  3m13.0s/4m0s  1200.00 iters/s
+
+running (3m14.0s), 1998/2000 VUs, 147427 complete and 0 interrupted iterations
+mixed   [  81% ] 1998/2000 VUs  3m14.0s/4m0s  1200.00 iters/s
+
+running (3m15.0s), 2000/2000 VUs, 148152 complete and 0 interrupted iterations
+mixed   [  81% ] 2000/2000 VUs  3m15.0s/4m0s  1200.00 iters/s
+time="2026-12-02T08:31:23Z" level=warning msg="Request Failed" error="Get \"http://nginx-thrift:8080/wrk2-api/home-timeline/read?user_id=863&start=44&stop=54\": request timeout"
+time="2026-12-02T08:31:23Z" level=warning msg="Request Failed" error="Get \"http://nginx-thrift:8080/wrk2-api/home-timeline/read?user_id=172&start=24&stop=34\": request timeout"
+time="2026-12-02T08:31:24Z" level=warning msg="Request Failed" error="Get \"http://nginx-thrift:8080/wrk2-api/home-timeline/read?user_id=445&start=59&stop=69\": request timeout"
+
+running (3m16.0s), 1997/2000 VUs, 148878 complete and 0 interrupted iterations
+mixed   [  82% ] 1997/2000 VUs  3m16.0s/4m0s  1200.00 iters/s
+time="2026-12-02T08:31:24Z" level=warning msg="Request Failed" error="Get \"http://nginx-thrift:8080/wrk2-api/user-timeline/read?user_id=84&start=52&stop=62\": request timeout"
+time="2026-12-02T08:31:24Z" level=warning msg="Request Failed" error="Get \"http://nginx-thrift:8080/wrk2-api/user-timeline/read?user_id=139&start=63&stop=73\": request timeout"
+time="2026-12-02T08:31:24Z" level=warning msg="Request Failed" error="Post \"http://nginx-thrift:8080/wrk2-api/post/compose\": request timeout"
+time="2026-12-02T08:31:24Z" level=warning msg="Request Failed" error="Get \"http://nginx-thrift:8080/wrk2-api/home-timeline/read?user_id=56&start=81&stop=91\": request timeout"
+
+running (3m17.0s), 2000/2000 VUs, 149626 complete and 0 interrupted iterations
+mixed   [  82% ] 2000/2000 VUs  3m17.0s/4m0s  1200.00 iters/s
+time="2026-12-02T08:31:25Z" level=warning msg="Request Failed" error="Get \"http://nginx-thrift:8080/wrk2-api/home-timeline/read?user_id=379&start=28&stop=38\": request timeout"
+time="2026-12-02T08:31:25Z" level=warning msg="Request Failed" error="Post \"http://nginx-thrift:8080/wrk2-api/post/compose\": request timeout"
+
+running (3m18.0s), 1997/2000 VUs, 150355 complete and 0 interrupted iterations
+mixed   [  82% ] 1997/2000 VUs  3m18.0s/4m0s  1200.00 iters/s
+
+running (3m19.0s), 1999/2000 VUs, 151150 complete and 0 interrupted iterations
+mixed   [  83% ] 1999/2000 VUs  3m19.0s/4m0s  1200.00 iters/s
+
+running (3m20.0s), 1994/2000 VUs, 151905 complete and 0 interrupted iterations
+mixed   [  83% ] 1994/2000 VUs  3m20.0s/4m0s  1200.00 iters/s
+
+running (3m21.0s), 1988/2000 VUs, 152676 complete and 0 interrupted iterations
+mixed   [  84% ] 1988/2000 VUs  3m21.0s/4m0s  1200.00 iters/s
+
+running (3m22.0s), 1994/2000 VUs, 153401 complete and 0 interrupted iterations
+mixed   [  84% ] 1994/2000 VUs  3m22.0s/4m0s  1200.00 iters/s
+
+running (3m23.0s), 1993/2000 VUs, 154143 complete and 0 interrupted iterations
+mixed   [  85% ] 1993/2000 VUs  3m23.0s/4m0s  1200.00 iters/s
+
+running (3m24.0s), 2000/2000 VUs, 154889 complete and 0 interrupted iterations
+mixed   [  85% ] 2000/2000 VUs  3m24.0s/4m0s  1200.00 iters/s
+
+running (3m25.0s), 2000/2000 VUs, 155620 complete and 0 interrupted iterations
+mixed   [  85% ] 2000/2000 VUs  3m25.0s/4m0s  1200.00 iters/s
+
+running (3m26.0s), 1990/2000 VUs, 156352 complete and 0 interrupted iterations
+mixed   [  86% ] 1990/2000 VUs  3m26.0s/4m0s  1200.00 iters/s
+
+running (3m27.0s), 2000/2000 VUs, 157075 complete and 0 interrupted iterations
+mixed   [  86% ] 2000/2000 VUs  3m27.0s/4m0s  1200.00 iters/s
+
+running (3m28.0s), 1998/2000 VUs, 157811 complete and 0 interrupted iterations
+mixed   [  87% ] 1998/2000 VUs  3m28.0s/4m0s  1200.00 iters/s
+
+running (3m29.0s), 1997/2000 VUs, 158573 complete and 0 interrupted iterations
+mixed   [  87% ] 1997/2000 VUs  3m29.0s/4m0s  1200.00 iters/s
+
+running (3m30.0s), 1993/2000 VUs, 159305 complete and 0 interrupted iterations
+mixed   [  87% ] 1993/2000 VUs  3m30.0s/4m0s  1200.00 iters/s
+
+running (3m31.0s), 1996/2000 VUs, 160034 complete and 0 interrupted iterations
+mixed   [  88% ] 1996/2000 VUs  3m31.0s/4m0s  1200.00 iters/s
+
+running (3m32.0s), 1998/2000 VUs, 160767 complete and 0 interrupted iterations
+mixed   [  88% ] 1998/2000 VUs  3m32.0s/4m0s  1200.00 iters/s
+
+running (3m33.0s), 1996/2000 VUs, 161501 complete and 0 interrupted iterations
+mixed   [  89% ] 1996/2000 VUs  3m33.0s/4m0s  1200.00 iters/s
+
+running (3m34.0s), 1999/2000 VUs, 162256 complete and 0 interrupted iterations
+mixed   [  89% ] 1999/2000 VUs  3m34.0s/4m0s  1200.00 iters/s
+
+running (3m35.0s), 2000/2000 VUs, 163000 complete and 0 interrupted iterations
+mixed   [  90% ] 2000/2000 VUs  3m35.0s/4m0s  1200.00 iters/s
+
+running (3m36.0s), 2000/2000 VUs, 163749 complete and 0 interrupted iterations
+mixed   [  90% ] 2000/2000 VUs  3m36.0s/4m0s  1200.00 iters/s
+
+running (3m37.0s), 1995/2000 VUs, 164495 complete and 0 interrupted iterations
+mixed   [  90% ] 1995/2000 VUs  3m37.0s/4m0s  1200.00 iters/s
+
+running (3m38.0s), 2000/2000 VUs, 165194 complete and 0 interrupted iterations
+mixed   [  91% ] 2000/2000 VUs  3m38.0s/4m0s  1200.00 iters/s
+
+running (3m39.0s), 1997/2000 VUs, 165922 complete and 0 interrupted iterations
+mixed   [  91% ] 1997/2000 VUs  3m39.0s/4m0s  1200.00 iters/s
+
+running (3m40.0s), 2000/2000 VUs, 166656 complete and 0 interrupted iterations
+mixed   [  92% ] 2000/2000 VUs  3m40.0s/4m0s  1200.00 iters/s
+
+running (3m41.0s), 1998/2000 VUs, 167391 complete and 0 interrupted iterations
+mixed   [  92% ] 1998/2000 VUs  3m41.0s/4m0s  1200.00 iters/s
+
+running (3m42.0s), 1999/2000 VUs, 168118 complete and 0 interrupted iterations
+mixed   [  92% ] 1999/2000 VUs  3m42.0s/4m0s  1200.00 iters/s
+
+running (3m43.0s), 1989/2000 VUs, 168877 complete and 0 interrupted iterations
+mixed   [  93% ] 1989/2000 VUs  3m43.0s/4m0s  1200.00 iters/s
+
+running (3m44.0s), 1991/2000 VUs, 169634 complete and 0 interrupted iterations
+mixed   [  93% ] 1991/2000 VUs  3m44.0s/4m0s  1200.00 iters/s
+
+running (3m45.0s), 1997/2000 VUs, 170368 complete and 0 interrupted iterations
+mixed   [  94% ] 1997/2000 VUs  3m45.0s/4m0s  1200.00 iters/s
+
+running (3m46.0s), 2000/2000 VUs, 171072 complete and 0 interrupted iterations
+mixed   [  94% ] 2000/2000 VUs  3m46.0s/4m0s  1200.00 iters/s
+
+running (3m47.0s), 1998/2000 VUs, 171814 complete and 0 interrupted iterations
+mixed   [  95% ] 1998/2000 VUs  3m47.0s/4m0s  1200.00 iters/s
+
+running (3m48.0s), 2000/2000 VUs, 172563 complete and 0 interrupted iterations
+mixed   [  95% ] 2000/2000 VUs  3m48.0s/4m0s  1200.00 iters/s
+
+running (3m49.0s), 1998/2000 VUs, 173305 complete and 0 interrupted iterations
+mixed   [  95% ] 1998/2000 VUs  3m49.0s/4m0s  1200.00 iters/s
+
+running (3m50.0s), 1993/2000 VUs, 174029 complete and 0 interrupted iterations
+mixed   [  96% ] 1993/2000 VUs  3m50.0s/4m0s  1200.00 iters/s
+
+running (3m51.0s), 1996/2000 VUs, 174775 complete and 0 interrupted iterations
+mixed   [  96% ] 1996/2000 VUs  3m51.0s/4m0s  1200.00 iters/s
+
+running (3m52.0s), 2000/2000 VUs, 175490 complete and 0 interrupted iterations
+mixed   [  97% ] 2000/2000 VUs  3m52.0s/4m0s  1200.00 iters/s
+
+running (3m53.0s), 1996/2000 VUs, 176233 complete and 0 interrupted iterations
+mixed   [  97% ] 1996/2000 VUs  3m53.0s/4m0s  1200.00 iters/s
+
+running (3m54.0s), 1998/2000 VUs, 176955 complete and 0 interrupted iterations
+mixed   [  97% ] 1998/2000 VUs  3m54.0s/4m0s  1200.00 iters/s
+
+running (3m55.0s), 2000/2000 VUs, 177684 complete and 0 interrupted iterations
+mixed   [  98% ] 2000/2000 VUs  3m55.0s/4m0s  1200.00 iters/s
+
+running (3m56.0s), 1995/2000 VUs, 178420 complete and 0 interrupted iterations
+mixed   [  98% ] 1996/2000 VUs  3m56.0s/4m0s  1200.00 iters/s
+
+running (3m57.0s), 2000/2000 VUs, 179166 complete and 0 interrupted iterations
+mixed   [  99% ] 2000/2000 VUs  3m57.0s/4m0s  1200.00 iters/s
+
+running (3m58.0s), 1992/2000 VUs, 179925 complete and 0 interrupted iterations
+mixed   [  99% ] 1992/2000 VUs  3m58.0s/4m0s  1200.00 iters/s
+
+running (3m59.0s), 1995/2000 VUs, 180654 complete and 0 interrupted iterations
+mixed   [ 100% ] 1995/2000 VUs  3m59.0s/4m0s  1200.00 iters/s
+
+running (4m00.0s), 1999/2000 VUs, 181363 complete and 0 interrupted iterations
+mixed   [ 100% ] 1999/2000 VUs  4m00.0s/4m0s  1200.00 iters/s
+
+running (4m01.0s), 1307/2000 VUs, 182097 complete and 0 interrupted iterations
+mixed ↓ [ 100% ] 1998/2000 VUs  4m0s  1200.00 iters/s
+
+running (4m02.0s), 0553/2000 VUs, 182851 complete and 0 interrupted iterations
+mixed ↓ [ 100% ] 1998/2000 VUs  4m0s  1200.00 iters/s
+
+
+  █ TOTAL RESULTS 
+
+    HTTP
+    http_req_duration..............: avg=2.55s min=1.6ms  med=889.21ms max=1m0s   p(90)=1.29s p(95)=13.44s
+      { expected_response:true }...: avg=2.55s min=1.6ms  med=889.18ms max=59.94s p(90)=1.29s p(95)=13.27s
+    http_req_failed................: 0.01%  22 out of 183404
+    http_reqs......................: 183404 756.222355/s
+
+    EXECUTION
+    dropped_iterations.............: 104597 431.280614/s
+    iteration_duration.............: avg=2.55s min=2.13ms med=889.49ms max=1m0s   p(90)=1.29s p(95)=13.45s
+    iterations.....................: 183404 756.222355/s
+    vus............................: 552    min=243          max=2000
+    vus_max........................: 2000   min=253          max=2000
+
+    NETWORK
+    data_received..................: 2.0 GB 8.1 MB/s
+    data_sent......................: 46 MB  189 kB/s
+
+
+
+
+running (4m02.5s), 0000/2000 VUs, 183404 complete and 0 interrupted iterations
+mixed ✓ [ 100% ] 0000/2000 VUs  4m0s  1200.00 iters/s

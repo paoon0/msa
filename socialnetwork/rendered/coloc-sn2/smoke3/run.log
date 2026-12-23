@@ -1,0 +1,257 @@
+================ RUN_COLOC2 START 2026-12-17T20:02:16+09:00 phases=[sep coloc] sep_cycles=1 coloc_cycles=1 coloc_arms=[pA pB pC pD pE] mixes=[U400C100 U800C0 U0C200 U200C200 U800C50] start_replicas=1 warm=300s meas=300s prefill=150000 prewarm=240s@U400 cool=70℃/600s smoke_tries=60 rebuild_each_arm=1 seed=20261216 manifest=/home/mizuki/ダウンロード/DeathStarBench/rendered/coloc-sn2/base-c2.yaml k6=sha256:3d8e5c7f1d53ec59408c2ffbd9943602a0985ffcbd4a2430ec00f3ffca89796e no_turbo=1 ================
+  setup_rho.sh = rho-sn と同一
+  rho.js = rho-sn と同一
+  k6-job.tmpl.yaml = rho-sn と同一
+  memstats.py = rho-sn と同一
+  sha256 (起動時のファイルの中身):
+68220b2d0c4fc3a424d80dd326acba397966ffba950ac94f73c11f8e295a38d3  coloc-sn2/LAUNCH.md
+204a32b10c72f8fa67320afcc05d422a88c3e19f9f2237a8c9fbd39caa62eb54  coloc-sn2/PLAN-smoke1.md
+991dc9e66503b9cfde443b097d5172ea3e2001084bec7b9db55c0c5e474273ef  coloc-sn2/PLAN-smoke2.md
+ac7db95c42b25f775b28a9b4240679821db751893f52ba11c27e9e6d9650b4ca  coloc-sn2/PLAN-smoke3.md
+88940b3f4991b03a3f3bcef995b6bccd8eae788015b613d708c8dbf5353e401b  coloc-sn2/check_arm.py
+4d19e3aff727194a38dc7167f6a56e1859544c48b61c574fbc1706b6303ff19c  coloc-sn2/coloc_point.py
+06414c594a0723b280c7f23e0be6557b8b5713ce4ea977c7e2419b4bfc7cea4e  coloc-sn2/hpa_sample.py
+e79fc7f6cb43dcc9428db3c192b48cd709a9cb445096ff891215d7cd974671c3  coloc-sn2/make_manifests.py
+b7a12a9648534ffa1787102a40e1ed440f66e70a72f5ba99e72e3ba6135ebb6f  coloc-sn2/memstats.py
+6db834142b8ae07787b619ed045d5c22ef680d269f4c41ea1676a4f53b06d314  coloc-sn2/smoke2_table.py
+bcd9216d19da2e20dd931f75e43728eb4f45791ce03c94d1cef73c600caf64f9  coloc-sn2/arm-pA.yaml
+9fffc7447c25ff75fd600779511a53587855f5087e0201f597e381fd799063e7  coloc-sn2/arm-pB.yaml
+fa07a754043f82710445f97a2118f97224cdc09a0f6d02d493015db020e5798c  coloc-sn2/arm-pC.yaml
+8ee485d33ac20c8575c100a4df07c8e41607ed30ef93bc9d64c471da8b54bceb  coloc-sn2/arm-pD.yaml
+9d0d3ca91406bebae510c002de66d017559671c76ee0ec3786d9f1b0dbdcb290  coloc-sn2/arm-pE.yaml
+a792d3c6d49542048834eaf5f6ffd1c26c0ea8afb5dc456cef735a2e6ea38244  coloc-sn2/base-c2.yaml
+8c02db09d00850a2d63df083b5ea4610e3090f72270416f93952ca5f3e1ee41b  coloc-sn2/hpa-pA.yaml
+a76cbe865ad5df57052992a73845a24b19fef7acb41a7a7c903b10a6758fe64a  coloc-sn2/hpa-pB.yaml
+44b09235d198ed72899b31389de14dd8a5878318cd0246e261e81d2bfd8e6e6d  coloc-sn2/hpa-pC.yaml
+80f43385f23faf1ed0da0e26cf962083980533168ff79805891cea8f19ff286e  coloc-sn2/hpa-pD.yaml
+d75768b43b7d8a2253e764c92f5c6cfefeb83e8eedc463550e0de0eff85f1f27  coloc-sn2/hpa-pE.yaml
+bfe9285cf333d9ec784be304c7aa99520c371078bd1748ce7a9d53051e3b3994  coloc-sn2/hpa-sep.yaml
+a5ff1b1092c3cbcc2f07aa85778b3afa768d77a3a7f95f538ba3493bbfa0dee7  coloc-sn2/k6-job.tmpl.yaml
+f9a9841058b25ed7f2146f6c397e745a345087ed78242c9304605dbfe701a237  coloc-sn2/sep-restore.yaml
+bcf3749448d1be1cd2576f6aacdf4cf5bba2e762c4dad19e16b0dd5c44722922  coloc-sn2/arms.json
+52ba5840e903ffaf25c6093a83395f610cf14d903a9cdc7013342e171fd36ea4  coloc-sn2/frames.csv
+4687a2b99783f781b17db82c93acceff14ee9f0603fd7b66f7567e066cf78134  coloc-sn2/smoke2-summary.csv
+638fce554fe97fe4cda7047829a6be4154fde5c43319c79a8230242a47383d1d  coloc-sn2/run_coloc2.sh
+593244199019282cafd555ba3ded68c32f91096e37783165bfa954a42be5516b  coloc-sn2/setup_rho.sh
+005d37d817b99ea47e49d126b7a8cca631b3c49f1db477200bc05d0cbf05c04f  coloc-sn2/rho.js
+################ [sep] CYCLE 1 2026-12-17T20:02:17+09:00 アーム: sep ################
+  立て直し (sep-c1-sep): count users=962 followers=37624 index url-shorten.shortened_url = true index post.post_id = true index user.user_id = true index user-timeline.user_id = true index social-graph.user_id = true redis home-timeline-redis save=[] redis social-graph-redis save=[] redis user-timeline-redis save=[] SETUP OK 2026-12-17T20:04:05+09:00 
+  投入 1: 2026-12-17T20:10:31+09:00 need=150000 {"rate_u":0,"rate_c":400,"warmup_s":0,"measure_s":376,"close_every":20,"k6_start_ms":1797505448911,"k6_summary_ms":1797505825095,"compose":{"started_win":150401,"achieved":400.0026595744681,"dropped_win":0,"reqs_win":150401,"failed_win":0,"failed_rate_win":0,"p50_ms":4.987093,"p95_ms":6.048459,"p99_ms":6.92593,"max_ms":47.849923,"reqs":150401,"failed_rate":0,"dropped":0,"p95_ms_all":6.048459}}
+  温め: 2026-12-17T20:14:37+09:00 {"rate_u":400,"rate_c":0,"warmup_s":0,"measure_s":240,"close_every":20,"k6_start_ms":1797505833108,"k6_summary_ms":1797506073223,"uread":{"started_win":96000,"achieved":400,"dropped_win":0,"reqs_win":96000,"failed_win":0,"failed_rate_win":0,"p50_ms":7.435754,"p95_ms":10.2489896,"p99_ms":12.095007349999998,"max_ms":31.811645,"reqs":96000,"failed_rate":0,"dropped":0,"p95_ms_all":10.2489896}}
+---- [sep cyc1] アーム sep に切り替え 2026-12-17T20:14:37+09:00 ----
+  アーム確認 [switch] sep ×1: OK arm=sep n=1 pods=nginx:1,compose:1,home:1,media:1,media:1,post:1,social:1,text:1,unique:1,url:1,user:1,user:1,user:1 frames_ok=1 疎通の試行 投稿=1 読み=1 (投稿 HTTP 200 / 読み HTTP 200)
+  順番 (seed=20261216, sep, cyc=1, arm=sep): U400C100 U800C0 U0C200 U800C50 U200C200
+==== [sep cyc1][sep] 1/5 U400C100 (U=400 C=100 回/s) 2026-12-17T20:14:46+09:00 ====
+  冷却待ち 0s → 41℃
+  アーム確認 [point-start] sep ×1: OK arm=sep n=1 pods=nginx:1,compose:1,home:1,media:1,media:1,post:1,social:1,text:1,unique:1,url:1,user:1,user:1,user:1 frames_ok=1 疎通の試行 投稿=1 読み=1 (投稿 HTTP 200 / 読み HTTP 200)
+  -> U 400/400 C 100/100 回/s  取りこぼし(窓) U=0 C=0  p50 U=7.0 C=5.9 ms  投稿 150403→210403
+     台数(窓の時間平均): nginx-thrift:2.0 compose-post-service:2.0 home-timeline-service:2.0 media-frontend:1.0 media-service:2.0 post-storage-service:2.0 social-graph-service:2.0 text-service:2.0 unique-id-service:2.0 url-shorten-service:2.0 user-mention-service:2.0 user-service:2.0 user-timeline-service:2.0  窓の中で変化: []  記録 18 個  start_ok=1 frames_ok=1 k6像=1 localhost= 
+     CPU nginx=1995.0 compose=148.0 utl=250.1 pstore=553.0 m  予約(窓平均)=8.0 コア  ノード=1333.8 s softirq=104.3 s k6=131.4 s  1.7 GHz 49.9℃  status=ok
+==== [sep cyc1][sep] 2/5 U800C0 (U=800 C=0 回/s) 2026-12-17T20:25:26+09:00 ====
+  冷却待ち 0s → 40℃
+  アーム確認 [point-start] sep ×1: OK arm=sep n=1 pods=nginx:1,compose:1,home:1,media:1,media:1,post:1,social:1,text:1,unique:1,url:1,user:1,user:1,user:1 frames_ok=1 疎通の試行 投稿=3 読み=1 (投稿 HTTP 200 / 読み HTTP 200)
+  -> U 800.0/800 C -/0 回/s  取りこぼし(窓) U=0 C=-  p50 U=7.1 C=- ms  投稿 210405→210405
+     台数(窓の時間平均): nginx-thrift:3.0 compose-post-service:1.0 home-timeline-service:1.0 media-frontend:1.0 media-service:1.0 post-storage-service:3.0 social-graph-service:1.0 text-service:1.0 unique-id-service:1.0 url-shorten-service:1.0 user-mention-service:1.0 user-service:1.0 user-timeline-service:3.0  窓の中で変化: []  記録 18 個  start_ok=1 frames_ok=1 k6像=1 localhost= 
+     CPU nginx=3945.1 compose=0.0 utl=425.5 pstore=998.8 m  予約(窓平均)=10.4 コア  ノード=1897.9 s softirq=133.8 s k6=153.5 s  1.7 GHz 52.0℃  status=ok
+==== [sep cyc1][sep] 3/5 U0C200 (U=0 C=200 回/s) 2026-12-17T20:36:43+09:00 ====
+  冷却待ち 0s → 41℃
+  アーム確認 [point-start] sep ×1: OK arm=sep n=1 pods=nginx:1,compose:1,home:1,media:1,media:1,post:1,social:1,text:1,unique:1,url:1,user:1,user:1,user:1 frames_ok=1 疎通の試行 投稿=1 読み=1 (投稿 HTTP 200 / 読み HTTP 200)
+  -> U -/0 C 200/200 回/s  取りこぼし(窓) U=- C=0  p50 U=- C=5.5 ms  投稿 210406→330406
+     台数(窓の時間平均): nginx-thrift:1.0 compose-post-service:3.0 home-timeline-service:3.0 media-frontend:1.0 media-service:3.0 post-storage-service:1.0 social-graph-service:3.0 text-service:3.0 unique-id-service:3.278 url-shorten-service:3.0 user-mention-service:3.0 user-service:3.0 user-timeline-service:1.0  窓の中で変化: [unique-id-service]  記録 18 個  start_ok=1 frames_ok=1 k6像=1 localhost= 
+     CPU nginx=121.4 compose=285.3 utl=69.9 pstore=55.2 m  予約(窓平均)=5.6 コア  ノード=701.3 s softirq=68.3 s k6=101.7 s  1.5 GHz 49.9℃  status=partial_pods=2
+==== [sep cyc1][sep] 4/5 U800C50 (U=800 C=50 回/s) 2026-12-17T20:47:52+09:00 ====
+  冷却待ち 0s → 43℃
+  アーム確認 [point-start] sep ×1: OK arm=sep n=1 pods=nginx:1,compose:1,home:1,media:1,media:1,post:1,social:1,text:1,unique:1,url:1,user:1,user:1,user:1 frames_ok=1 疎通の試行 投稿=4 読み=3 (投稿 HTTP 200 / 読み HTTP 200)
+  -> U 800/800 C 50.0/50 回/s  取りこぼし(窓) U=0 C=0  p50 U=7.1 C=6.2 ms  投稿 330409→360410
+     台数(窓の時間平均): nginx-thrift:3.0 compose-post-service:1.0 home-timeline-service:1.0 media-frontend:1.0 media-service:1.0 post-storage-service:3.0 social-graph-service:1.0 text-service:1.0 unique-id-service:1.0 url-shorten-service:1.0 user-mention-service:1.0 user-service:1.0 user-timeline-service:3.0  窓の中で変化: []  記録 18 個  start_ok=1 frames_ok=1 k6像=1 localhost= 
+     CPU nginx=3994.2 compose=75.7 utl=452.6 pstore=1033.1 m  予約(窓平均)=10.4 コア  ノード=2099.9 s softirq=151.6 s k6=181.0 s  1.7 GHz 54.0℃  status=partial_pods=1
+==== [sep cyc1][sep] 5/5 U200C200 (U=200 C=200 回/s) 2026-12-17T20:59:14+09:00 ====
+  冷却待ち 0s → 40℃
+  アーム確認 [point-start] sep ×1: OK arm=sep n=1 pods=nginx:1,compose:1,home:1,media:1,media:1,post:1,social:1,text:1,unique:1,url:1,user:1,user:1,user:1 frames_ok=1 疎通の試行 投稿=3 読み=1 (投稿 HTTP 200 / 読み HTTP 200)
+  -> U 200/200 C 200.0/200 回/s  取りこぼし(窓) U=0 C=0  p50 U=7.3 C=5.9 ms  投稿 360412→480413
+     台数(窓の時間平均): nginx-thrift:1.0 compose-post-service:3.0 home-timeline-service:3.0 media-frontend:1.0 media-service:3.0 post-storage-service:1.0 social-graph-service:3.0 text-service:3.0 unique-id-service:3.0 url-shorten-service:3.0 user-mention-service:3.0 user-service:3.0 user-timeline-service:1.0  窓の中で変化: []  記録 18 個  start_ok=1 frames_ok=1 k6像=1 localhost= 
+     CPU nginx=1101.5 compose=279.3 utl=177.3 pstore=347.1 m  予約(窓平均)=5.5 コア  ノード=1171.7 s softirq=102.9 s k6=145.3 s  1.6 GHz 49.9℃  status=ok
+################ [coloc] CYCLE 1 2026-12-17T21:10:29+09:00 アーム:  pA pB pC pD pE ################
+  立て直し (coloc-c1-pA): count users=962 followers=37624 index url-shorten.shortened_url = true index post.post_id = true index user.user_id = true index user-timeline.user_id = true index social-graph.user_id = true redis home-timeline-redis save=[] redis social-graph-redis save=[] redis user-timeline-redis save=[] SETUP OK 2026-12-17T21:12:19+09:00 
+  投入 1: 2026-12-17T21:18:45+09:00 need=150000 {"rate_u":0,"rate_c":400,"warmup_s":0,"measure_s":376,"close_every":20,"k6_start_ms":1797509542549,"k6_summary_ms":1797509918735,"compose":{"started_win":150401,"achieved":400.0026595744681,"dropped_win":0,"reqs_win":150401,"failed_win":0,"failed_rate_win":0,"p50_ms":4.98612,"p95_ms":6.04774,"p99_ms":6.949442,"max_ms":38.592864,"reqs":150401,"failed_rate":0,"dropped":0,"p95_ms_all":6.04774}}
+  温め: 2026-12-17T21:22:51+09:00 {"rate_u":400,"rate_c":0,"warmup_s":0,"measure_s":240,"close_every":20,"k6_start_ms":1797509927053,"k6_summary_ms":1797510167174,"uread":{"started_win":96001,"achieved":400.00416666666666,"dropped_win":0,"reqs_win":96001,"failed_win":0,"failed_rate_win":0,"p50_ms":7.476376,"p95_ms":10.264208,"p99_ms":12.147702,"max_ms":40.801701,"reqs":96001,"failed_rate":0,"dropped":0,"p95_ms_all":10.264208}}
+---- [coloc cyc1] アーム pA に切り替え 2026-12-17T21:22:51+09:00 ----
+  アーム確認 [switch] pA ×1: OK arm=pA n=1 pods=nginx:1,compose:1,home:1,media:1,media:1,social:1,text:1,unique:1,url:1,user:1,user:1 frames_ok=1 疎通の試行 投稿=1 読み=1 (投稿 HTTP 200 / 読み HTTP 200)
+  Lua の書き換え確認 OK (pA)
+  順番 (seed=20261216, coloc, cyc=1, arm=pA): U400C100 U800C0 U800C50 U200C200 U0C200
+==== [coloc cyc1][pA] 1/5 U400C100 (U=400 C=100 回/s) 2026-12-17T21:23:34+09:00 ====
+  冷却待ち 0s → 39℃
+  アーム確認 [point-start] pA ×1: OK arm=pA n=1 pods=nginx:1,compose:1,home:1,media:1,media:1,social:1,text:1,unique:1,url:1,user:1,user:1 frames_ok=1 疎通の試行 投稿=1 読み=1 (投稿 HTTP 200 / 読み HTTP 200)
+  -> U 400.0/400 C 100/100 回/s  取りこぼし(窓) U=0 C=0  p50 U=6.8 C=5.9 ms  投稿 150403→210403
+     台数(窓の時間平均): nginx-thrift:2.0 compose-post-service:2.0 home-timeline-service:2.0 media-frontend:1.0 media-service:2.0 social-graph-service:2.0 text-service:2.0 unique-id-service:2.0 url-shorten-service:2.0 user-mention-service:2.0 user-service:2.0  窓の中で変化: []  記録 18 個  start_ok=1 frames_ok=1 k6像=1 localhost=1 nginx-thrift:user-timeline-service:9090:37 compose-post-service:post-storage-service:9091:2
+     CPU nginx=1910.8 compose=146.2 utl=238.9 pstore=549.6 m  予約(窓平均)=8.0 コア  ノード=1296.2 s softirq=97.0 s k6=130.2 s  1.6 GHz 51.0℃  status=ok
+==== [coloc cyc1][pA] 2/5 U800C0 (U=800 C=0 回/s) 2026-12-17T21:34:12+09:00 ====
+  冷却待ち 0s → 45℃
+  アーム確認 [point-start] pA ×1: OK arm=pA n=1 pods=nginx:1,compose:1,home:1,media:1,media:1,social:1,text:1,unique:1,url:1,user:1,user:1 frames_ok=1 疎通の試行 投稿=3 読み=1 (投稿 HTTP 200 / 読み HTTP 200)
+  -> U 800/800 C -/0 回/s  取りこぼし(窓) U=0 C=-  p50 U=7.0 C=- ms  投稿 210404→210404
+     台数(窓の時間平均): nginx-thrift:3.0 compose-post-service:3.0 home-timeline-service:1.0 media-frontend:1.0 media-service:1.0 social-graph-service:1.0 text-service:1.0 unique-id-service:1.0 url-shorten-service:1.0 user-mention-service:1.0 user-service:1.0  窓の中で変化: []  記録 18 個  start_ok=1 frames_ok=1 k6像=1 localhost=0 nginx-thrift:user-timeline-service:9090:63 compose-post-service:post-storage-service:9091:0
+     CPU nginx=3859.5 compose=0.1 utl=404.6 pstore=995.6 m  予約(窓平均)=10.7 コア  ノード=1872.5 s softirq=123.1 s k6=152.4 s  1.7 GHz 51.0℃  status=partial_pods=1;localhost_not_seen
+==== [coloc cyc1][pA] 3/5 U800C50 (U=800 C=50 回/s) 2026-12-17T21:45:26+09:00 ====
+  冷却待ち 0s → 40℃
+  アーム確認 [point-start] pA ×1: OK arm=pA n=1 pods=nginx:1,compose:1,home:1,media:1,media:1,social:1,text:1,unique:1,url:1,user:1,user:1 frames_ok=1 疎通の試行 投稿=1 読み=3 (投稿 HTTP 200 / 読み HTTP 200)
+  -> U 800.0/800 C 50.0/50 回/s  取りこぼし(窓) U=0 C=0  p50 U=7.0 C=6.1 ms  投稿 210405→240406
+     台数(窓の時間平均): nginx-thrift:3.0 compose-post-service:3.0 home-timeline-service:1.0 media-frontend:1.0 media-service:1.0 social-graph-service:1.0 text-service:1.0 unique-id-service:1.0 url-shorten-service:1.0 user-mention-service:1.0 user-service:1.0  窓の中で変化: []  記録 18 個  start_ok=1 frames_ok=1 k6像=1 localhost=1 nginx-thrift:user-timeline-service:9090:66 compose-post-service:post-storage-service:9091:3
+     CPU nginx=3879.6 compose=76.6 utl=427.3 pstore=1025.7 m  予約(窓平均)=10.7 コア  ノード=2031.0 s softirq=140.0 s k6=179.3 s  1.7 GHz 53.0℃  status=ok
+==== [coloc cyc1][pA] 4/5 U200C200 (U=200 C=200 回/s) 2026-12-17T21:56:42+09:00 ====
+  冷却待ち 0s → 46℃
+  アーム確認 [point-start] pA ×1: OK arm=pA n=1 pods=nginx:1,compose:1,home:1,media:1,media:1,social:1,text:1,unique:1,url:1,user:1,user:1 frames_ok=1 疎通の試行 投稿=1 読み=2 (投稿 HTTP 200 / 読み HTTP 200)
+  -> U 200/200 C 200/200 回/s  取りこぼし(窓) U=0 C=0  p50 U=6.9 C=5.7 ms  投稿 240407→360407
+     台数(窓の時間平均): nginx-thrift:1.0 compose-post-service:3.0 home-timeline-service:3.0 media-frontend:1.0 media-service:3.0 social-graph-service:3.0 text-service:3.444 unique-id-service:3.0 url-shorten-service:3.0 user-mention-service:3.0 user-service:3.722  窓の中で変化: [text-service user-service]  記録 18 個  start_ok=1 frames_ok=1 k6像=1 localhost=1 nginx-thrift:user-timeline-service:9090:19 compose-post-service:post-storage-service:9091:4
+     CPU nginx=1029.9 compose=274.6 utl=169.9 pstore=347.4 m  予約(窓平均)=6.7 コア  ノード=1162.5 s softirq=100.1 s k6=139.9 s  1.6 GHz 50.9℃  status=partial_pods=2
+==== [coloc cyc1][pA] 5/5 U0C200 (U=0 C=200 回/s) 2026-12-17T22:07:54+09:00 ====
+  冷却待ち 0s → 41℃
+  アーム確認 [point-start] pA ×1: OK arm=pA n=1 pods=nginx:1,compose:1,home:1,media:1,media:1,social:1,text:1,unique:1,url:1,user:1,user:1 frames_ok=1 疎通の試行 投稿=3 読み=1 (投稿 HTTP 200 / 読み HTTP 200)
+  -> U -/0 C 200.0/200 回/s  取りこぼし(窓) U=- C=0  p50 U=- C=5.6 ms  投稿 360409→480410
+     台数(窓の時間平均): nginx-thrift:1.0 compose-post-service:3.0 home-timeline-service:3.0 media-frontend:1.0 media-service:3.0 social-graph-service:3.0 text-service:3.105 unique-id-service:3.368 url-shorten-service:2.842 user-mention-service:3.421 user-service:3.0  窓の中で変化: [text-service unique-id-service url-shorten-service user-mention-service]  記録 19 個  start_ok=1 frames_ok=1 k6像=1 localhost=0 nginx-thrift:user-timeline-service:9090:0 compose-post-service:post-storage-service:9091:3
+     CPU nginx=122.2 compose=279.7 utl=70.6 pstore=54.5 m  予約(窓平均)=6.7 コア  ノード=740.0 s softirq=66.5 s k6=103.9 s  1.5 GHz 52.0℃  status=partial_pods=6;localhost_not_seen
+  立て直し (coloc-c1-pB): count users=962 followers=37624 index url-shorten.shortened_url = true index post.post_id = true index user.user_id = true index user-timeline.user_id = true index social-graph.user_id = true redis home-timeline-redis save=[] redis social-graph-redis save=[] redis user-timeline-redis save=[] SETUP OK 2026-12-17T22:21:02+09:00 
+  投入 1: 2026-12-17T22:27:27+09:00 need=150000 {"rate_u":0,"rate_c":400,"warmup_s":0,"measure_s":376,"close_every":20,"k6_start_ms":1797513665660,"k6_summary_ms":1797514041844,"compose":{"started_win":150400,"achieved":400,"dropped_win":0,"reqs_win":150400,"failed_win":0,"failed_rate_win":0,"p50_ms":4.9911815,"p95_ms":6.052860099999997,"p99_ms":6.90744214,"max_ms":33.618911,"reqs":150400,"failed_rate":0,"dropped":0,"p95_ms_all":6.052860099999997}}
+  温め: 2026-12-17T22:31:34+09:00 {"rate_u":400,"rate_c":0,"warmup_s":0,"measure_s":240,"close_every":20,"k6_start_ms":1797514049914,"k6_summary_ms":1797514290036,"uread":{"started_win":96001,"achieved":400.00416666666666,"dropped_win":0,"reqs_win":96001,"failed_win":0,"failed_rate_win":0,"p50_ms":7.615743,"p95_ms":10.445593,"p99_ms":12.424986,"max_ms":33.689491,"reqs":96001,"failed_rate":0,"dropped":0,"p95_ms_all":10.445593}}
+---- [coloc cyc1] アーム pB に切り替え 2026-12-17T22:31:34+09:00 ----
+  アーム確認 [switch] pB ×1: OK arm=pB n=1 pods=nginx:1,home:1,media:1,media:1,social:1,text:1,unique:1,url:1,user:1,user:1,user:1 frames_ok=1 疎通の試行 投稿=1 読み=1 (投稿 HTTP 200 / 読み HTTP 200)
+  Lua の書き換え確認 OK (pB)
+  順番 (seed=20261216, coloc, cyc=1, arm=pB): U800C50 U200C200 U0C200 U800C0 U400C100
+==== [coloc cyc1][pB] 1/5 U800C50 (U=800 C=50 回/s) 2026-12-17T22:32:17+09:00 ====
+  冷却待ち 0s → 39℃
+  アーム確認 [point-start] pB ×1: OK arm=pB n=1 pods=nginx:1,home:1,media:1,media:1,social:1,text:1,unique:1,url:1,user:1,user:1,user:1 frames_ok=1 疎通の試行 投稿=1 読み=1 (投稿 HTTP 200 / 読み HTTP 200)
+  -> U 800.0/800 C 50/50 回/s  取りこぼし(窓) U=0 C=0  p50 U=7.0 C=6.0 ms  投稿 150402→180402
+     台数(窓の時間平均): nginx-thrift:3.0 home-timeline-service:1.0 media-frontend:1.0 media-service:1.0 social-graph-service:1.0 text-service:1.0 unique-id-service:1.0 url-shorten-service:1.0 user-mention-service:1.0 user-service:1.0 user-timeline-service:3.0  窓の中で変化: []  記録 18 個  start_ok=1 frames_ok=1 k6像=1 localhost=1 nginx-thrift:compose-post-service:9090:33 user-timeline-service:post-storage-service:9091:11
+     CPU nginx=3908.2 compose=76.1 utl=428.3 pstore=1010.4 m  予約(窓平均)=10.7 コア  ノード=2038.8 s softirq=145.0 s k6=179.1 s  1.8 GHz 55.0℃  status=partial_pods=1
+==== [coloc cyc1][pB] 2/5 U200C200 (U=200 C=200 回/s) 2026-12-17T22:42:56+09:00 ====
+  冷却待ち 0s → 43℃
+  アーム確認 [point-start] pB ×1: OK arm=pB n=1 pods=nginx:1,home:1,media:1,media:1,social:1,text:1,unique:1,url:1,user:1,user:1,user:1 frames_ok=1 疎通の試行 投稿=3 読み=1 (投稿 HTTP 200 / 読み HTTP 200)
+  -> U 200.0/200 C 200.0/200 回/s  取りこぼし(窓) U=0 C=0  p50 U=6.9 C=5.6 ms  投稿 180404→300405
+     台数(窓の時間平均): nginx-thrift:3.0 home-timeline-service:3.0 media-frontend:1.0 media-service:3.0 social-graph-service:3.0 text-service:3.0 unique-id-service:3.0 url-shorten-service:3.0 user-mention-service:3.0 user-service:3.0 user-timeline-service:1.0  窓の中で変化: []  記録 18 個  start_ok=1 frames_ok=1 k6像=1 localhost=1 nginx-thrift:compose-post-service:9090:50 user-timeline-service:post-storage-service:9091:2
+     CPU nginx=1042.6 compose=276.1 utl=169.6 pstore=338.9 m  予約(窓平均)=9.6 コア  ノード=1140.5 s softirq=98.5 s k6=140.8 s  1.6 GHz 51.9℃  status=ok
+==== [coloc cyc1][pB] 3/5 U0C200 (U=0 C=200 回/s) 2026-12-17T22:54:10+09:00 ====
+  冷却待ち 0s → 42℃
+  アーム確認 [point-start] pB ×1: OK arm=pB n=1 pods=nginx:1,home:1,media:1,media:1,social:1,text:1,unique:1,url:1,user:1,user:1,user:1 frames_ok=1 疎通の試行 投稿=5 読み=1 (投稿 HTTP 200 / 読み HTTP 200)
+  -> U -/0 C 200/200 回/s  取りこぼし(窓) U=- C=0  p50 U=- C=5.5 ms  投稿 300408→420408
+     台数(窓の時間平均): nginx-thrift:3.0 home-timeline-service:3.0 media-frontend:1.0 media-service:3.0 social-graph-service:3.0 text-service:3.0 unique-id-service:3.611 url-shorten-service:3.0 user-mention-service:3.222 user-service:3.0 user-timeline-service:1.0  窓の中で変化: [unique-id-service user-mention-service]  記録 18 個  start_ok=1 frames_ok=1 k6像=1 localhost=1 nginx-thrift:compose-post-service:9090:47 user-timeline-service:post-storage-service:9091:1
+     CPU nginx=117.3 compose=280.7 utl=69.7 pstore=55.6 m  予約(窓平均)=9.7 コア  ノード=724.6 s softirq=65.7 s k6=100.7 s  1.5 GHz 51.9℃  status=partial_pods=2
+==== [coloc cyc1][pB] 4/5 U800C0 (U=800 C=0 回/s) 2026-12-17T23:05:30+09:00 ====
+  冷却待ち 0s → 45℃
+  アーム確認 [point-start] pB ×1: OK arm=pB n=1 pods=nginx:1,home:1,media:1,media:1,social:1,text:1,unique:1,url:1,user:1,user:1,user:1 frames_ok=1 疎通の試行 投稿=3 読み=1 (投稿 HTTP 200 / 読み HTTP 200)
+  -> U 800.0/800 C -/0 回/s  取りこぼし(窓) U=0 C=-  p50 U=7.0 C=- ms  投稿 420410→420410
+     台数(窓の時間平均): nginx-thrift:3.0 home-timeline-service:1.0 media-frontend:1.0 media-service:1.0 social-graph-service:1.0 text-service:1.0 unique-id-service:1.0 url-shorten-service:1.0 user-mention-service:1.0 user-service:1.0 user-timeline-service:3.0  窓の中で変化: []  記録 18 個  start_ok=1 frames_ok=1 k6像=1 localhost=0 nginx-thrift:compose-post-service:9090:0 user-timeline-service:post-storage-service:9091:8
+     CPU nginx=3891.9 compose=0.0 utl=405.8 pstore=980.9 m  予約(窓平均)=10.7 コア  ノード=1885.9 s softirq=125.3 s k6=152.3 s  1.8 GHz 54.0℃  status=localhost_not_seen
+==== [coloc cyc1][pB] 5/5 U400C100 (U=400 C=100 回/s) 2026-12-17T23:16:45+09:00 ====
+  冷却待ち 0s → 43℃
+  アーム確認 [point-start] pB ×1: OK arm=pB n=1 pods=nginx:1,home:1,media:1,media:1,social:1,text:1,unique:1,url:1,user:1,user:1,user:1 frames_ok=1 疎通の試行 投稿=1 読み=1 (投稿 HTTP 200 / 読み HTTP 200)
+  -> U 400.0/400 C 100.0/100 回/s  取りこぼし(窓) U=0 C=0  p50 U=6.9 C=6.1 ms  投稿 420411→480412
+     台数(窓の時間平均): nginx-thrift:2.0 home-timeline-service:2.0 media-frontend:1.0 media-service:2.0 social-graph-service:2.0 text-service:2.0 unique-id-service:2.0 url-shorten-service:2.0 user-mention-service:2.0 user-service:2.0 user-timeline-service:2.0  窓の中で変化: []  記録 18 個  start_ok=1 frames_ok=1 k6像=1 localhost=1 nginx-thrift:compose-post-service:9090:28 user-timeline-service:post-storage-service:9091:5
+     CPU nginx=1911.8 compose=146.7 utl=241.8 pstore=550.3 m  予約(窓平均)=8.0 コア  ノード=1322.2 s softirq=100.1 s k6=131.4 s  1.6 GHz 53.0℃  status=ok
+  立て直し (coloc-c1-pC): count users=962 followers=37624 index url-shorten.shortened_url = true index post.post_id = true index user.user_id = true index user-timeline.user_id = true index social-graph.user_id = true redis home-timeline-redis save=[] redis social-graph-redis save=[] redis user-timeline-redis save=[] SETUP OK 2026-12-17T23:29:45+09:00 
+  投入 1: 2026-12-17T23:36:11+09:00 need=150000 {"rate_u":0,"rate_c":400,"warmup_s":0,"measure_s":376,"close_every":20,"k6_start_ms":1797517788753,"k6_summary_ms":1797518164943,"compose":{"started_win":150401,"achieved":400.0026595744681,"dropped_win":0,"reqs_win":150401,"failed_win":0,"failed_rate_win":0,"p50_ms":4.992417,"p95_ms":6.061254,"p99_ms":6.977205,"max_ms":49.500166,"reqs":150401,"failed_rate":0,"dropped":0,"p95_ms_all":6.061254}}
+  温め: 2026-12-17T23:40:17+09:00 {"rate_u":400,"rate_c":0,"warmup_s":0,"measure_s":240,"close_every":20,"k6_start_ms":1797518173307,"k6_summary_ms":1797518413427,"uread":{"started_win":96001,"achieved":400.00416666666666,"dropped_win":0,"reqs_win":96001,"failed_win":0,"failed_rate_win":0,"p50_ms":7.653442,"p95_ms":10.468034,"p99_ms":12.475399,"max_ms":37.476641,"reqs":96001,"failed_rate":0,"dropped":0,"p95_ms_all":10.468034}}
+---- [coloc cyc1] アーム pC に切り替え 2026-12-17T23:40:17+09:00 ----
+  アーム確認 [switch] pC ×1: OK arm=pC n=1 pods=nginx:1,compose:1,home:1,media:1,media:1,post:1,social:1,text:1,unique:1,url:1,user:1,user:1 frames_ok=1 疎通の試行 投稿=1 読み=1 (投稿 HTTP 200 / 読み HTTP 200)
+  順番 (seed=20261216, coloc, cyc=1, arm=pC): U400C100 U800C0 U800C50 U200C200 U0C200
+==== [coloc cyc1][pC] 1/5 U400C100 (U=400 C=100 回/s) 2026-12-17T23:40:59+09:00 ====
+  冷却待ち 0s → 42℃
+  アーム確認 [point-start] pC ×1: OK arm=pC n=1 pods=nginx:1,compose:1,home:1,media:1,media:1,post:1,social:1,text:1,unique:1,url:1,user:1,user:1 frames_ok=1 疎通の試行 投稿=1 読み=1 (投稿 HTTP 200 / 読み HTTP 200)
+  -> U 400/400 C 100/100 回/s  取りこぼし(窓) U=0 C=0  p50 U=7.0 C=5.9 ms  投稿 150403→210403
+     台数(窓の時間平均): nginx-thrift:2.0 compose-post-service:2.0 home-timeline-service:2.0 media-frontend:1.0 media-service:2.0 post-storage-service:2.0 social-graph-service:2.0 text-service:2.0 unique-id-service:2.0 url-shorten-service:2.0 user-mention-service:2.0 user-service:2.0  窓の中で変化: []  記録 18 個  start_ok=1 frames_ok=1 k6像=1 localhost=1 compose-post-service:user-timeline-service:9091:2
+     CPU nginx=1992.7 compose=145.4 utl=248.2 pstore=555.7 m  予約(窓平均)=8.0 コア  ノード=1324.3 s softirq=104.0 s k6=131.5 s  1.7 GHz 53.0℃  status=ok
+==== [coloc cyc1][pC] 2/5 U800C0 (U=800 C=0 回/s) 2026-12-17T23:51:38+09:00 ====
+  冷却待ち 0s → 43℃
+  アーム確認 [point-start] pC ×1: OK arm=pC n=1 pods=nginx:1,compose:1,home:1,media:1,media:1,post:1,social:1,text:1,unique:1,url:1,user:1,user:1 frames_ok=1 疎通の試行 投稿=2 読み=3 (投稿 HTTP 200 / 読み HTTP 200)
+  -> U 800.0/800 C -/0 回/s  取りこぼし(窓) U=0 C=-  p50 U=7.2 C=- ms  投稿 210404→210404
+     台数(窓の時間平均): nginx-thrift:3.0 compose-post-service:3.0 home-timeline-service:1.0 media-frontend:1.0 media-service:1.0 post-storage-service:3.0 social-graph-service:1.0 text-service:1.0 unique-id-service:1.0 url-shorten-service:1.0 user-mention-service:1.0 user-service:1.0  窓の中で変化: []  記録 18 個  start_ok=1 frames_ok=1 k6像=1 localhost=0 compose-post-service:user-timeline-service:9091:0
+     CPU nginx=4055.6 compose=0.1 utl=427.2 pstore=989.0 m  予約(窓平均)=10.7 コア  ノード=1949.3 s softirq=133.6 s k6=147.8 s  1.7 GHz 56.0℃  status=localhost_not_seen
+==== [coloc cyc1][pC] 3/5 U800C50 (U=800 C=50 回/s) 2026-12-18T00:02:55+09:00 ====
+  冷却待ち 0s → 50℃
+  アーム確認 [point-start] pC ×1: OK arm=pC n=1 pods=nginx:1,compose:1,home:1,media:1,media:1,post:1,social:1,text:1,unique:1,url:1,user:1,user:1 frames_ok=1 疎通の試行 投稿=1 読み=1 (投稿 HTTP 200 / 読み HTTP 200)
+  -> U 800.0/800 C 50.0/50 回/s  取りこぼし(窓) U=0 C=0  p50 U=7.2 C=6.1 ms  投稿 210405→240406
+     台数(窓の時間平均): nginx-thrift:3.0 compose-post-service:3.0 home-timeline-service:1.0 media-frontend:1.0 media-service:1.0 post-storage-service:3.0 social-graph-service:1.0 text-service:1.0 unique-id-service:1.0 url-shorten-service:1.0 user-mention-service:1.0 user-service:1.0  窓の中で変化: []  記録 18 個  start_ok=1 frames_ok=1 k6像=1 localhost=1 compose-post-service:user-timeline-service:9091:3
+     CPU nginx=4068.0 compose=76.7 utl=449.6 pstore=1022.7 m  予約(窓平均)=10.7 コア  ノード=2110.6 s softirq=150.6 s k6=179.5 s  1.7 GHz 57.0℃  status=ok
+==== [coloc cyc1][pC] 4/5 U200C200 (U=200 C=200 回/s) 2026-12-18T00:14:09+09:00 ====
+  冷却待ち 0s → 44℃
+  アーム確認 [point-start] pC ×1: OK arm=pC n=1 pods=nginx:1,compose:1,home:1,media:1,media:1,post:1,social:1,text:1,unique:1,url:1,user:1,user:1 frames_ok=1 疎通の試行 投稿=2 読み=2 (投稿 HTTP 200 / 読み HTTP 200)
+  -> U 200/200 C 200.0/200 回/s  取りこぼし(窓) U=0 C=0  p50 U=7.6 C=5.8 ms  投稿 240407→360408
+     台数(窓の時間平均): nginx-thrift:1.0 compose-post-service:3.0 home-timeline-service:3.111 media-frontend:1.0 media-service:3.444 post-storage-service:1.0 social-graph-service:3.0 text-service:3.0 unique-id-service:3.111 url-shorten-service:3.0 user-mention-service:3.167 user-service:3.0  窓の中で変化: [home-timeline-service media-service unique-id-service user-mention-service]  記録 18 個  start_ok=1 frames_ok=1 k6像=1 localhost=1 compose-post-service:user-timeline-service:9091:4
+     CPU nginx=1147.9 compose=278.6 utl=181.8 pstore=350.1 m  予約(窓平均)=6.1 コア  ノード=1229.9 s softirq=104.4 s k6=146.2 s  1.6 GHz 53.9℃  status=partial_pods=4
+==== [coloc cyc1][pC] 5/5 U0C200 (U=0 C=200 回/s) 2026-12-18T00:25:22+09:00 ====
+  冷却待ち 0s → 42℃
+  アーム確認 [point-start] pC ×1: OK arm=pC n=1 pods=nginx:1,compose:1,home:1,media:1,media:1,post:1,social:1,text:1,unique:1,url:1,user:1,user:1 frames_ok=1 疎通の試行 投稿=6 読み=1 (投稿 HTTP 200 / 読み HTTP 200)
+  -> U -/0 C 200/200 回/s  取りこぼし(窓) U=- C=0  p50 U=- C=5.6 ms  投稿 360411→480411
+     台数(窓の時間平均): nginx-thrift:1.0 compose-post-service:3.0 home-timeline-service:3.0 media-frontend:1.0 media-service:3.167 post-storage-service:1.0 social-graph-service:3.0 text-service:3.0 unique-id-service:3.0 url-shorten-service:3.111 user-mention-service:3.0 user-service:3.0  窓の中で変化: [media-service url-shorten-service]  記録 18 個  start_ok=1 frames_ok=1 k6像=1 localhost=1 compose-post-service:user-timeline-service:9091:4
+     CPU nginx=120.5 compose=281.7 utl=68.5 pstore=55.4 m  予約(窓平均)=6.1 コア  ノード=735.6 s softirq=66.3 s k6=99.9 s  1.5 GHz 51.9℃  status=partial_pods=2
+  立て直し (coloc-c1-pD): count users=962 followers=37624 index url-shorten.shortened_url = true index post.post_id = true index user.user_id = true index user-timeline.user_id = true index social-graph.user_id = true redis home-timeline-redis save=[] redis social-graph-redis save=[] redis user-timeline-redis save=[] SETUP OK 2026-12-18T00:38:34+09:00 
+  投入 1: 2026-12-18T00:45:00+09:00 need=150000 {"rate_u":0,"rate_c":400,"warmup_s":0,"measure_s":376,"close_every":20,"k6_start_ms":1797521917622,"k6_summary_ms":1797522293808,"compose":{"started_win":150401,"achieved":400.0026595744681,"dropped_win":0,"reqs_win":150401,"failed_win":0,"failed_rate_win":0,"p50_ms":4.981094,"p95_ms":6.046766,"p99_ms":6.926163,"max_ms":57.380469,"reqs":150401,"failed_rate":0,"dropped":0,"p95_ms_all":6.046766}}
+  温め: 2026-12-18T00:49:06+09:00 {"rate_u":400,"rate_c":0,"warmup_s":0,"measure_s":240,"close_every":20,"k6_start_ms":1797522302254,"k6_summary_ms":1797522542380,"uread":{"started_win":96001,"achieved":400.00416666666666,"dropped_win":0,"reqs_win":96001,"failed_win":0,"failed_rate_win":0,"p50_ms":7.499543,"p95_ms":10.231476,"p99_ms":12.022393,"max_ms":28.041736,"reqs":96001,"failed_rate":0,"dropped":0,"p95_ms_all":10.231476}}
+---- [coloc cyc1] アーム pD に切り替え 2026-12-18T00:49:06+09:00 ----
+  アーム確認 [switch] pD ×1: OK arm=pD n=1 pods=nginx:1,compose:1,home:1,media:1,media:1,post:1,social:1,unique:1,url:1,user:1,user:1,user:1 frames_ok=1 疎通の試行 投稿=1 読み=1 (投稿 HTTP 200 / 読み HTTP 200)
+  順番 (seed=20261216, coloc, cyc=1, arm=pD): U200C200 U400C100 U800C50 U800C0 U0C200
+==== [coloc cyc1][pD] 1/5 U200C200 (U=200 C=200 回/s) 2026-12-18T00:49:48+09:00 ====
+  冷却待ち 0s → 40℃
+  アーム確認 [point-start] pD ×1: OK arm=pD n=1 pods=nginx:1,compose:1,home:1,media:1,media:1,post:1,social:1,unique:1,url:1,user:1,user:1,user:1 frames_ok=1 疎通の試行 投稿=1 読み=1 (投稿 HTTP 200 / 読み HTTP 200)
+  -> U 200.0/200 C 200.0/200 回/s  取りこぼし(窓) U=0 C=0  p50 U=7.4 C=5.6 ms  投稿 150403→270404
+     台数(窓の時間平均): nginx-thrift:1.0 compose-post-service:3.0 home-timeline-service:3.0 media-frontend:1.0 media-service:3.0 post-storage-service:1.0 social-graph-service:3.0 unique-id-service:3.0 url-shorten-service:3.0 user-mention-service:3.222 user-service:3.0 user-timeline-service:1.0  窓の中で変化: [user-mention-service]  記録 18 個  start_ok=1 frames_ok=1 k6像=1 localhost=1 compose-post-service:text-service:9091:5
+     CPU nginx=1107.4 compose=276.1 utl=175.0 pstore=348.1 m  予約(窓平均)=5.6 コア  ノード=1176.6 s softirq=103.1 s k6=145.4 s  1.6 GHz 52.9℃  status=partial_pods=1
+==== [coloc cyc1][pD] 2/5 U400C100 (U=400 C=100 回/s) 2026-12-18T01:00:26+09:00 ====
+  冷却待ち 0s → 42℃
+  アーム確認 [point-start] pD ×1: OK arm=pD n=1 pods=nginx:1,compose:1,home:1,media:1,media:1,post:1,social:1,unique:1,url:1,user:1,user:1,user:1 frames_ok=1 疎通の試行 投稿=5 読み=1 (投稿 HTTP 200 / 読み HTTP 200)
+  -> U 400.0/400 C 100/100 回/s  取りこぼし(窓) U=0 C=0  p50 U=7.1 C=6.0 ms  投稿 270407→330407
+     台数(窓の時間平均): nginx-thrift:2.0 compose-post-service:2.0 home-timeline-service:2.0 media-frontend:1.0 media-service:2.0 post-storage-service:2.0 social-graph-service:2.0 unique-id-service:2.0 url-shorten-service:2.0 user-mention-service:2.0 user-service:2.0 user-timeline-service:2.0  窓の中で変化: []  記録 18 個  start_ok=1 frames_ok=1 k6像=1 localhost=1 compose-post-service:text-service:9091:2
+     CPU nginx=1990.4 compose=147.2 utl=253.1 pstore=557.9 m  予約(窓平均)=8.0 コア  ノード=1334.7 s softirq=104.3 s k6=131.7 s  1.6 GHz 53.0℃  status=ok
+==== [coloc cyc1][pD] 3/5 U800C50 (U=800 C=50 回/s) 2026-12-18T01:11:44+09:00 ====
+  冷却待ち 0s → 43℃
+  アーム確認 [point-start] pD ×1: OK arm=pD n=1 pods=nginx:1,compose:1,home:1,media:1,media:1,post:1,social:1,unique:1,url:1,user:1,user:1,user:1 frames_ok=1 疎通の試行 投稿=5 読み=1 (投稿 HTTP 200 / 読み HTTP 200)
+  -> U 800/800 C 50.0/50 回/s  取りこぼし(窓) U=0 C=0  p50 U=7.2 C=6.2 ms  投稿 330410→360411
+     台数(窓の時間平均): nginx-thrift:3.0 compose-post-service:1.0 home-timeline-service:1.0 media-frontend:1.0 media-service:1.0 post-storage-service:3.0 social-graph-service:1.0 unique-id-service:1.0 url-shorten-service:1.0 user-mention-service:1.0 user-service:1.0 user-timeline-service:3.0  窓の中で変化: []  記録 18 個  start_ok=1 frames_ok=1 k6像=1 localhost=1 compose-post-service:text-service:9091:1
+     CPU nginx=4045.0 compose=74.2 utl=448.0 pstore=1025.5 m  予約(窓平均)=10.4 コア  ノード=2099.9 s softirq=151.0 s k6=178.9 s  1.7 GHz 58.0℃  status=partial_pods=1
+==== [coloc cyc1][pD] 4/5 U800C0 (U=800 C=0 回/s) 2026-12-18T01:23:04+09:00 ====
+  冷却待ち 0s → 44℃
+  アーム確認 [point-start] pD ×1: OK arm=pD n=1 pods=nginx:1,compose:1,home:1,media:1,media:1,post:1,social:1,unique:1,url:1,user:1,user:1,user:1 frames_ok=1 疎通の試行 投稿=3 読み=3 (投稿 HTTP 200 / 読み HTTP 200)
+  -> U 800.0/800 C -/0 回/s  取りこぼし(窓) U=0 C=-  p50 U=7.2 C=- ms  投稿 360413→360413
+     台数(窓の時間平均): nginx-thrift:3.0 compose-post-service:1.0 home-timeline-service:1.0 media-frontend:1.0 media-service:1.0 post-storage-service:3.0 social-graph-service:1.0 unique-id-service:1.0 url-shorten-service:1.0 user-mention-service:1.0 user-service:1.0 user-timeline-service:3.0  窓の中で変化: []  記録 19 個  start_ok=1 frames_ok=1 k6像=1 localhost=1 compose-post-service:text-service:9091:1
+     CPU nginx=3984.2 compose=0.0 utl=430.7 pstore=982.9 m  予約(窓平均)=10.4 コア  ノード=1934.5 s softirq=132.8 s k6=152.5 s  1.7 GHz 56.0℃  status=ok
+==== [coloc cyc1][pD] 5/5 U0C200 (U=0 C=200 回/s) 2026-12-18T01:34:22+09:00 ====
+  冷却待ち 0s → 43℃
+  アーム確認 [point-start] pD ×1: OK arm=pD n=1 pods=nginx:1,compose:1,home:1,media:1,media:1,post:1,social:1,unique:1,url:1,user:1,user:1,user:1 frames_ok=1 疎通の試行 投稿=1 読み=3 (投稿 HTTP 200 / 読み HTTP 200)
+  -> U -/0 C 200.0/200 回/s  取りこぼし(窓) U=- C=0  p50 U=- C=5.6 ms  投稿 360414→480415
+     台数(窓の時間平均): nginx-thrift:1.0 compose-post-service:3.0 home-timeline-service:3.0 media-frontend:1.0 media-service:3.0 post-storage-service:1.0 social-graph-service:3.0 unique-id-service:3.0 url-shorten-service:3.0 user-mention-service:3.556 user-service:3.0 user-timeline-service:1.0  窓の中で変化: [user-mention-service]  記録 18 個  start_ok=1 frames_ok=1 k6像=1 localhost=1 compose-post-service:text-service:9091:3
+     CPU nginx=120.6 compose=284.6 utl=73.7 pstore=55.5 m  予約(窓平均)=5.6 コア  ノード=730.9 s softirq=67.9 s k6=103.2 s  1.5 GHz 51.9℃  status=partial_pods=2
+  立て直し (coloc-c1-pE): count users=962 followers=37624 index url-shorten.shortened_url = true index post.post_id = true index user.user_id = true index user-timeline.user_id = true index social-graph.user_id = true redis home-timeline-redis save=[] redis social-graph-redis save=[] redis user-timeline-redis save=[] SETUP OK 2026-12-18T01:47:26+09:00 
+  投入 1: 2026-12-18T01:53:51+09:00 need=150000 {"rate_u":0,"rate_c":400,"warmup_s":0,"measure_s":376,"close_every":20,"k6_start_ms":1797526049404,"k6_summary_ms":1797526425588,"compose":{"started_win":150400,"achieved":400,"dropped_win":0,"reqs_win":150400,"failed_win":0,"failed_rate_win":0,"p50_ms":4.992020500000001,"p95_ms":6.0570992,"p99_ms":6.958741200000007,"max_ms":49.854879,"reqs":150400,"failed_rate":0,"dropped":0,"p95_ms_all":6.0570992}}
+  温め: 2026-12-18T01:57:58+09:00 {"rate_u":400,"rate_c":0,"warmup_s":0,"measure_s":240,"close_every":20,"k6_start_ms":1797526434026,"k6_summary_ms":1797526674140,"uread":{"started_win":96000,"achieved":400,"dropped_win":0,"reqs_win":96000,"failed_win":0,"failed_rate_win":0,"p50_ms":7.6317605,"p95_ms":10.500208950000003,"p99_ms":12.525660069999988,"max_ms":31.845937,"reqs":96000,"failed_rate":0,"dropped":0,"p95_ms_all":10.500208950000003}}
+---- [coloc cyc1] アーム pE に切り替え 2026-12-18T01:57:58+09:00 ----
+  アーム確認 [switch] pE ×1: OK arm=pE n=1 pods=nginx:1,compose:1,home:1,media:1,media:1,post:1,social:1,text:1,url:1,user:1,user:1,user:1 frames_ok=1 疎通の試行 投稿=1 読み=1 (投稿 HTTP 200 / 読み HTTP 200)
+  順番 (seed=20261216, coloc, cyc=1, arm=pE): U0C200 U800C0 U800C50 U200C200 U400C100
+==== [coloc cyc1][pE] 1/5 U0C200 (U=0 C=200 回/s) 2026-12-18T01:58:40+09:00 ====
+  冷却待ち 0s → 43℃
+  アーム確認 [point-start] pE ×1: OK arm=pE n=1 pods=nginx:1,compose:1,home:1,media:1,media:1,post:1,social:1,text:1,url:1,user:1,user:1,user:1 frames_ok=1 疎通の試行 投稿=1 読み=1 (投稿 HTTP 200 / 読み HTTP 200)
+  -> U -/0 C 200.0/200 回/s  取りこぼし(窓) U=- C=0  p50 U=- C=5.4 ms  投稿 150402→270403
+     台数(窓の時間平均): nginx-thrift:1.0 compose-post-service:3.0 home-timeline-service:3.0 media-frontend:1.0 media-service:3.0 post-storage-service:1.0 social-graph-service:3.0 text-service:3.0 url-shorten-service:3.0 user-mention-service:3.5 user-service:3.0 user-timeline-service:1.0  窓の中で変化: [user-mention-service]  記録 18 個  start_ok=1 frames_ok=1 k6像=1 localhost=1 compose-post-service:unique-id-service:9091:3
+     CPU nginx=119.7 compose=282.2 utl=67.4 pstore=55.6 m  予約(窓平均)=5.6 コア  ノード=725.1 s softirq=66.7 s k6=102.3 s  1.4 GHz 51.9℃  status=mode_tie:user-mention-service;partial_pods=2
+==== [coloc cyc1][pE] 2/5 U800C0 (U=800 C=0 回/s) 2026-12-18T02:09:22+09:00 ====
+  冷却待ち 0s → 41℃
+  アーム確認 [point-start] pE ×1: OK arm=pE n=1 pods=nginx:1,compose:1,home:1,media:1,media:1,post:1,social:1,text:1,url:1,user:1,user:1,user:1 frames_ok=1 疎通の試行 投稿=5 読み=1 (投稿 HTTP 200 / 読み HTTP 200)
+  -> U 800.0/800 C -/0 回/s  取りこぼし(窓) U=0 C=-  p50 U=7.2 C=- ms  投稿 270406→270406
+     台数(窓の時間平均): nginx-thrift:3.0 compose-post-service:1.0 home-timeline-service:1.0 media-frontend:1.0 media-service:1.0 post-storage-service:3.0 social-graph-service:1.0 text-service:1.0 url-shorten-service:1.0 user-mention-service:1.0 user-service:1.0 user-timeline-service:3.0  窓の中で変化: []  記録 18 個  start_ok=1 frames_ok=1 k6像=1 localhost=1 compose-post-service:unique-id-service:9091:1
+     CPU nginx=4043.6 compose=0.0 utl=425.3 pstore=978.8 m  予約(窓平均)=10.4 コア  ノード=1946.3 s softirq=132.7 s k6=152.8 s  1.7 GHz 56.0℃  status=ok
+==== [coloc cyc1][pE] 3/5 U800C50 (U=800 C=50 回/s) 2026-12-18T02:20:40+09:00 ====
+  冷却待ち 0s → 45℃
+  アーム確認 [point-start] pE ×1: OK arm=pE n=1 pods=nginx:1,compose:1,home:1,media:1,media:1,post:1,social:1,text:1,url:1,user:1,user:1,user:1 frames_ok=1 疎通の試行 投稿=1 読み=2 (投稿 HTTP 200 / 読み HTTP 200)
+  -> U 800.0/800 C 50.0/50 回/s  取りこぼし(窓) U=0 C=0  p50 U=7.2 C=6.1 ms  投稿 270407→300408
+     台数(窓の時間平均): nginx-thrift:3.0 compose-post-service:1.0 home-timeline-service:1.0 media-frontend:1.0 media-service:1.0 post-storage-service:3.0 social-graph-service:1.0 text-service:1.0 url-shorten-service:1.0 user-mention-service:1.0 user-service:1.0 user-timeline-service:3.0  窓の中で変化: []  記録 18 個  start_ok=1 frames_ok=1 k6像=1 localhost=1 compose-post-service:unique-id-service:9091:1
+     CPU nginx=4063.3 compose=74.1 utl=449.0 pstore=1023.4 m  予約(窓平均)=10.4 コア  ノード=2108.9 s softirq=150.8 s k6=179.6 s  1.8 GHz 58.0℃  status=ok
+==== [coloc cyc1][pE] 4/5 U200C200 (U=200 C=200 回/s) 2026-12-18T02:31:56+09:00 ====
+  冷却待ち 0s → 45℃
+  アーム確認 [point-start] pE ×1: OK arm=pE n=1 pods=nginx:1,compose:1,home:1,media:1,media:1,post:1,social:1,text:1,url:1,user:1,user:1,user:1 frames_ok=1 疎通の試行 投稿=3 読み=4 (投稿 HTTP 200 / 読み HTTP 200)
+  -> U 200.0/200 C 200.0/200 回/s  取りこぼし(窓) U=0 C=0  p50 U=7.5 C=5.8 ms  投稿 300410→420411
+     台数(窓の時間平均): nginx-thrift:1.0 compose-post-service:3.0 home-timeline-service:3.0 media-frontend:1.0 media-service:3.0 post-storage-service:1.0 social-graph-service:3.0 text-service:3.0 url-shorten-service:3.0 user-mention-service:3.0 user-service:3.0 user-timeline-service:1.0  窓の中で変化: []  記録 18 個  start_ok=1 frames_ok=1 k6像=1 localhost=1 compose-post-service:unique-id-service:9091:3
+     CPU nginx=1136.2 compose=278.6 utl=176.6 pstore=344.9 m  予約(窓平均)=5.5 コア  ノード=1202.8 s softirq=103.0 s k6=139.3 s  1.6 GHz 52.9℃  status=ok
+==== [coloc cyc1][pE] 5/5 U400C100 (U=400 C=100 回/s) 2026-12-18T02:43:15+09:00 ====
+  冷却待ち 0s → 43℃
+  アーム確認 [point-start] pE ×1: OK arm=pE n=1 pods=nginx:1,compose:1,home:1,media:1,media:1,post:1,social:1,text:1,url:1,user:1,user:1,user:1 frames_ok=1 疎通の試行 投稿=4 読み=1 (投稿 HTTP 200 / 読み HTTP 200)
+  -> U 400.0/400 C 100.0/100 回/s  取りこぼし(窓) U=0 C=0  p50 U=7.1 C=6.2 ms  投稿 420413→480414
+     台数(窓の時間平均): nginx-thrift:2.0 compose-post-service:2.0 home-timeline-service:2.0 media-frontend:1.0 media-service:2.0 post-storage-service:2.0 social-graph-service:2.0 text-service:2.0 url-shorten-service:2.0 user-mention-service:2.0 user-service:2.0 user-timeline-service:2.0  窓の中で変化: []  記録 18 個  start_ok=1 frames_ok=1 k6像=1 localhost=1 compose-post-service:unique-id-service:9091:2
+     CPU nginx=2025.4 compose=148.1 utl=253.5 pstore=557.8 m  予約(窓平均)=8.0 コア  ノード=1367.6 s softirq=104.4 s k6=126.3 s  1.6 GHz 53.0℃  status=ok
+DONE 2026-12-18T02:54:30+09:00

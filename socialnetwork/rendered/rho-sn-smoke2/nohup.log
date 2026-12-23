@@ -1,0 +1,471 @@
+================ RUN_RHO START 2026-12-08T19:10:38+09:00 cycles=2..2 replicas=[1 2] points=[ C50 C100 C200 U200 U200C50 U200C100 U200C200 U400 U400C50 U400C100 U400C200 U800 U800C50 U800C100 U800C200] warm=60s meas=180s prefill=150000 prewarm=240s@U400 seed=20261208 manifest=sn-test-state3-nosave.yaml (HPA 無し) ================
+################ CYCLE 2 2026-12-08T19:10:39+09:00 ################
+---- 格子 cyc2 × 2台 2026-12-08T19:10:39+09:00 ----
+  立て直し: count users=962 followers=37624 index url-shorten.shortened_url = true index post.post_id = true index user.user_id = true index user-timeline.user_id = true index social-graph.user_id = true redis home-timeline-redis save=[] redis social-graph-redis save=[] redis user-timeline-redis save=[] SETUP OK 2026-12-08T19:12:30+09:00 
+  台数: compose-post-service=2/2 home-timeline-redis=1/1 home-timeline-service=2/2 jaeger=1/1 media-frontend=2/2 media-memcached=1/1 media-mongodb=1/1 media-service=2/2 nginx-thrift=2/2 post-storage-memcached=1/1 post-storage-mongodb=1/1 post-storage-service=2/2 social-graph-mongodb=1/1 social-graph-redis=1/1 social-graph-service=2/2 text-service=2/2 unique-id-service=2/2 url-shorten-memcached=1/1 url-shorten-mongodb=1/1 url-shorten-service=2/2 user-memcached=1/1 user-mention-service=2/2 user-mongodb=1/1 user-service=2/2 user-timeline-mongodb=1/1 user-timeline-redis=1/1 user-timeline-service=2/2  HPA=0
+  状態 c2-r2-init: 2,2,c2-r2-init,2026-12-08T19:13:03+09:00,0,3,56,57,56,2,1
+  投入 1: 2026-12-08T19:19:27+09:00 need=150000 {"rate_u":0,"rate_c":400,"warmup_s":0,"measure_s":376,"close_every":20,"k6_start_ms":1796724785578,"k6_summary_ms":1796725161766,"compose":{"started_win":150400,"achieved":400,"dropped_win":0,"reqs_win":150400,"failed_win":0,"failed_rate_win":0,"p50_ms":5.116302,"p95_ms":6.1951589,"p99_ms":7.129731810000003,"max_ms":45.536779,"reqs":150400,"failed_rate":0,"dropped":0,"p95_ms_all":6.1951589}}
+  状態 c2-r2-filled: 2,2,c2-r2-filled,2026-12-08T19:19:28+09:00,150400,647,345,354,120,20,1
+  温め: 2026-12-08T19:23:34+09:00 {"rate_u":400,"rate_c":0,"warmup_s":0,"measure_s":240,"close_every":20,"k6_start_ms":1796725170498,"k6_summary_ms":1796725410614,"uread":{"started_win":96000,"achieved":400,"dropped_win":0,"reqs_win":96000,"failed_win":0,"failed_rate_win":0,"p50_ms":7.373725,"p95_ms":10.0157034,"p99_ms":11.573194669999989,"max_ms":28.966569,"reqs":96000,"failed_rate":0,"dropped":0,"p95_ms_all":10.0157034}}
+  順番 (seed=20261208*100+2*10+2): U200C50 U800 U200 U400C100 U800C200 U200C100 U800C50 U400 U800C100 C200 U400C50 U400C200 C100 U200C200 C50
+==== [cyc2][×2台] 1/15 U200C50 (U=200 C=50 回/s) 2026-12-08T19:23:34+09:00 ====
+  -> U 200/200 C 50.0/50 回/s  取りこぼし(窓) U=0 C=0  p50 U=6.8 C=5.9 ms  投稿 150400→162401  ノード=2.623 コア  周波数=1.541 GHz  最高温度=52.85℃  status=ok
+     compose-post-service     Pod 2/2     80.1 m  絞り  0.00%  
+     home-timeline-service    Pod 2/2     22.2 m  絞り  0.00%  
+     media-frontend           Pod 2/2      0.0 m  絞り  0.00%  
+     media-service            Pod 2/2      6.4 m  絞り  0.00%  
+     nginx-thrift             Pod 2/2    967.8 m  絞り  0.00%  
+     post-storage-service     Pod 2/2    272.1 m  絞り  0.00%  
+     social-graph-service     Pod 2/2     11.4 m  絞り  0.00%  
+     text-service             Pod 2/2     45.9 m  絞り  0.00%  
+     unique-id-service        Pod 2/2      6.2 m  絞り  0.00%  
+     url-shorten-service      Pod 2/2     22.5 m  絞り  0.00%  
+     user-mention-service     Pod 2/2     24.1 m  絞り  0.00%  
+     user-service             Pod 2/2      6.6 m  絞り  0.00%  
+     user-timeline-service    Pod 2/2    130.6 m  絞り  0.00%  
+==== [cyc2][×2台] 2/15 U800 (U=800 C=0 回/s) 2026-12-08T19:28:10+09:00 ====
+  -> U 800/800 C -/0 回/s  取りこぼし(窓) U=0 C=-  p50 U=7.4 C=- ms  投稿 162401→162401  ノード=7.11 コア  周波数=1.732 GHz  最高温度=57.0℃  status=ok
+     compose-post-service     Pod 2/2      0.0 m  絞り  0.00%  
+     home-timeline-service    Pod 2/2      0.0 m  絞り  0.00%  
+     media-frontend           Pod 2/2      0.0 m  絞り  0.00%  
+     media-service            Pod 2/2      0.0 m  絞り  0.00%  
+     nginx-thrift             Pod 2/2   4146.6 m  絞り  0.00%  
+     post-storage-service     Pod 2/2    980.1 m  絞り  0.00%  
+     social-graph-service     Pod 2/2      0.0 m  絞り  0.00%  
+     text-service             Pod 2/2      0.0 m  絞り  0.00%  
+     unique-id-service        Pod 2/2      0.0 m  絞り  0.00%  
+     url-shorten-service      Pod 2/2      0.0 m  絞り  0.00%  
+     user-mention-service     Pod 2/2      0.0 m  絞り  0.00%  
+     user-service             Pod 2/2      0.0 m  絞り  0.00%  
+     user-timeline-service    Pod 2/2    423.5 m  絞り  0.00%  
+==== [cyc2][×2台] 3/15 U200 (U=200 C=0 回/s) 2026-12-08T19:32:42+09:00 ====
+  -> U 200.0/200 C -/0 回/s  取りこぼし(窓) U=0 C=-  p50 U=6.8 C=- ms  投稿 162401→162401  ノード=2.187 コア  周波数=1.563 GHz  最高温度=47.0℃  status=ok
+     compose-post-service     Pod 2/2      0.0 m  絞り  0.00%  
+     home-timeline-service    Pod 2/2      0.0 m  絞り  0.00%  
+     media-frontend           Pod 2/2      0.0 m  絞り  0.00%  
+     media-service            Pod 2/2      0.0 m  絞り  0.00%  
+     nginx-thrift             Pod 2/2    923.9 m  絞り  0.00%  
+     post-storage-service     Pod 2/2    250.4 m  絞り  0.00%  
+     social-graph-service     Pod 2/2      0.0 m  絞り  0.00%  
+     text-service             Pod 2/2      0.0 m  絞り  0.00%  
+     unique-id-service        Pod 2/2      0.0 m  絞り  0.00%  
+     url-shorten-service      Pod 2/2      0.0 m  絞り  0.00%  
+     user-mention-service     Pod 2/2      0.0 m  絞り  0.00%  
+     user-service             Pod 2/2      0.0 m  絞り  0.00%  
+     user-timeline-service    Pod 2/2    119.7 m  絞り  0.00%  
+==== [cyc2][×2台] 4/15 U400C100 (U=400 C=100 回/s) 2026-12-08T19:37:18+09:00 ====
+  -> U 400.0/400 C 100/100 回/s  取りこぼし(窓) U=0 C=0  p50 U=7.2 C=5.9 ms  投稿 162401→186401  ノード=4.786 コア  周波数=1.65 GHz  最高温度=52.85℃  status=ok
+     compose-post-service     Pod 2/2    147.5 m  絞り  0.00%  
+     home-timeline-service    Pod 2/2     44.0 m  絞り  0.00%  
+     media-frontend           Pod 2/2      0.0 m  絞り  0.00%  
+     media-service            Pod 2/2     11.8 m  絞り  0.00%  
+     nginx-thrift             Pod 2/2   2035.0 m  絞り  0.00%  
+     post-storage-service     Pod 2/2    548.1 m  絞り  0.00%  
+     social-graph-service     Pod 2/2     22.4 m  絞り  0.00%  
+     text-service             Pod 2/2     86.3 m  絞り  0.00%  
+     unique-id-service        Pod 2/2     11.9 m  絞り  0.00%  
+     url-shorten-service      Pod 2/2     45.4 m  絞り  0.00%  
+     user-mention-service     Pod 2/2     44.1 m  絞り  0.00%  
+     user-service             Pod 2/2     12.8 m  絞り  0.00%  
+     user-timeline-service    Pod 2/2    253.7 m  絞り  0.00%  
+==== [cyc2][×2台] 5/15 U800C200 (U=800 C=200 回/s) 2026-12-08T19:41:50+09:00 ====
+  -> U 800.0/800 C 200.0/200 回/s  取りこぼし(窓) U=0 C=0  p50 U=7.6 C=6.2 ms  投稿 186401→234402  ノード=9.187 コア  周波数=1.795 GHz  最高温度=59.0℃  status=ok
+     compose-post-service     Pod 2/2    293.5 m  絞り  0.00%  
+     home-timeline-service    Pod 2/2     88.1 m  絞り  0.00%  
+     media-frontend           Pod 2/2      0.0 m  絞り  0.00%  
+     media-service            Pod 2/2     25.2 m  絞り  0.00%  
+     nginx-thrift             Pod 2/2   4371.1 m  絞り  0.00%  
+     post-storage-service     Pod 2/2   1093.7 m  絞り  0.00%  
+     social-graph-service     Pod 2/2     45.2 m  絞り  0.00%  
+     text-service             Pod 2/2    164.3 m  絞り  0.00%  
+     unique-id-service        Pod 2/2     25.9 m  絞り  0.00%  
+     url-shorten-service      Pod 2/2     86.7 m  絞り  0.00%  
+     user-mention-service     Pod 2/2     88.3 m  絞り  0.00%  
+     user-service             Pod 2/2     25.3 m  絞り  0.00%  
+     user-timeline-service    Pod 2/2    492.5 m  絞り  0.00%  
+==== [cyc2][×2台] 6/15 U200C100 (U=200 C=100 回/s) 2026-12-08T19:46:24+09:00 ====
+  -> U 200/200 C 100.0/100 回/s  取りこぼし(窓) U=0 C=0  p50 U=7.0 C=5.9 ms  投稿 234402→258403  ノード=3.107 コア  周波数=1.578 GHz  最高温度=52.85℃  status=ok
+     compose-post-service     Pod 2/2    148.4 m  絞り  0.00%  
+     home-timeline-service    Pod 2/2     42.9 m  絞り  0.00%  
+     media-frontend           Pod 2/2      0.0 m  絞り  0.00%  
+     media-service            Pod 2/2     11.9 m  絞り  0.00%  
+     nginx-thrift             Pod 2/2   1017.5 m  絞り  0.00%  
+     post-storage-service     Pod 2/2    293.2 m  絞り  0.00%  
+     social-graph-service     Pod 2/2     22.1 m  絞り  0.00%  
+     text-service             Pod 2/2     88.1 m  絞り  0.00%  
+     unique-id-service        Pod 2/2     11.5 m  絞り  0.00%  
+     url-shorten-service      Pod 2/2     45.8 m  絞り  0.00%  
+     user-mention-service     Pod 2/2     50.0 m  絞り  0.00%  
+     user-service             Pod 2/2     12.9 m  絞り  0.00%  
+     user-timeline-service    Pod 2/2    152.2 m  絞り  0.00%  
+==== [cyc2][×2台] 7/15 U800C50 (U=800 C=50 回/s) 2026-12-08T19:51:00+09:00 ====
+  -> U 800.0/800 C 50.0/50 回/s  取りこぼし(窓) U=0 C=0  p50 U=7.4 C=6.2 ms  投稿 258403→270404  ノード=7.464 コア  周波数=1.761 GHz  最高温度=57.0℃  status=ok
+     compose-post-service     Pod 2/2     76.2 m  絞り  0.00%  
+     home-timeline-service    Pod 2/2     23.1 m  絞り  0.00%  
+     media-frontend           Pod 2/2      0.0 m  絞り  0.00%  
+     media-service            Pod 2/2      6.1 m  絞り  0.00%  
+     nginx-thrift             Pod 2/2   4148.2 m  絞り  0.00%  
+     post-storage-service     Pod 2/2   1006.2 m  絞り  0.00%  
+     social-graph-service     Pod 2/2     11.7 m  絞り  0.00%  
+     text-service             Pod 2/2     42.8 m  絞り  0.00%  
+     unique-id-service        Pod 2/2      6.4 m  絞り  0.00%  
+     url-shorten-service      Pod 2/2     21.7 m  絞り  0.00%  
+     user-mention-service     Pod 2/2     21.2 m  絞り  0.00%  
+     user-service             Pod 2/2      6.3 m  絞り  0.00%  
+     user-timeline-service    Pod 2/2    441.0 m  絞り  0.00%  
+==== [cyc2][×2台] 8/15 U400 (U=400 C=0 回/s) 2026-12-08T19:55:32+09:00 ====
+  -> U 400/400 C -/0 回/s  取りこぼし(窓) U=0 C=-  p50 U=7.1 C=- ms  投稿 270404→270404  ノード=3.79 コア  周波数=1.503 GHz  最高温度=49.0℃  status=ok
+     compose-post-service     Pod 2/2      0.0 m  絞り  0.00%  
+     home-timeline-service    Pod 2/2      0.0 m  絞り  0.00%  
+     media-frontend           Pod 2/2      0.0 m  絞り  0.00%  
+     media-service            Pod 2/2      0.0 m  絞り  0.00%  
+     nginx-thrift             Pod 2/2   1965.8 m  絞り  0.00%  
+     post-storage-service     Pod 2/2    496.0 m  絞り  0.00%  
+     social-graph-service     Pod 2/2      0.0 m  絞り  0.00%  
+     text-service             Pod 2/2      0.0 m  絞り  0.00%  
+     unique-id-service        Pod 2/2      0.0 m  絞り  0.00%  
+     url-shorten-service      Pod 2/2      0.0 m  絞り  0.00%  
+     user-mention-service     Pod 2/2      0.0 m  絞り  0.00%  
+     user-service             Pod 2/2      0.0 m  絞り  0.00%  
+     user-timeline-service    Pod 2/2    226.2 m  絞り  0.00%  
+==== [cyc2][×2台] 9/15 U800C100 (U=800 C=100 回/s) 2026-12-08T20:00:04+09:00 ====
+  -> U 800.0/800 C 100.0/100 回/s  取りこぼし(窓) U=0 C=0  p50 U=7.4 C=6.2 ms  投稿 270404→294405  ノード=8.012 コア  周波数=1.755 GHz  最高温度=58.0℃  status=ok
+     compose-post-service     Pod 2/2    149.1 m  絞り  0.00%  
+     home-timeline-service    Pod 2/2     45.6 m  絞り  0.00%  
+     media-frontend           Pod 2/2      0.0 m  絞り  0.00%  
+     media-service            Pod 2/2     12.0 m  絞り  0.00%  
+     nginx-thrift             Pod 2/2   4212.2 m  絞り  0.00%  
+     post-storage-service     Pod 2/2   1040.7 m  絞り  0.00%  
+     social-graph-service     Pod 2/2     22.4 m  絞り  0.00%  
+     text-service             Pod 2/2     81.9 m  絞り  0.00%  
+     unique-id-service        Pod 2/2     12.9 m  絞り  0.00%  
+     url-shorten-service      Pod 2/2     44.3 m  絞り  0.00%  
+     user-mention-service     Pod 2/2     45.6 m  絞り  0.00%  
+     user-service             Pod 2/2     12.3 m  絞り  0.00%  
+     user-timeline-service    Pod 2/2    454.2 m  絞り  0.00%  
+==== [cyc2][×2台] 10/15 C200 (U=0 C=200 回/s) 2026-12-08T20:04:38+09:00 ====
+  -> U -/0 C 200.0/200 回/s  取りこぼし(窓) U=- C=0  p50 U=- C=5.4 ms  投稿 294405→342406  ノード=2.384 コア  周波数=1.501 GHz  最高温度=53.85℃  status=ok
+     compose-post-service     Pod 2/2    288.6 m  絞り  0.00%  
+     home-timeline-service    Pod 2/2     81.1 m  絞り  0.00%  
+     media-frontend           Pod 2/2      0.0 m  絞り  0.00%  
+     media-service            Pod 2/2     22.8 m  絞り  0.00%  
+     nginx-thrift             Pod 2/2    119.4 m  絞り  0.00%  
+     post-storage-service     Pod 2/2     56.8 m  絞り  0.00%  
+     social-graph-service     Pod 2/2     38.5 m  絞り  0.00%  
+     text-service             Pod 2/2    161.3 m  絞り  0.00%  
+     unique-id-service        Pod 2/2     22.8 m  絞り  0.00%  
+     url-shorten-service      Pod 2/2     83.4 m  絞り  0.00%  
+     user-mention-service     Pod 2/2     94.6 m  絞り  0.00%  
+     user-service             Pod 2/2     23.0 m  絞り  0.00%  
+     user-timeline-service    Pod 2/2     68.2 m  絞り  0.00%  
+==== [cyc2][×2台] 11/15 U400C50 (U=400 C=50 回/s) 2026-12-08T20:09:14+09:00 ====
+  -> U 400/400 C 50.0/50 回/s  取りこぼし(窓) U=0 C=0  p50 U=7.2 C=6.2 ms  投稿 342406→354407  ノード=4.243 コア  周波数=1.566 GHz  最高温度=52.85℃  status=ok
+     compose-post-service     Pod 2/2     78.4 m  絞り  0.00%  
+     home-timeline-service    Pod 2/2     22.7 m  絞り  0.00%  
+     media-frontend           Pod 2/2      0.0 m  絞り  0.00%  
+     media-service            Pod 2/2      5.9 m  絞り  0.00%  
+     nginx-thrift             Pod 2/2   1989.0 m  絞り  0.00%  
+     post-storage-service     Pod 2/2    535.6 m  絞り  0.00%  
+     social-graph-service     Pod 2/2     11.4 m  絞り  0.00%  
+     text-service             Pod 2/2     44.2 m  絞り  0.00%  
+     unique-id-service        Pod 2/2      6.1 m  絞り  0.00%  
+     url-shorten-service      Pod 2/2     22.5 m  絞り  0.00%  
+     user-mention-service     Pod 2/2     22.0 m  絞り  0.00%  
+     user-service             Pod 2/2      6.4 m  絞り  0.00%  
+     user-timeline-service    Pod 2/2    239.6 m  絞り  0.00%  
+==== [cyc2][×2台] 12/15 U400C200 (U=400 C=200 回/s) 2026-12-08T20:13:50+09:00 ====
+  -> U 400/400 C 200.0/200 回/s  取りこぼし(窓) U=0 C=0  p50 U=7.3 C=5.9 ms  投稿 354407→402408  ノード=5.846 コア  周波数=1.775 GHz  最高温度=54.0℃  status=ok
+     compose-post-service     Pod 2/2    279.9 m  絞り  0.00%  
+     home-timeline-service    Pod 2/2     88.3 m  絞り  0.00%  
+     media-frontend           Pod 2/2      0.0 m  絞り  0.00%  
+     media-service            Pod 2/2     23.7 m  絞り  0.00%  
+     nginx-thrift             Pod 2/2   2111.1 m  絞り  0.00%  
+     post-storage-service     Pod 2/2    600.7 m  絞り  0.00%  
+     social-graph-service     Pod 2/2     44.5 m  絞り  0.00%  
+     text-service             Pod 2/2    166.8 m  絞り  0.00%  
+     unique-id-service        Pod 2/2     23.3 m  絞り  0.00%  
+     url-shorten-service      Pod 2/2     87.4 m  絞り  0.00%  
+     user-mention-service     Pod 2/2     87.9 m  絞り  0.00%  
+     user-service             Pod 2/2     24.2 m  絞り  0.00%  
+     user-timeline-service    Pod 2/2    284.1 m  絞り  0.00%  
+==== [cyc2][×2台] 13/15 C100 (U=0 C=100 回/s) 2026-12-08T20:18:22+09:00 ====
+  -> U -/0 C 100.0/100 回/s  取りこぼし(窓) U=- C=0  p50 U=- C=6.0 ms  投稿 402408→426409  ノード=1.662 コア  周波数=1.49 GHz  最高温度=52.85℃  status=ok
+     compose-post-service     Pod 2/2    157.3 m  絞り  0.00%  
+     home-timeline-service    Pod 2/2     41.7 m  絞り  0.00%  
+     media-frontend           Pod 2/2      0.0 m  絞り  0.00%  
+     media-service            Pod 2/2     12.6 m  絞り  0.00%  
+     nginx-thrift             Pod 2/2     60.7 m  絞り  0.00%  
+     post-storage-service     Pod 2/2     29.0 m  絞り  0.00%  
+     social-graph-service     Pod 2/2     21.9 m  絞り  0.00%  
+     text-service             Pod 2/2     88.1 m  絞り  0.00%  
+     unique-id-service        Pod 2/2     12.9 m  絞り  0.00%  
+     url-shorten-service      Pod 2/2     44.2 m  絞り  0.00%  
+     user-mention-service     Pod 2/2     47.1 m  絞り  0.00%  
+     user-service             Pod 2/2     12.4 m  絞り  0.00%  
+     user-timeline-service    Pod 2/2     36.5 m  絞り  0.00%  
+==== [cyc2][×2台] 14/15 U200C200 (U=200 C=200 回/s) 2026-12-08T20:22:57+09:00 ====
+  -> U 200/200 C 200.0/200 回/s  取りこぼし(窓) U=0 C=0  p50 U=7.3 C=5.8 ms  投稿 426409→474410  ノード=4.331 コア  周波数=1.556 GHz  最高温度=52.85℃  status=ok
+     compose-post-service     Pod 2/2    278.9 m  絞り  0.00%  
+     home-timeline-service    Pod 2/2     86.3 m  絞り  0.00%  
+     media-frontend           Pod 2/2      0.0 m  絞り  0.00%  
+     media-service            Pod 2/2     21.6 m  絞り  0.00%  
+     nginx-thrift             Pod 2/2   1100.1 m  絞り  0.00%  
+     post-storage-service     Pod 2/2    351.7 m  絞り  0.00%  
+     social-graph-service     Pod 2/2     41.9 m  絞り  0.00%  
+     text-service             Pod 2/2    168.8 m  絞り  0.00%  
+     unique-id-service        Pod 2/2     22.6 m  絞り  0.00%  
+     url-shorten-service      Pod 2/2     86.2 m  絞り  0.00%  
+     user-mention-service     Pod 2/2     89.6 m  絞り  0.00%  
+     user-service             Pod 2/2     23.9 m  絞り  0.00%  
+     user-timeline-service    Pod 2/2    182.4 m  絞り  0.00%  
+==== [cyc2][×2台] 15/15 C50 (U=0 C=50 回/s) 2026-12-08T20:27:34+09:00 ====
+  -> U -/0 C 50.0/50 回/s  取りこぼし(窓) U=- C=0  p50 U=- C=6.7 ms  投稿 474410→486411  ノード=1.091 コア  周波数=1.436 GHz  最高温度=52.85℃  status=ok
+     compose-post-service     Pod 2/2     90.4 m  絞り  0.00%  
+     home-timeline-service    Pod 2/2     22.1 m  絞り  0.00%  
+     media-frontend           Pod 2/2      0.0 m  絞り  0.00%  
+     media-service            Pod 2/2      6.7 m  絞り  0.00%  
+     nginx-thrift             Pod 2/2     31.4 m  絞り  0.00%  
+     post-storage-service     Pod 2/2     16.1 m  絞り  0.00%  
+     social-graph-service     Pod 2/2     10.6 m  絞り  0.00%  
+     text-service             Pod 2/2     45.5 m  絞り  0.00%  
+     unique-id-service        Pod 2/2      7.0 m  絞り  0.00%  
+     url-shorten-service      Pod 2/2     23.2 m  絞り  0.00%  
+     user-mention-service     Pod 2/2     24.7 m  絞り  0.00%  
+     user-service             Pod 2/2      6.5 m  絞り  0.00%  
+     user-timeline-service    Pod 2/2     20.0 m  絞り  0.00%  
+  状態 c2-r2-end: 2,2,c2-r2-end,2026-12-08T20:32:09+09:00,486411,2164,491,525,182,53,733
+---- 格子 cyc2 × 1台 2026-12-08T20:32:10+09:00 ----
+  立て直し: count users=962 followers=37624 index url-shorten.shortened_url = true index post.post_id = true index user.user_id = true index user-timeline.user_id = true index social-graph.user_id = true redis home-timeline-redis save=[] redis social-graph-redis save=[] redis user-timeline-redis save=[] SETUP OK 2026-12-08T20:33:59+09:00 
+  台数: compose-post-service=1/1 home-timeline-redis=1/1 home-timeline-service=1/1 jaeger=1/1 media-frontend=1/1 media-memcached=1/1 media-mongodb=1/1 media-service=1/1 nginx-thrift=1/1 post-storage-memcached=1/1 post-storage-mongodb=1/1 post-storage-service=1/1 social-graph-mongodb=1/1 social-graph-redis=1/1 social-graph-service=1/1 text-service=1/1 unique-id-service=1/1 url-shorten-memcached=1/1 url-shorten-mongodb=1/1 url-shorten-service=1/1 user-memcached=1/1 user-mention-service=1/1 user-mongodb=1/1 user-service=1/1 user-timeline-mongodb=1/1 user-timeline-redis=1/1 user-timeline-service=1/1  HPA=0
+  状態 c2-r1-init: 2,1,c2-r1-init,2026-12-08T20:34:32+09:00,0,4,58,56,56,2,1
+  投入 1: 2026-12-08T20:40:56+09:00 need=150000 {"rate_u":0,"rate_c":400,"warmup_s":0,"measure_s":376,"close_every":20,"k6_start_ms":1796729674235,"k6_summary_ms":1796730050430,"compose":{"started_win":150401,"achieved":400.0026595744681,"dropped_win":0,"reqs_win":150401,"failed_win":0,"failed_rate_win":0,"p50_ms":5.003083,"p95_ms":6.073722,"p99_ms":6.978096,"max_ms":34.849463,"reqs":150401,"failed_rate":0,"dropped":0,"p95_ms_all":6.073722}}
+  状態 c2-r1-filled: 2,1,c2-r1-filled,2026-12-08T20:40:57+09:00,150401,673,361,356,113,20,1
+  温め: 2026-12-08T20:45:02+09:00 {"rate_u":400,"rate_c":0,"warmup_s":0,"measure_s":240,"close_every":20,"k6_start_ms":1796730059095,"k6_summary_ms":1796730299215,"uread":{"started_win":96000,"achieved":400,"dropped_win":0,"reqs_win":96000,"failed_win":0,"failed_rate_win":0,"p50_ms":7.522131,"p95_ms":10.26673555,"p99_ms":12.114924899999993,"max_ms":31.16266,"reqs":96000,"failed_rate":0,"dropped":0,"p95_ms_all":10.26673555}}
+  順番 (seed=20261208*100+2*10+1): U200C100 U400C200 U800C50 C100 C50 U800 U800C100 C200 U200C200 U400C50 U200C50 U400C100 U400 U200 U800C200
+==== [cyc2][×1台] 1/15 U200C100 (U=200 C=100 回/s) 2026-12-08T20:45:03+09:00 ====
+  -> U 200.0/200 C 100.0/100 回/s  取りこぼし(窓) U=0 C=0  p50 U=7.0 C=5.7 ms  投稿 150401→174402  ノード=3.027 コア  周波数=1.514 GHz  最高温度=52.85℃  status=ok
+     compose-post-service     Pod 1/1    146.4 m  絞り  0.00%  
+     home-timeline-service    Pod 1/1     43.4 m  絞り  0.00%  
+     media-frontend           Pod 1/1      0.0 m  絞り  0.00%  
+     media-service            Pod 1/1     12.3 m  絞り  0.00%  
+     nginx-thrift             Pod 1/1   1025.1 m  絞り  0.00%  
+     post-storage-service     Pod 1/1    290.3 m  絞り  0.00%  
+     social-graph-service     Pod 1/1     22.6 m  絞り  0.00%  
+     text-service             Pod 1/1     87.2 m  絞り  0.00%  
+     unique-id-service        Pod 1/1     11.6 m  絞り  0.00%  
+     url-shorten-service      Pod 1/1     44.9 m  絞り  0.00%  
+     user-mention-service     Pod 1/1     48.0 m  絞り  0.00%  
+     user-service             Pod 1/1     12.9 m  絞り  0.00%  
+     user-timeline-service    Pod 1/1    141.4 m  絞り  0.00%  
+==== [cyc2][×1台] 2/15 U400C200 (U=400 C=200 回/s) 2026-12-08T20:49:38+09:00 ====
+  -> U 400.0/400 C 200.0/200 回/s  取りこぼし(窓) U=0 C=0  p50 U=7.4 C=5.8 ms  投稿 174402→222403  ノード=5.605 コア  周波数=1.604 GHz  最高温度=54.0℃  status=ok
+     compose-post-service     Pod 1/1    274.5 m  絞り  0.00%  
+     home-timeline-service    Pod 1/1     85.6 m  絞り  0.00%  
+     media-frontend           Pod 1/1      0.0 m  絞り  0.00%  
+     media-service            Pod 1/1     22.3 m  絞り  0.00%  
+     nginx-thrift             Pod 1/1   2119.5 m  絞り  0.00%  
+     post-storage-service     Pod 1/1    590.5 m  絞り  0.00%  
+     social-graph-service     Pod 1/1     43.5 m  絞り  0.00%  
+     text-service             Pod 1/1    166.9 m  絞り  0.00%  
+     unique-id-service        Pod 1/1     23.1 m  絞り  0.00%  
+     url-shorten-service      Pod 1/1     85.3 m  絞り  0.00%  
+     user-mention-service     Pod 1/1     86.1 m  絞り  0.00%  
+     user-service             Pod 1/1     23.8 m  絞り  0.00%  
+     user-timeline-service    Pod 1/1    275.1 m  絞り  0.00%  
+==== [cyc2][×1台] 3/15 U800C50 (U=800 C=50 回/s) 2026-12-08T20:54:10+09:00 ====
+  -> U 800.0/800 C 50.0/50 回/s  取りこぼし(窓) U=0 C=0  p50 U=7.4 C=6.4 ms  投稿 222403→234404  ノード=7.561 コア  周波数=1.728 GHz  最高温度=57.0℃  status=ok
+     compose-post-service     Pod 1/1     73.3 m  絞り  0.00%  
+     home-timeline-service    Pod 1/1     22.5 m  絞り  0.00%  
+     media-frontend           Pod 1/1      0.0 m  絞り  0.00%  
+     media-service            Pod 1/1      6.1 m  絞り  0.00%  
+     nginx-thrift             Pod 1/1   4088.8 m  絞り  0.00%  
+     post-storage-service     Pod 1/1    990.0 m  絞り  0.00%  
+     social-graph-service     Pod 1/1     11.9 m  絞り  0.00%  
+     text-service             Pod 1/1     42.1 m  絞り  0.00%  
+     unique-id-service        Pod 1/1      6.4 m  絞り  0.00%  
+     url-shorten-service      Pod 1/1     21.5 m  絞り  0.00%  
+     user-mention-service     Pod 1/1     21.8 m  絞り  0.00%  
+     user-service             Pod 1/1      6.2 m  絞り  0.00%  
+     user-timeline-service    Pod 1/1    429.3 m  絞り  0.00%  
+==== [cyc2][×1台] 4/15 C100 (U=0 C=100 回/s) 2026-12-08T20:58:46+09:00 ====
+  -> U -/0 C 100/100 回/s  取りこぼし(窓) U=- C=0  p50 U=- C=5.7 ms  投稿 234404→258404  ノード=1.577 コア  周波数=1.446 GHz  最高温度=52.85℃  status=ok
+     compose-post-service     Pod 1/1    150.3 m  絞り  0.00%  
+     home-timeline-service    Pod 1/1     41.0 m  絞り  0.00%  
+     media-frontend           Pod 1/1      0.0 m  絞り  0.00%  
+     media-service            Pod 1/1     12.1 m  絞り  0.00%  
+     nginx-thrift             Pod 1/1     59.2 m  絞り  0.00%  
+     post-storage-service     Pod 1/1     29.2 m  絞り  0.00%  
+     social-graph-service     Pod 1/1     21.0 m  絞り  0.00%  
+     text-service             Pod 1/1     85.2 m  絞り  0.00%  
+     unique-id-service        Pod 1/1     12.3 m  絞り  0.00%  
+     url-shorten-service      Pod 1/1     42.5 m  絞り  0.00%  
+     user-mention-service     Pod 1/1     46.6 m  絞り  0.00%  
+     user-service             Pod 1/1     12.3 m  絞り  0.00%  
+     user-timeline-service    Pod 1/1     35.6 m  絞り  0.00%  
+==== [cyc2][×1台] 5/15 C50 (U=0 C=50 回/s) 2026-12-08T21:03:21+09:00 ====
+  -> U -/0 C 50.0/50 回/s  取りこぼし(窓) U=- C=0  p50 U=- C=6.4 ms  投稿 258404→270405  ノード=1.055 コア  周波数=1.327 GHz  最高温度=52.85℃  status=ok
+     compose-post-service     Pod 1/1     86.6 m  絞り  0.00%  
+     home-timeline-service    Pod 1/1     22.0 m  絞り  0.00%  
+     media-frontend           Pod 1/1      0.0 m  絞り  0.00%  
+     media-service            Pod 1/1      6.5 m  絞り  0.00%  
+     nginx-thrift             Pod 1/1     30.8 m  絞り  0.00%  
+     post-storage-service     Pod 1/1     15.5 m  絞り  0.00%  
+     social-graph-service     Pod 1/1     11.3 m  絞り  0.00%  
+     text-service             Pod 1/1     45.3 m  絞り  0.00%  
+     unique-id-service        Pod 1/1      6.7 m  絞り  0.00%  
+     url-shorten-service      Pod 1/1     23.4 m  絞り  0.00%  
+     user-mention-service     Pod 1/1     24.6 m  絞り  0.00%  
+     user-service             Pod 1/1      6.7 m  絞り  0.00%  
+     user-timeline-service    Pod 1/1     19.7 m  絞り  0.00%  
+==== [cyc2][×1台] 6/15 U800 (U=800 C=0 回/s) 2026-12-08T21:07:56+09:00 ====
+  -> U 800.0/800 C -/0 回/s  取りこぼし(窓) U=0 C=-  p50 U=7.6 C=- ms  投稿 270405→270405  ノード=6.84 コア  周波数=1.705 GHz  最高温度=55.0℃  status=ok
+     compose-post-service     Pod 1/1      0.0 m  絞り  0.00%  
+     home-timeline-service    Pod 1/1      0.0 m  絞り  0.00%  
+     media-frontend           Pod 1/1      0.0 m  絞り  0.00%  
+     media-service            Pod 1/1      0.0 m  絞り  0.00%  
+     nginx-thrift             Pod 1/1   4133.4 m  絞り  0.00%  
+     post-storage-service     Pod 1/1    961.8 m  絞り  0.00%  
+     social-graph-service     Pod 1/1      0.0 m  絞り  0.00%  
+     text-service             Pod 1/1      0.0 m  絞り  0.00%  
+     unique-id-service        Pod 1/1      0.0 m  絞り  0.00%  
+     url-shorten-service      Pod 1/1      0.0 m  絞り  0.00%  
+     user-mention-service     Pod 1/1      0.0 m  絞り  0.00%  
+     user-service             Pod 1/1      0.0 m  絞り  0.00%  
+     user-timeline-service    Pod 1/1    413.1 m  絞り  0.00%  
+==== [cyc2][×1台] 7/15 U800C100 (U=800 C=100 回/s) 2026-12-08T21:12:32+09:00 ====
+  -> U 800/800 C 100.0/100 回/s  取りこぼし(窓) U=0 C=0  p50 U=7.5 C=6.4 ms  投稿 270405→294406  ノード=7.867 コア  周波数=1.766 GHz  最高温度=58.0℃  status=ok
+     compose-post-service     Pod 1/1    145.2 m  絞り  0.00%  
+     home-timeline-service    Pod 1/1     45.5 m  絞り  0.00%  
+     media-frontend           Pod 1/1      0.0 m  絞り  0.00%  
+     media-service            Pod 1/1     12.1 m  絞り  0.00%  
+     nginx-thrift             Pod 1/1   4161.3 m  絞り  0.00%  
+     post-storage-service     Pod 1/1   1015.9 m  絞り  0.00%  
+     social-graph-service     Pod 1/1     23.8 m  絞り  0.00%  
+     text-service             Pod 1/1     83.9 m  絞り  0.00%  
+     unique-id-service        Pod 1/1     12.7 m  絞り  0.00%  
+     url-shorten-service      Pod 1/1     42.7 m  絞り  0.00%  
+     user-mention-service     Pod 1/1     43.6 m  絞り  0.00%  
+     user-service             Pod 1/1     12.3 m  絞り  0.00%  
+     user-timeline-service    Pod 1/1    445.0 m  絞り  0.00%  
+==== [cyc2][×1台] 8/15 C200 (U=0 C=200 回/s) 2026-12-08T21:17:05+09:00 ====
+  -> U -/0 C 200/200 回/s  取りこぼし(窓) U=- C=0  p50 U=- C=5.4 ms  投稿 294406→342406  ノード=2.447 コア  周波数=1.49 GHz  最高温度=53.85℃  status=ok
+     compose-post-service     Pod 1/1    272.8 m  絞り  0.00%  
+     home-timeline-service    Pod 1/1     77.7 m  絞り  0.00%  
+     media-frontend           Pod 1/1      0.0 m  絞り  0.00%  
+     media-service            Pod 1/1     22.0 m  絞り  0.00%  
+     nginx-thrift             Pod 1/1    118.4 m  絞り  0.00%  
+     post-storage-service     Pod 1/1     54.4 m  絞り  0.00%  
+     social-graph-service     Pod 1/1     37.8 m  絞り  0.00%  
+     text-service             Pod 1/1    160.7 m  絞り  0.00%  
+     unique-id-service        Pod 1/1     22.1 m  絞り  0.00%  
+     url-shorten-service      Pod 1/1     80.1 m  絞り  0.00%  
+     user-mention-service     Pod 1/1     89.8 m  絞り  0.00%  
+     user-service             Pod 1/1     22.6 m  絞り  0.00%  
+     user-timeline-service    Pod 1/1     69.5 m  絞り  0.00%  
+==== [cyc2][×1台] 9/15 U200C200 (U=200 C=200 回/s) 2026-12-08T21:21:41+09:00 ====
+  -> U 200.0/200 C 200.0/200 回/s  取りこぼし(窓) U=0 C=0  p50 U=7.4 C=5.7 ms  投稿 342406→390407  ノード=4.109 コア  周波数=1.617 GHz  最高温度=53.0℃  status=ok
+     compose-post-service     Pod 1/1    269.5 m  絞り  0.00%  
+     home-timeline-service    Pod 1/1     83.5 m  絞り  0.00%  
+     media-frontend           Pod 1/1      0.0 m  絞り  0.00%  
+     media-service            Pod 1/1     21.5 m  絞り  0.00%  
+     nginx-thrift             Pod 1/1   1100.2 m  絞り  0.00%  
+     post-storage-service     Pod 1/1    355.9 m  絞り  0.00%  
+     social-graph-service     Pod 1/1     41.9 m  絞り  0.00%  
+     text-service             Pod 1/1    166.6 m  絞り  0.00%  
+     unique-id-service        Pod 1/1     20.8 m  絞り  0.00%  
+     url-shorten-service      Pod 1/1     85.8 m  絞り  0.00%  
+     user-mention-service     Pod 1/1     89.9 m  絞り  0.00%  
+     user-service             Pod 1/1     23.3 m  絞り  0.00%  
+     user-timeline-service    Pod 1/1    175.3 m  絞り  0.00%  
+==== [cyc2][×1台] 10/15 U400C50 (U=400 C=50 回/s) 2026-12-08T21:26:17+09:00 ====
+  -> U 400.0/400 C 50/50 回/s  取りこぼし(窓) U=0 C=0  p50 U=7.2 C=6.2 ms  投稿 390407→402407  ノード=4.183 コア  周波数=1.68 GHz  最高温度=53.85℃  status=ok
+     compose-post-service     Pod 1/1     75.5 m  絞り  0.00%  
+     home-timeline-service    Pod 1/1     22.7 m  絞り  0.00%  
+     media-frontend           Pod 1/1      0.0 m  絞り  0.00%  
+     media-service            Pod 1/1      5.9 m  絞り  0.00%  
+     nginx-thrift             Pod 1/1   2012.5 m  絞り  0.00%  
+     post-storage-service     Pod 1/1    524.2 m  絞り  0.00%  
+     social-graph-service     Pod 1/1     11.8 m  絞り  0.00%  
+     text-service             Pod 1/1     43.9 m  絞り  0.00%  
+     unique-id-service        Pod 1/1      5.9 m  絞り  0.00%  
+     url-shorten-service      Pod 1/1     22.9 m  絞り  0.00%  
+     user-mention-service     Pod 1/1     22.5 m  絞り  0.00%  
+     user-service             Pod 1/1      6.4 m  絞り  0.00%  
+     user-timeline-service    Pod 1/1    233.9 m  絞り  0.00%  
+==== [cyc2][×1台] 11/15 U200C50 (U=200 C=50 回/s) 2026-12-08T21:30:53+09:00 ====
+  -> U 200.0/200 C 50.0/50 回/s  取りこぼし(窓) U=0 C=0  p50 U=7.0 C=6.3 ms  投稿 402407→414408  ノード=2.578 コア  周波数=1.438 GHz  最高温度=52.85℃  status=ok
+     compose-post-service     Pod 1/1     78.5 m  絞り  0.00%  
+     home-timeline-service    Pod 1/1     22.6 m  絞り  0.00%  
+     media-frontend           Pod 1/1      0.0 m  絞り  0.00%  
+     media-service            Pod 1/1      6.1 m  絞り  0.00%  
+     nginx-thrift             Pod 1/1    981.6 m  絞り  0.00%  
+     post-storage-service     Pod 1/1    271.3 m  絞り  0.00%  
+     social-graph-service     Pod 1/1     11.7 m  絞り  0.00%  
+     text-service             Pod 1/1     44.6 m  絞り  0.00%  
+     unique-id-service        Pod 1/1      6.0 m  絞り  0.00%  
+     url-shorten-service      Pod 1/1     23.8 m  絞り  0.00%  
+     user-mention-service     Pod 1/1     23.9 m  絞り  0.00%  
+     user-service             Pod 1/1      6.5 m  絞り  0.00%  
+     user-timeline-service    Pod 1/1    131.5 m  絞り  0.00%  
+==== [cyc2][×1台] 12/15 U400C100 (U=400 C=100 回/s) 2026-12-08T21:35:28+09:00 ====
+  -> U 400.0/400 C 100.0/100 回/s  取りこぼし(窓) U=0 C=0  p50 U=7.3 C=6.1 ms  投稿 414408→438409  ノード=4.672 コア  周波数=1.5 GHz  最高温度=52.85℃  status=ok
+     compose-post-service     Pod 1/1    145.3 m  絞り  0.00%  
+     home-timeline-service    Pod 1/1     44.8 m  絞り  0.00%  
+     media-frontend           Pod 1/1      0.0 m  絞り  0.00%  
+     media-service            Pod 1/1     11.5 m  絞り  0.00%  
+     nginx-thrift             Pod 1/1   2065.9 m  絞り  0.00%  
+     post-storage-service     Pod 1/1    547.7 m  絞り  0.00%  
+     social-graph-service     Pod 1/1     23.3 m  絞り  0.00%  
+     text-service             Pod 1/1     86.8 m  絞り  0.00%  
+     unique-id-service        Pod 1/1     11.6 m  絞り  0.00%  
+     url-shorten-service      Pod 1/1     45.1 m  絞り  0.00%  
+     user-mention-service     Pod 1/1     44.9 m  絞り  0.00%  
+     user-service             Pod 1/1     12.5 m  絞り  0.00%  
+     user-timeline-service    Pod 1/1    248.3 m  絞り  0.00%  
+==== [cyc2][×1台] 13/15 U400 (U=400 C=0 回/s) 2026-12-08T21:40:00+09:00 ====
+  -> U 400.0/400 C -/0 回/s  取りこぼし(窓) U=0 C=-  p50 U=7.3 C=- ms  投稿 438409→438409  ノード=3.8 コア  周波数=1.654 GHz  最高温度=50.0℃  status=ok
+     compose-post-service     Pod 1/1      0.0 m  絞り  0.00%  
+     home-timeline-service    Pod 1/1      0.0 m  絞り  0.00%  
+     media-frontend           Pod 1/1      0.0 m  絞り  0.00%  
+     media-service            Pod 1/1      0.0 m  絞り  0.00%  
+     nginx-thrift             Pod 1/1   2014.2 m  絞り  0.00%  
+     post-storage-service     Pod 1/1    498.0 m  絞り  0.00%  
+     social-graph-service     Pod 1/1      0.0 m  絞り  0.00%  
+     text-service             Pod 1/1      0.0 m  絞り  0.00%  
+     unique-id-service        Pod 1/1      0.0 m  絞り  0.00%  
+     url-shorten-service      Pod 1/1      0.0 m  絞り  0.00%  
+     user-mention-service     Pod 1/1      0.0 m  絞り  0.00%  
+     user-service             Pod 1/1      0.0 m  絞り  0.00%  
+     user-timeline-service    Pod 1/1    222.2 m  絞り  0.00%  
+==== [cyc2][×1台] 14/15 U200 (U=200 C=0 回/s) 2026-12-08T21:44:36+09:00 ====
+  -> U 200/200 C -/0 回/s  取りこぼし(窓) U=0 C=-  p50 U=6.9 C=- ms  投稿 438409→438409  ノード=2.098 コア  周波数=1.549 GHz  最高温度=48.0℃  status=ok
+     compose-post-service     Pod 1/1      0.0 m  絞り  0.00%  
+     home-timeline-service    Pod 1/1      0.0 m  絞り  0.00%  
+     media-frontend           Pod 1/1      0.0 m  絞り  0.00%  
+     media-service            Pod 1/1      0.0 m  絞り  0.00%  
+     nginx-thrift             Pod 1/1    924.3 m  絞り  0.00%  
+     post-storage-service     Pod 1/1    246.1 m  絞り  0.00%  
+     social-graph-service     Pod 1/1      0.0 m  絞り  0.00%  
+     text-service             Pod 1/1      0.0 m  絞り  0.00%  
+     unique-id-service        Pod 1/1      0.0 m  絞り  0.00%  
+     url-shorten-service      Pod 1/1      0.0 m  絞り  0.00%  
+     user-mention-service     Pod 1/1      0.0 m  絞り  0.00%  
+     user-service             Pod 1/1      0.0 m  絞り  0.00%  
+     user-timeline-service    Pod 1/1    122.8 m  絞り  0.00%  
+==== [cyc2][×1台] 15/15 U800C200 (U=800 C=200 回/s) 2026-12-08T21:49:12+09:00 ====
+  -> U 800.0/800 C 200.0/200 回/s  取りこぼし(窓) U=0 C=0  p50 U=7.7 C=6.7 ms  投稿 438409→486410  ノード=9.017 コア  周波数=1.779 GHz  最高温度=58.0℃  status=ok
+     compose-post-service     Pod 1/1    284.5 m  絞り  0.00%  
+     home-timeline-service    Pod 1/1     88.2 m  絞り  0.00%  
+     media-frontend           Pod 1/1      0.0 m  絞り  0.00%  
+     media-service            Pod 1/1     24.1 m  絞り  0.00%  
+     nginx-thrift             Pod 1/1   4320.5 m  絞り  0.00%  
+     post-storage-service     Pod 1/1   1067.7 m  絞り  0.00%  
+     social-graph-service     Pod 1/1     45.0 m  絞り  0.00%  
+     text-service             Pod 1/1    166.5 m  絞り  0.00%  
+     unique-id-service        Pod 1/1     25.3 m  絞り  0.00%  
+     url-shorten-service      Pod 1/1     84.2 m  絞り  0.00%  
+     user-mention-service     Pod 1/1     86.9 m  絞り  0.00%  
+     user-service             Pod 1/1     24.4 m  絞り  0.00%  
+     user-timeline-service    Pod 1/1    480.5 m  絞り  0.00%  
+  状態 c2-r1-end: 2,1,c2-r1-end,2026-12-08T21:53:45+09:00,486410,2160,496,476,172,54,769
+DONE 2026-12-08T21:53:46+09:00

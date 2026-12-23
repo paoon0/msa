@@ -1,0 +1,15 @@
+apiVersion: batch/v1
+kind: Job
+metadata: { name: k6read }
+spec:
+  backoffLimit: 0
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+      - name: k6
+        image: grafana/k6:latest
+        command: ["k6","run","/scripts/read.js"]
+        volumeMounts: [ { name: script, mountPath: /scripts } ]
+        resources: { requests: { cpu: 800m, memory: 1024Mi }, limits: { cpu: 2000m, memory: 2048Mi } }
+      volumes: [ { name: script, configMap: { name: k6-read } } ]

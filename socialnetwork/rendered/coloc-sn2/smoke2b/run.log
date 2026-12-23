@@ -1,0 +1,76 @@
+================ RUN_COLOC2 START 2026-12-17T01:09:37+09:00 phases=[sep coloc] sep_cycles=1 coloc_cycles=1 coloc_arms=[pA pB pC] mixes=[U400C100 U800C50 U400C50 U400C200 U200C100] start_replicas=1 warm=300s meas=300s prefill=150000 prewarm=240s@U400 cool=70℃/600s smoke_tries=60 rebuild_each_arm=1 seed=20261216 manifest=/home/mizuki/ダウンロード/DeathStarBench/rendered/coloc-sn2/base-c2.yaml k6=sha256:3d8e5c7f1d53ec59408c2ffbd9943602a0985ffcbd4a2430ec00f3ffca89796e no_turbo=1 ================
+  setup_rho.sh = rho-sn と同一
+  rho.js = rho-sn と同一
+  k6-job.tmpl.yaml = rho-sn と同一
+  memstats.py = rho-sn と同一
+  sha256 (起動時のファイルの中身):
+3bdb412eb78ac23f6af7bde4e345e9ad1b918f794dc50de8a0de2815dd0d1572  coloc-sn2/LAUNCH.md
+204a32b10c72f8fa67320afcc05d422a88c3e19f9f2237a8c9fbd39caa62eb54  coloc-sn2/PLAN-smoke1.md
+991dc9e66503b9cfde443b097d5172ea3e2001084bec7b9db55c0c5e474273ef  coloc-sn2/PLAN-smoke2.md
+88940b3f4991b03a3f3bcef995b6bccd8eae788015b613d708c8dbf5353e401b  coloc-sn2/check_arm.py
+d471e7cc4237df5fdf32ba8cc3a89e904ac38dde860acbb258c1e8b6f607b94e  coloc-sn2/coloc_point.py
+06414c594a0723b280c7f23e0be6557b8b5713ce4ea977c7e2419b4bfc7cea4e  coloc-sn2/hpa_sample.py
+a71823d8bcf2f8800a35c58fc6eb899be3c48aed67db834b269a5dd93f1e8ede  coloc-sn2/make_manifests.py
+b7a12a9648534ffa1787102a40e1ed440f66e70a72f5ba99e72e3ba6135ebb6f  coloc-sn2/memstats.py
+9aac8c953efb0319670d3000ac1e2b2b32f83bfec622d7bc9bba72b6d46ac898  coloc-sn2/arm-pA.yaml
+2d22568147f53eb7a4645f6d6d91e453b5dcca5daf9ad7b134055c3592836058  coloc-sn2/arm-pB.yaml
+a80ea2e29867840c46503e3b030b9adbd53c3664223053bae48d5b93f635886f  coloc-sn2/arm-pC.yaml
+a792d3c6d49542048834eaf5f6ffd1c26c0ea8afb5dc456cef735a2e6ea38244  coloc-sn2/base-c2.yaml
+8c02db09d00850a2d63df083b5ea4610e3090f72270416f93952ca5f3e1ee41b  coloc-sn2/hpa-pA.yaml
+a76cbe865ad5df57052992a73845a24b19fef7acb41a7a7c903b10a6758fe64a  coloc-sn2/hpa-pB.yaml
+44b09235d198ed72899b31389de14dd8a5878318cd0246e261e81d2bfd8e6e6d  coloc-sn2/hpa-pC.yaml
+bfe9285cf333d9ec784be304c7aa99520c371078bd1748ce7a9d53051e3b3994  coloc-sn2/hpa-sep.yaml
+a5ff1b1092c3cbcc2f07aa85778b3afa768d77a3a7f95f538ba3493bbfa0dee7  coloc-sn2/k6-job.tmpl.yaml
+6539c5284f159463196e927d0c2301a2e1267b908f716c9d77ce42af9e5cad8d  coloc-sn2/sep-restore.yaml
+3fa1be60996318d58825ee09f9e62a5d4922b96897a7f95f366447d6b45ebc00  coloc-sn2/arms.json
+52ba5840e903ffaf25c6093a83395f610cf14d903a9cdc7013342e171fd36ea4  coloc-sn2/frames.csv
+ee04d4e46671005cf1792e0dda273e5dff76adfddc6ce8f43f8c8d644954894b  coloc-sn2/run_coloc2.sh
+593244199019282cafd555ba3ded68c32f91096e37783165bfa954a42be5516b  coloc-sn2/setup_rho.sh
+005d37d817b99ea47e49d126b7a8cca631b3c49f1db477200bc05d0cbf05c04f  coloc-sn2/rho.js
+################ [sep] CYCLE 1 2026-12-17T01:09:38+09:00 アーム: sep ################
+  立て直し (sep-c1-sep): count users=962 followers=37624 index url-shorten.shortened_url = true index post.post_id = true index user.user_id = true index user-timeline.user_id = true index social-graph.user_id = true redis home-timeline-redis save=[] redis social-graph-redis save=[] redis user-timeline-redis save=[] SETUP OK 2026-12-17T01:11:27+09:00 
+  投入 1: 2026-12-17T01:17:53+09:00 need=150000 {"rate_u":0,"rate_c":400,"warmup_s":0,"measure_s":376,"close_every":20,"k6_start_ms":1797437490823,"k6_summary_ms":1797437867014,"compose":{"started_win":150401,"achieved":400.0026595744681,"dropped_win":0,"reqs_win":150401,"failed_win":0,"failed_rate_win":0,"p50_ms":4.993735,"p95_ms":6.063388,"p99_ms":6.922345,"max_ms":48.584537,"reqs":150401,"failed_rate":0,"dropped":0,"p95_ms_all":6.063388}}
+  温め: 2026-12-17T01:21:59+09:00 {"rate_u":400,"rate_c":0,"warmup_s":0,"measure_s":240,"close_every":20,"k6_start_ms":1797437875546,"k6_summary_ms":1797438115673,"uread":{"started_win":96001,"achieved":400.00416666666666,"dropped_win":0,"reqs_win":96001,"failed_win":0,"failed_rate_win":0,"p50_ms":7.686343,"p95_ms":10.543067,"p99_ms":12.595813,"max_ms":30.068408,"reqs":96001,"failed_rate":0,"dropped":0,"p95_ms_all":10.543067}}
+---- [sep cyc1] アーム sep に切り替え 2026-12-17T01:21:59+09:00 ----
+  アーム確認 [switch] sep ×1: OK arm=sep n=1 pods=nginx:1,compose:1,home:1,media:1,media:1,post:1,social:1,text:1,unique:1,url:1,user:1,user:1,user:1 frames_ok=1 疎通の試行 投稿=1 読み=1 (投稿 HTTP 200 / 読み HTTP 200)
+  順番 (seed=20261216, sep, cyc=1, arm=sep): U400C100 U800C50 U400C50 U200C100 U400C200
+==== [sep cyc1][sep] 1/5 U400C100 (U=400 C=100 回/s) 2026-12-17T01:22:08+09:00 ====
+  冷却待ち 0s → 40℃
+  アーム確認 [point-start] sep ×1: OK arm=sep n=1 pods=nginx:1,compose:1,home:1,media:1,media:1,post:1,social:1,text:1,unique:1,url:1,user:1,user:1,user:1 frames_ok=1 疎通の試行 投稿=1 読み=1 (投稿 HTTP 200 / 読み HTTP 200)
+  -> U 400/400 C 100.0/100 回/s  取りこぼし(窓) U=0 C=0  p50 U=7.1 C=5.9 ms  投稿 150403→210404
+     台数(窓の時間平均): nginx-thrift:2.0 compose-post-service:2.0 home-timeline-service:2.0 media-frontend:1.0 media-service:2.0 post-storage-service:2.0 social-graph-service:2.0 text-service:2.0 unique-id-service:2.0 url-shorten-service:2.0 user-mention-service:2.0 user-service:2.0 user-timeline-service:2.0  窓の中で変化: []  記録 18 個  start_ok=1 frames_ok=1 k6像=1 localhost= 
+     CPU nginx=2019.2 compose=148.0 utl=251.3 pstore=548.6 m  予約(窓平均)=8.0 コア  ノード=1356.4 s softirq=108.2 s k6=130.6 s  1.6 GHz 48.9℃  status=ok
+==== [sep cyc1][sep] 2/5 U800C50 (U=800 C=50 回/s) 2026-12-17T01:32:47+09:00 ====
+  冷却待ち 0s → 40℃
+  アーム確認 [point-start] sep ×1: OK arm=sep n=1 pods=nginx:1,compose:1,home:1,media:1,media:1,post:1,social:1,text:1,unique:1,url:1,user:1,user:1,user:1 frames_ok=1 疎通の試行 投稿=6 読み=3 (投稿 HTTP 200 / 読み HTTP 200)
+  -> U 800.0/800 C 50/50 回/s  取りこぼし(窓) U=0 C=0  p50 U=7.3 C=6.1 ms  投稿 210407→240407
+     台数(窓の時間平均): nginx-thrift:3.0 compose-post-service:1.0 home-timeline-service:1.0 media-frontend:1.0 media-service:1.0 post-storage-service:3.0 social-graph-service:1.0 text-service:1.0 unique-id-service:1.0 url-shorten-service:1.0 user-mention-service:1.0 user-service:1.0 user-timeline-service:3.0  窓の中で変化: []  記録 18 個  start_ok=1 frames_ok=1 k6像=1 localhost= 
+     CPU nginx=4111.4 compose=74.8 utl=445.1 pstore=1017.0 m  予約(窓平均)=10.4 コア  ノード=2131.2 s softirq=149.5 s k6=178.9 s  1.8 GHz 54.0℃  status=ok
+==== [sep cyc1][sep] 3/5 U400C50 (U=400 C=50 回/s) 2026-12-17T01:44:12+09:00 ====
+  冷却待ち 0s → 41℃
+  アーム確認 [point-start] sep ×1: OK arm=sep n=1 pods=nginx:1,compose:1,home:1,media:1,media:1,post:1,social:1,text:1,unique:1,url:1,user:1,user:1,user:1 frames_ok=1 疎通の試行 投稿=2 読み=1 (投稿 HTTP 200 / 読み HTTP 200)
+  -> U 400.0/400 C 50.0/50 回/s  取りこぼし(窓) U=0 C=0  p50 U=7.2 C=6.1 ms  投稿 240408→270409
+     台数(窓の時間平均): nginx-thrift:2.0 compose-post-service:1.0 home-timeline-service:1.0 media-frontend:1.0 media-service:1.0 post-storage-service:2.0 social-graph-service:1.0 text-service:1.0 unique-id-service:1.0 url-shorten-service:1.0 user-mention-service:1.0 user-service:1.0 user-timeline-service:2.0  窓の中で変化: []  記録 18 個  start_ok=1 frames_ok=1 k6像=1 localhost= 
+     CPU nginx=2016.3 compose=76.2 utl=237.6 pstore=528.5 m  予約(窓平均)=7.5 コア  ノード=1206.8 s softirq=88.7 s k6=108.5 s  1.6 GHz 51.0℃  status=ok
+==== [sep cyc1][sep] 4/5 U200C100 (U=200 C=100 回/s) 2026-12-17T01:55:25+09:00 ====
+  冷却待ち 0s → 48℃
+  アーム確認 [point-start] sep ×1: OK arm=sep n=1 pods=nginx:1,compose:1,home:1,media:1,media:1,post:1,social:1,text:1,unique:1,url:1,user:1,user:1,user:1 frames_ok=1 疎通の試行 投稿=2 読み=2 (投稿 HTTP 200 / 読み HTTP 200)
+  -> U 200.0/200 C 100/100 回/s  取りこぼし(窓) U=0 C=0  p50 U=7.3 C=5.9 ms  投稿 270410→330410
+     台数(窓の時間平均): nginx-thrift:1.0 compose-post-service:2.0 home-timeline-service:2.0 media-frontend:1.0 media-service:2.0 post-storage-service:1.0 social-graph-service:2.0 text-service:2.0 unique-id-service:2.0 url-shorten-service:2.0 user-mention-service:2.0 user-service:2.0 user-timeline-service:1.0  窓の中で変化: []  記録 18 個  start_ok=1 frames_ok=1 k6像=1 localhost= 
+     CPU nginx=1062.9 compose=147.4 utl=144.9 pstore=298.3 m  予約(窓平均)=5.1 コア  ノード=921.6 s softirq=72.6 s k6=96.3 s  1.6 GHz 50.9℃  status=ok
+==== [sep cyc1][sep] 5/5 U400C200 (U=400 C=200 回/s) 2026-12-17T02:06:40+09:00 ====
+  冷却待ち 0s → 42℃
+  アーム確認 [point-start] sep ×1: OK arm=sep n=1 pods=nginx:1,compose:1,home:1,media:1,media:1,post:1,social:1,text:1,unique:1,url:1,user:1,user:1,user:1 frames_ok=1 疎通の試行 投稿=4 読み=1 (投稿 HTTP 200 / 読み HTTP 200)
+  -> U 400.0/400 C 200/200 回/s  取りこぼし(窓) U=0 C=0  p50 U=7.3 C=6.0 ms  投稿 330412→450412
+     台数(窓の時間平均): nginx-thrift:2.0 compose-post-service:3.0 home-timeline-service:3.0 media-frontend:1.0 media-service:3.0 post-storage-service:2.0 social-graph-service:3.111 text-service:3.0 unique-id-service:3.556 url-shorten-service:3.0 user-mention-service:3.0 user-service:3.0 user-timeline-service:2.0  窓の中で変化: [social-graph-service unique-id-service]  記録 18 個  start_ok=1 frames_ok=1 k6像=1 localhost= 
+     CPU nginx=2105.8 compose=288.0 utl=284.5 pstore=598.2 m  予約(窓平均)=8.4 コア  ノード=1661.4 s softirq=135.0 s k6=178.5 s  1.7 GHz 52.0℃  status=partial_pods=2
+################ [coloc] CYCLE 1 2026-12-17T02:17:58+09:00 アーム:  pA pB pC ################
+  立て直し (coloc-c1-pA): count users=962 followers=37624 index url-shorten.shortened_url = true index post.post_id = true index user.user_id = true index user-timeline.user_id = true index social-graph.user_id = true redis home-timeline-redis save=[] redis social-graph-redis save=[] redis user-timeline-redis save=[] SETUP OK 2026-12-17T02:19:50+09:00 
+  投入 1: 2026-12-17T02:26:15+09:00 need=150000 {"rate_u":0,"rate_c":400,"warmup_s":0,"measure_s":376,"close_every":20,"k6_start_ms":1797441593403,"k6_summary_ms":1797441969586,"compose":{"started_win":150400,"achieved":400,"dropped_win":0,"reqs_win":150400,"failed_win":0,"failed_rate_win":0,"p50_ms":4.996763,"p95_ms":6.067657749999999,"p99_ms":6.955430820000001,"max_ms":38.953114,"reqs":150400,"failed_rate":0,"dropped":0,"p95_ms_all":6.067657749999999}}
+  温め: 2026-12-17T02:30:22+09:00 {"rate_u":400,"rate_c":0,"warmup_s":0,"measure_s":240,"close_every":20,"k6_start_ms":1797441977589,"k6_summary_ms":1797442217709,"uread":{"started_win":96000,"achieved":400,"dropped_win":0,"reqs_win":96000,"failed_win":0,"failed_rate_win":0,"p50_ms":7.557113,"p95_ms":10.34928215,"p99_ms":12.267617229999995,"max_ms":30.681332,"reqs":96000,"failed_rate":0,"dropped":0,"p95_ms_all":10.34928215}}
+---- [coloc cyc1] アーム pA に切り替え 2026-12-17T02:30:22+09:00 ----
+Error from server (Invalid): error when creating "/home/mizuki/ダウンロード/DeathStarBench/rendered/coloc-sn2/arm-pA.yaml": ConfigMap "nginx-lua-c2pA" is invalid: metadata.name: Invalid value: "nginx-lua-c2pA": a lowercase RFC 1123 subdomain must consist of lower case alphanumeric characters, '-' or '.', and must start and end with an alphanumeric character (e.g. 'example.com', regex used for validation is '[a-z0-9]([-a-z0-9]*[a-z0-9])?(\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*')
+Error from server (Invalid): error when creating "/home/mizuki/ダウンロード/DeathStarBench/rendered/coloc-sn2/arm-pA.yaml": ConfigMap "compose-post-service-c2pA" is invalid: metadata.name: Invalid value: "compose-post-service-c2pA": a lowercase RFC 1123 subdomain must consist of lower case alphanumeric characters, '-' or '.', and must start and end with an alphanumeric character (e.g. 'example.com', regex used for validation is '[a-z0-9]([-a-z0-9]*[a-z0-9])?(\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*')
+Error from server (Invalid): error when creating "/home/mizuki/ダウンロード/DeathStarBench/rendered/coloc-sn2/arm-pA.yaml": ConfigMap "post-storage-service-c2pA" is invalid: metadata.name: Invalid value: "post-storage-service-c2pA": a lowercase RFC 1123 subdomain must consist of lower case alphanumeric characters, '-' or '.', and must start and end with an alphanumeric character (e.g. 'example.com', regex used for validation is '[a-z0-9]([-a-z0-9]*[a-z0-9])?(\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*')
+!! アーム切り替えの失敗 (coloc cyc1 → pA) → 止める
+DONE (中止) 2026-12-17T02:30:24+09:00

@@ -1,0 +1,157 @@
+# hpa-k6d (2026-12-03): スケールできる 13 サービスに CPU 60%・1〜8 台
+---
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: nginx-thrift
+spec:
+  scaleTargetRef: {apiVersion: apps/v1, kind: Deployment, name: nginx-thrift}
+  minReplicas: 1
+  maxReplicas: 8
+  metrics:
+  - type: Resource
+    resource: {name: cpu, target: {type: Utilization, averageUtilization: 60}}
+---
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: post-storage-service
+spec:
+  scaleTargetRef: {apiVersion: apps/v1, kind: Deployment, name: post-storage-service}
+  minReplicas: 1
+  maxReplicas: 8
+  metrics:
+  - type: Resource
+    resource: {name: cpu, target: {type: Utilization, averageUtilization: 60}}
+---
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: home-timeline-service
+spec:
+  scaleTargetRef: {apiVersion: apps/v1, kind: Deployment, name: home-timeline-service}
+  minReplicas: 1
+  maxReplicas: 8
+  metrics:
+  - type: Resource
+    resource: {name: cpu, target: {type: Utilization, averageUtilization: 60}}
+---
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: user-timeline-service
+spec:
+  scaleTargetRef: {apiVersion: apps/v1, kind: Deployment, name: user-timeline-service}
+  minReplicas: 1
+  maxReplicas: 8
+  metrics:
+  - type: Resource
+    resource: {name: cpu, target: {type: Utilization, averageUtilization: 60}}
+---
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: compose-post-service
+spec:
+  scaleTargetRef: {apiVersion: apps/v1, kind: Deployment, name: compose-post-service}
+  minReplicas: 1
+  maxReplicas: 8
+  metrics:
+  - type: Resource
+    resource: {name: cpu, target: {type: Utilization, averageUtilization: 60}}
+---
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: text-service
+spec:
+  scaleTargetRef: {apiVersion: apps/v1, kind: Deployment, name: text-service}
+  minReplicas: 1
+  maxReplicas: 8
+  metrics:
+  - type: Resource
+    resource: {name: cpu, target: {type: Utilization, averageUtilization: 60}}
+---
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: user-mention-service
+spec:
+  scaleTargetRef: {apiVersion: apps/v1, kind: Deployment, name: user-mention-service}
+  minReplicas: 1
+  maxReplicas: 8
+  metrics:
+  - type: Resource
+    resource: {name: cpu, target: {type: Utilization, averageUtilization: 60}}
+---
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: url-shorten-service
+spec:
+  scaleTargetRef: {apiVersion: apps/v1, kind: Deployment, name: url-shorten-service}
+  minReplicas: 1
+  maxReplicas: 8
+  metrics:
+  - type: Resource
+    resource: {name: cpu, target: {type: Utilization, averageUtilization: 60}}
+---
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: social-graph-service
+spec:
+  scaleTargetRef: {apiVersion: apps/v1, kind: Deployment, name: social-graph-service}
+  minReplicas: 1
+  maxReplicas: 8
+  metrics:
+  - type: Resource
+    resource: {name: cpu, target: {type: Utilization, averageUtilization: 60}}
+---
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: user-service
+spec:
+  scaleTargetRef: {apiVersion: apps/v1, kind: Deployment, name: user-service}
+  minReplicas: 1
+  maxReplicas: 8
+  metrics:
+  - type: Resource
+    resource: {name: cpu, target: {type: Utilization, averageUtilization: 60}}
+---
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: unique-id-service
+spec:
+  scaleTargetRef: {apiVersion: apps/v1, kind: Deployment, name: unique-id-service}
+  minReplicas: 1
+  maxReplicas: 8
+  metrics:
+  - type: Resource
+    resource: {name: cpu, target: {type: Utilization, averageUtilization: 60}}
+---
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: media-service
+spec:
+  scaleTargetRef: {apiVersion: apps/v1, kind: Deployment, name: media-service}
+  minReplicas: 1
+  maxReplicas: 8
+  metrics:
+  - type: Resource
+    resource: {name: cpu, target: {type: Utilization, averageUtilization: 60}}
+---
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: media-frontend
+spec:
+  scaleTargetRef: {apiVersion: apps/v1, kind: Deployment, name: media-frontend}
+  minReplicas: 1
+  maxReplicas: 8
+  metrics:
+  - type: Resource
+    resource: {name: cpu, target: {type: Utilization, averageUtilization: 60}}

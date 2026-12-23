@@ -1,0 +1,195 @@
+{
+    "apiVersion": "v1",
+    "items": [
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-19T01:00:33Z",
+            "involvedObject": {
+                "apiVersion": "autoscaling/v2",
+                "kind": "HorizontalPodAutoscaler",
+                "name": "social-graph-service",
+                "namespace": "sn-test",
+                "resourceVersion": "37285914",
+                "uid": "f9838e5f-38da-4e3e-b8e0-020374e80232"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-19T01:00:33Z",
+            "message": "New size: 4; reason: cpu container resource utilization (percentage of request) above target",
+            "metadata": {
+                "creationTimestamp": "2026-12-19T01:00:33Z",
+                "name": "social-graph-service.18f281e7c163f2ef",
+                "namespace": "sn-test",
+                "resourceVersion": "37285975",
+                "uid": "eff748f0-c112-4188-aab3-afe08c9aaa66"
+            },
+            "reason": "SuccessfulRescale",
+            "reportingComponent": "horizontal-pod-autoscaler",
+            "reportingInstance": "",
+            "source": {
+                "component": "horizontal-pod-autoscaler"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-19T01:01:18Z",
+            "involvedObject": {
+                "apiVersion": "autoscaling/v2",
+                "kind": "HorizontalPodAutoscaler",
+                "name": "social-graph-service",
+                "namespace": "sn-test",
+                "resourceVersion": "37286141",
+                "uid": "f9838e5f-38da-4e3e-b8e0-020374e80232"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-19T01:01:18Z",
+            "message": "New size: 3; reason: All metrics below target",
+            "metadata": {
+                "creationTimestamp": "2026-12-19T01:01:18Z",
+                "name": "social-graph-service.18f281f23e7cae04",
+                "namespace": "sn-test",
+                "resourceVersion": "37286203",
+                "uid": "98af41c1-2e9f-432e-9840-26759806711a"
+            },
+            "reason": "SuccessfulRescale",
+            "reportingComponent": "horizontal-pod-autoscaler",
+            "reportingInstance": "",
+            "source": {
+                "component": "horizontal-pod-autoscaler"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 2,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-19T00:54:18Z",
+            "involvedObject": {
+                "apiVersion": "autoscaling/v2",
+                "kind": "HorizontalPodAutoscaler",
+                "name": "url-shorten-service",
+                "namespace": "sn-test",
+                "resourceVersion": "37285920",
+                "uid": "e4f0d161-ae6b-45b3-b56d-bd1dfe0b5724"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-19T01:00:33Z",
+            "message": "New size: 4; reason: cpu container resource utilization (percentage of request) above target",
+            "metadata": {
+                "creationTimestamp": "2026-12-19T01:00:33Z",
+                "name": "url-shorten-service.18f2819060ec65ad",
+                "namespace": "sn-test",
+                "resourceVersion": "37285994",
+                "uid": "33000eb9-4339-41a8-a39a-8fe23f9db70b"
+            },
+            "reason": "SuccessfulRescale",
+            "reportingComponent": "horizontal-pod-autoscaler",
+            "reportingInstance": "",
+            "source": {
+                "component": "horizontal-pod-autoscaler"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 2,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-19T00:55:18Z",
+            "involvedObject": {
+                "apiVersion": "autoscaling/v2",
+                "kind": "HorizontalPodAutoscaler",
+                "name": "url-shorten-service",
+                "namespace": "sn-test",
+                "resourceVersion": "37286356",
+                "uid": "e4f0d161-ae6b-45b3-b56d-bd1dfe0b5724"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-19T01:02:03Z",
+            "message": "New size: 3; reason: All metrics below target",
+            "metadata": {
+                "creationTimestamp": "2026-12-19T01:02:03Z",
+                "name": "url-shorten-service.18f2819e5cbc79c0",
+                "namespace": "sn-test",
+                "resourceVersion": "37286439",
+                "uid": "c96606ab-d095-4ec6-b584-c27ea95d9ae2"
+            },
+            "reason": "SuccessfulRescale",
+            "reportingComponent": "horizontal-pod-autoscaler",
+            "reportingInstance": "",
+            "source": {
+                "component": "horizontal-pod-autoscaler"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 2,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-19T00:57:03Z",
+            "involvedObject": {
+                "apiVersion": "autoscaling/v2",
+                "kind": "HorizontalPodAutoscaler",
+                "name": "user-mention-service",
+                "namespace": "sn-test",
+                "resourceVersion": "37284947",
+                "uid": "cc82eeb4-218a-4fdc-ad6c-73224a44b25e"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-19T01:01:33Z",
+            "message": "New size: 4; reason: cpu container resource utilization (percentage of request) above target",
+            "metadata": {
+                "creationTimestamp": "2026-12-19T00:57:03Z",
+                "name": "user-mention-service.18f281b6d31c07f3",
+                "namespace": "sn-test",
+                "resourceVersion": "37286277",
+                "uid": "1ff74937-e7c0-4ca1-87e7-fbc85be4c92a"
+            },
+            "reason": "SuccessfulRescale",
+            "reportingComponent": "horizontal-pod-autoscaler",
+            "reportingInstance": "",
+            "source": {
+                "component": "horizontal-pod-autoscaler"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-19T00:59:18Z",
+            "involvedObject": {
+                "apiVersion": "autoscaling/v2",
+                "kind": "HorizontalPodAutoscaler",
+                "name": "user-mention-service",
+                "namespace": "sn-test",
+                "resourceVersion": "37285604",
+                "uid": "cc82eeb4-218a-4fdc-ad6c-73224a44b25e"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-19T00:59:18Z",
+            "message": "New size: 3; reason: All metrics below target",
+            "metadata": {
+                "creationTimestamp": "2026-12-19T00:59:18Z",
+                "name": "user-mention-service.18f281d6490a54ed",
+                "namespace": "sn-test",
+                "resourceVersion": "37285660",
+                "uid": "15f7399f-a4ab-4643-a5b8-d0f94ca498c9"
+            },
+            "reason": "SuccessfulRescale",
+            "reportingComponent": "horizontal-pod-autoscaler",
+            "reportingInstance": "",
+            "source": {
+                "component": "horizontal-pod-autoscaler"
+            },
+            "type": "Normal"
+        }
+    ],
+    "kind": "List",
+    "metadata": {
+        "resourceVersion": ""
+    }
+}

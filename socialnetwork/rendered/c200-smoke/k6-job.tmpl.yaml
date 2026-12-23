@@ -1,0 +1,18 @@
+# rho.js 用の k6 Job (2026-12-08)。warm-smoke の k6-job.tmpl.yaml と同じイメージ・資源。環境変数を RATE_U / RATE_C に変えた。
+apiVersion: batch/v1
+kind: Job
+metadata: { name: k6rho }
+spec:
+  backoffLimit: 0
+  template:
+    metadata: { labels: { app: k6rho } }
+    spec:
+      restartPolicy: Never
+      containers:
+      - name: k6
+        image: grafana/k6@sha256:3d8e5c7f1d53ec59408c2ffbd9943602a0985ffcbd4a2430ec00f3ffca89796e
+        command: ["k6","run","/scripts/rho.js"]
+        env: [ { name: CLOSE_EVERY, value: "20" }, { name: RATE_U, value: "__U__" }, { name: RATE_C, value: "__C__" }, { name: DUR, value: "__DUR__" } ]
+        volumeMounts: [ { name: script, mountPath: /scripts } ]
+        resources: { requests: { cpu: 800m, memory: 1024Mi }, limits: { cpu: 4000m, memory: 8192Mi } }
+      volumes: [ { name: script, configMap: { name: k6-rho } } ]

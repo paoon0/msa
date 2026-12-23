@@ -1,0 +1,12 @@
+﻿phase,cycle,arm,step,label,t_start,t_end,k6_start_ms,k6_summary_ms,detail
+sep,1,setup,setup,delete ns,,1797407772,,,""
+sep,1,setup,setup,applied,,1797407815,,,""
+sep,1,setup,setup,ready,,1797407839,,,""
+sep,1,setup,setup,graph,,1797407878,,,""
+sep,1,setup,setup,SETUP OK,,1797407882,,,""
+sep,1,setup,setup,total,1797407772,1797407882,,,"rc=0"
+sep,1,setup,fill,fill1,1797407884,1797408268,1797407885749,1797408261936,"need=150000"
+sep,1,setup,prewarm,U400,1797408269,1797408515,1797408270533,1797408510657,""
+sep,1,sep,switch,to sep,1797408515,1797408523,,,"rc=0"
+sep,1,sep,point,U400C100,1797408523,1797409162,1797408532908,1797409133272,"order=1 k6_finished=1"
+sep,1,sep,point,U800C50,1797409162,1797409843,1797409211534,1797409812163,"order=2 k6_finished=1"

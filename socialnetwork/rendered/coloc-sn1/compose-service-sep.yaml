@@ -1,0 +1,14 @@
+# coloc-sn1: Service compose-post-service は compose-post-service の Pod へ (元のまま)。
+# Source: social-network/charts/compose-post-service/templates/service.yaml
+apiVersion: v1
+kind: Service
+metadata:
+  name: compose-post-service
+spec:
+  type: ClusterIP
+  ports:
+  - name: "9090"
+    port: 9090
+    targetPort: 9090
+  selector:
+    service: compose-post-service

@@ -1,0 +1,51 @@
+================ RUN_COLOC2 START 2026-12-16T16:56:11+09:00 phases=[sep coloc] sep_cycles=1 coloc_cycles=1 coloc_arms=[pA pB pC] mixes=[U400C100 U800C50 U400C50 U400C200 U200C100] start_replicas=1 warm=300s meas=300s prefill=150000 prewarm=240s@U400 cool=70℃/600s seed=20261216 manifest=/home/mizuki/ダウンロード/DeathStarBench/rendered/coloc-sn2/base-c2.yaml k6=sha256:3d8e5c7f1d53ec59408c2ffbd9943602a0985ffcbd4a2430ec00f3ffca89796e no_turbo=1 ================
+  setup_rho.sh = rho-sn と同一
+  rho.js = rho-sn と同一
+  k6-job.tmpl.yaml = rho-sn と同一
+  memstats.py = rho-sn と同一
+  sha256 (起動時のファイルの中身):
+204a32b10c72f8fa67320afcc05d422a88c3e19f9f2237a8c9fbd39caa62eb54  coloc-sn2/PLAN-smoke1.md
+88940b3f4991b03a3f3bcef995b6bccd8eae788015b613d708c8dbf5353e401b  coloc-sn2/check_arm.py
+842f92a814d1814456007b8f0189c07b00223e2c66b7822ce09a20361e30b711  coloc-sn2/coloc_point.py
+06414c594a0723b280c7f23e0be6557b8b5713ce4ea977c7e2419b4bfc7cea4e  coloc-sn2/hpa_sample.py
+a71823d8bcf2f8800a35c58fc6eb899be3c48aed67db834b269a5dd93f1e8ede  coloc-sn2/make_manifests.py
+b7a12a9648534ffa1787102a40e1ed440f66e70a72f5ba99e72e3ba6135ebb6f  coloc-sn2/memstats.py
+9aac8c953efb0319670d3000ac1e2b2b32f83bfec622d7bc9bba72b6d46ac898  coloc-sn2/arm-pA.yaml
+2d22568147f53eb7a4645f6d6d91e453b5dcca5daf9ad7b134055c3592836058  coloc-sn2/arm-pB.yaml
+a80ea2e29867840c46503e3b030b9adbd53c3664223053bae48d5b93f635886f  coloc-sn2/arm-pC.yaml
+a792d3c6d49542048834eaf5f6ffd1c26c0ea8afb5dc456cef735a2e6ea38244  coloc-sn2/base-c2.yaml
+8c02db09d00850a2d63df083b5ea4610e3090f72270416f93952ca5f3e1ee41b  coloc-sn2/hpa-pA.yaml
+a76cbe865ad5df57052992a73845a24b19fef7acb41a7a7c903b10a6758fe64a  coloc-sn2/hpa-pB.yaml
+44b09235d198ed72899b31389de14dd8a5878318cd0246e261e81d2bfd8e6e6d  coloc-sn2/hpa-pC.yaml
+bfe9285cf333d9ec784be304c7aa99520c371078bd1748ce7a9d53051e3b3994  coloc-sn2/hpa-sep.yaml
+a5ff1b1092c3cbcc2f07aa85778b3afa768d77a3a7f95f538ba3493bbfa0dee7  coloc-sn2/k6-job.tmpl.yaml
+6539c5284f159463196e927d0c2301a2e1267b908f716c9d77ce42af9e5cad8d  coloc-sn2/sep-restore.yaml
+3fa1be60996318d58825ee09f9e62a5d4922b96897a7f95f366447d6b45ebc00  coloc-sn2/arms.json
+52ba5840e903ffaf25c6093a83395f610cf14d903a9cdc7013342e171fd36ea4  coloc-sn2/frames.csv
+8af55f3c09b1a7347ccd008b6a073a39d1d3288bcb91eb43041045df13ceabe0  coloc-sn2/run_coloc2.sh
+593244199019282cafd555ba3ded68c32f91096e37783165bfa954a42be5516b  coloc-sn2/setup_rho.sh
+005d37d817b99ea47e49d126b7a8cca631b3c49f1db477200bc05d0cbf05c04f  coloc-sn2/rho.js
+################ [sep] CYCLE 1 2026-12-16T16:56:12+09:00 アーム: sep ################
+  立て直し: count users=962 followers=37624 index url-shorten.shortened_url = true index post.post_id = true index user.user_id = true index user-timeline.user_id = true index social-graph.user_id = true redis home-timeline-redis save=[] redis social-graph-redis save=[] redis user-timeline-redis save=[] SETUP OK 2026-12-16T16:58:02+09:00 
+  投入 1: 2026-12-16T17:04:28+09:00 need=150000 {"rate_u":0,"rate_c":400,"warmup_s":0,"measure_s":376,"close_every":20,"k6_start_ms":1797407885749,"k6_summary_ms":1797408261936,"compose":{"started_win":150400,"achieved":400,"dropped_win":0,"reqs_win":150400,"failed_win":0,"failed_rate_win":0,"p50_ms":5.022269,"p95_ms":6.117262199999999,"p99_ms":7.061173480000001,"max_ms":43.094691,"reqs":150400,"failed_rate":0,"dropped":0,"p95_ms_all":6.117262199999999}}
+  温め: 2026-12-16T17:08:35+09:00 {"rate_u":400,"rate_c":0,"warmup_s":0,"measure_s":240,"close_every":20,"k6_start_ms":1797408270533,"k6_summary_ms":1797408510657,"uread":{"started_win":96001,"achieved":400.00416666666666,"dropped_win":0,"reqs_win":96001,"failed_win":0,"failed_rate_win":0,"p50_ms":7.201005,"p95_ms":9.919859,"p99_ms":11.714904,"max_ms":37.025307,"reqs":96001,"failed_rate":0,"dropped":0,"p95_ms_all":9.919859}}
+---- [sep cyc1] アーム sep に切り替え 2026-12-16T17:08:35+09:00 ----
+  アーム確認 [switch] sep ×1: OK arm=sep n=1 pods=nginx:1,compose:1,home:1,media:1,media:1,post:1,social:1,text:1,unique:1,url:1,user:1,user:1,user:1 frames_ok=1 (投稿 HTTP 200 / 読み HTTP 200)
+  順番 (seed=20261216, sep, cyc=1, arm=sep): U400C100 U800C50 U400C50 U200C100 U400C200
+==== [sep cyc1][sep] 1/5 U400C100 (U=400 C=100 回/s) 2026-12-16T17:08:43+09:00 ====
+  冷却待ち 1s → 42℃
+  アーム確認 [point-start] sep ×1: OK arm=sep n=1 pods=nginx:1,compose:1,home:1,media:1,media:1,post:1,social:1,text:1,unique:1,url:1,user:1,user:1,user:1 frames_ok=1 (投稿 HTTP 200 / 読み HTTP 200)
+  -> U 400.0/400 C 100/100 回/s  取りこぼし(窓) U=0 C=0  p50 U=6.9 C=5.9 ms  投稿 150402→210402
+     台数(窓の時間平均): nginx-thrift:2.0 compose-post-service:2.0 home-timeline-service:2.0 media-frontend:1.0 media-service:2.0 post-storage-service:2.0 social-graph-service:2.0 text-service:2.0 unique-id-service:2.0 url-shorten-service:2.0 user-mention-service:2.0 user-service:2.0 user-timeline-service:2.0  窓の中で変化: []  記録 18 個  start_ok=1 frames_ok=1 k6像=1 localhost= 
+     CPU nginx=1939.1 compose=148.6 utl=249.8 pstore=555.8 m  予約(窓平均)=8.0 コア  ノード=1319.2 s softirq=103.9 s k6=130.7 s  1.6 GHz 50.0℃  status=ok
+==== [sep cyc1][sep] 2/5 U800C50 (U=800 C=50 回/s) 2026-12-16T17:19:22+09:00 ====
+  冷却待ち 0s → 40℃
+  アーム確認 [point-start] sep ×1: OK arm=sep n=1 pods=nginx:1,compose:1,home:1,media:1,media:1,post:1,social:1,text:1,unique:1,url:1,user:1,user:1,user:1 frames_ok=1 (投稿 HTTP 200 / 読み HTTP 200)
+  -> U 800.0/800 C 50/50 回/s  取りこぼし(窓) U=0 C=0  p50 U=7.1 C=6.1 ms  投稿 210404→240404
+     台数(窓の時間平均): nginx-thrift:3.0 compose-post-service:1.0 home-timeline-service:1.0 media-frontend:1.0 media-service:1.0 post-storage-service:3.0 social-graph-service:1.0 text-service:1.0 unique-id-service:1.0 url-shorten-service:1.0 user-mention-service:1.0 user-service:1.0 user-timeline-service:3.0  窓の中で変化: []  記録 18 個  start_ok=1 frames_ok=1 k6像=1 localhost= 
+     CPU nginx=3941.2 compose=74.4 utl=447.8 pstore=1016.2 m  予約(窓平均)=10.4 コア  ノード=2052.4 s softirq=150.8 s k6=178.7 s  1.8 GHz 55.0℃  status=ok
+==== [sep cyc1][sep] 3/5 U400C50 (U=400 C=50 回/s) 2026-12-16T17:30:43+09:00 ====
+  冷却待ち 0s → 40℃
+  アーム確認 [point-start] sep ×1: OK arm=sep n=1 pods=nginx:1,compose:1,home:1,media:1,media:1,post:1,social:1,text:1,unique:1,url:1,user:1,user:1,user:1 frames_ok=1 疎通 NG (投稿 HTTP 200 / 読み HTTP 500)
+!! 点の始めの台数戻し・Endpoints・疎通が揃わない (sep) → 止める
+DONE (中止) 2026-12-16T17:31:37+09:00

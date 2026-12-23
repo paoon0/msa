@@ -1,0 +1,37 @@
+================ RUN_COLOC2 START 2026-12-17T00:56:38+09:00 phases=[sep coloc] sep_cycles=1 coloc_cycles=1 coloc_arms=[pA pB pC] mixes=[U400C100 U800C50 U400C50 U400C200 U200C100] start_replicas=1 warm=300s meas=300s prefill=150000 prewarm=240s@U400 cool=70℃/600s smoke_tries=60 rebuild_each_arm=1 seed=20261216 manifest=/home/mizuki/ダウンロード/DeathStarBench/rendered/coloc-sn2/base-c2.yaml k6=sha256:3d8e5c7f1d53ec59408c2ffbd9943602a0985ffcbd4a2430ec00f3ffca89796e no_turbo=1 ================
+  setup_rho.sh = rho-sn と同一
+  rho.js = rho-sn と同一
+  k6-job.tmpl.yaml = rho-sn と同一
+  memstats.py = rho-sn と同一
+  sha256 (起動時のファイルの中身):
+1738656058fba4f13f5a82f587d4a03240e0262bb0056a44ef39f94494117c13  coloc-sn2/LAUNCH.md
+204a32b10c72f8fa67320afcc05d422a88c3e19f9f2237a8c9fbd39caa62eb54  coloc-sn2/PLAN-smoke1.md
+991dc9e66503b9cfde443b097d5172ea3e2001084bec7b9db55c0c5e474273ef  coloc-sn2/PLAN-smoke2.md
+88940b3f4991b03a3f3bcef995b6bccd8eae788015b613d708c8dbf5353e401b  coloc-sn2/check_arm.py
+d471e7cc4237df5fdf32ba8cc3a89e904ac38dde860acbb258c1e8b6f607b94e  coloc-sn2/coloc_point.py
+06414c594a0723b280c7f23e0be6557b8b5713ce4ea977c7e2419b4bfc7cea4e  coloc-sn2/hpa_sample.py
+a71823d8bcf2f8800a35c58fc6eb899be3c48aed67db834b269a5dd93f1e8ede  coloc-sn2/make_manifests.py
+b7a12a9648534ffa1787102a40e1ed440f66e70a72f5ba99e72e3ba6135ebb6f  coloc-sn2/memstats.py
+9aac8c953efb0319670d3000ac1e2b2b32f83bfec622d7bc9bba72b6d46ac898  coloc-sn2/arm-pA.yaml
+2d22568147f53eb7a4645f6d6d91e453b5dcca5daf9ad7b134055c3592836058  coloc-sn2/arm-pB.yaml
+a80ea2e29867840c46503e3b030b9adbd53c3664223053bae48d5b93f635886f  coloc-sn2/arm-pC.yaml
+a792d3c6d49542048834eaf5f6ffd1c26c0ea8afb5dc456cef735a2e6ea38244  coloc-sn2/base-c2.yaml
+8c02db09d00850a2d63df083b5ea4610e3090f72270416f93952ca5f3e1ee41b  coloc-sn2/hpa-pA.yaml
+a76cbe865ad5df57052992a73845a24b19fef7acb41a7a7c903b10a6758fe64a  coloc-sn2/hpa-pB.yaml
+44b09235d198ed72899b31389de14dd8a5878318cd0246e261e81d2bfd8e6e6d  coloc-sn2/hpa-pC.yaml
+bfe9285cf333d9ec784be304c7aa99520c371078bd1748ce7a9d53051e3b3994  coloc-sn2/hpa-sep.yaml
+a5ff1b1092c3cbcc2f07aa85778b3afa768d77a3a7f95f538ba3493bbfa0dee7  coloc-sn2/k6-job.tmpl.yaml
+6539c5284f159463196e927d0c2301a2e1267b908f716c9d77ce42af9e5cad8d  coloc-sn2/sep-restore.yaml
+3fa1be60996318d58825ee09f9e62a5d4922b96897a7f95f366447d6b45ebc00  coloc-sn2/arms.json
+52ba5840e903ffaf25c6093a83395f610cf14d903a9cdc7013342e171fd36ea4  coloc-sn2/frames.csv
+7ebd1fa7f30b3aee63c372665378c9d2c8d1e2f3bb54b5ad93c3a91fa7d03f9c  coloc-sn2/run_coloc2.sh
+593244199019282cafd555ba3ded68c32f91096e37783165bfa954a42be5516b  coloc-sn2/setup_rho.sh
+005d37d817b99ea47e49d126b7a8cca631b3c49f1db477200bc05d0cbf05c04f  coloc-sn2/rho.js
+################ [sep] CYCLE 1 2026-12-17T00:56:38+09:00 アーム: sep ################
+  立て直し (sep-c1-sep): count users=962 followers=37624 index url-shorten.shortened_url = true index post.post_id = true index user.user_id = true index user-timeline.user_id = true index social-graph.user_id = true redis home-timeline-redis save=[] redis social-graph-redis save=[] redis user-timeline-redis save=[] SETUP OK 2026-12-17T00:58:28+09:00 
+  投入 1: 2026-12-17T01:04:54+09:00 need=150000 {"rate_u":0,"rate_c":400,"warmup_s":0,"measure_s":376,"close_every":20,"k6_start_ms":1797436711586,"k6_summary_ms":1797437087769,"compose":{"started_win":150401,"achieved":400.0026595744681,"dropped_win":0,"reqs_win":150401,"failed_win":0,"failed_rate_win":0,"p50_ms":4.98324,"p95_ms":6.048331,"p99_ms":6.919876,"max_ms":62.796907,"reqs":150401,"failed_rate":0,"dropped":0,"p95_ms_all":6.048331}}
+  温め: 2026-12-17T01:09:00+09:00 {"rate_u":400,"rate_c":0,"warmup_s":0,"measure_s":240,"close_every":20,"k6_start_ms":1797437096282,"k6_summary_ms":1797437336402,"uread":{"started_win":96001,"achieved":400.00416666666666,"dropped_win":0,"reqs_win":96001,"failed_win":0,"failed_rate_win":0,"p50_ms":7.542903,"p95_ms":10.329085,"p99_ms":12.334859,"max_ms":35.133093,"reqs":96001,"failed_rate":0,"dropped":0,"p95_ms_all":10.329085}}
+---- [sep cyc1] アーム setup に切り替え 2026-12-17T01:09:00+09:00 ----
+error: the path "/home/mizuki/ダウンロード/DeathStarBench/rendered/coloc-sn2/arm-setup.yaml" does not exist
+!! アーム切り替えの失敗 (sep cyc1 → setup) → 止める
+DONE (中止) 2026-12-17T01:09:02+09:00

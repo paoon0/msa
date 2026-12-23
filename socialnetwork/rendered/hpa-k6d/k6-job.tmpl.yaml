@@ -1,0 +1,16 @@
+apiVersion: batch/v1
+kind: Job
+metadata: { name: k6cap }
+spec:
+  backoffLimit: 0
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+      - name: k6
+        image: grafana/k6@sha256:3d8e5c7f1d53ec59408c2ffbd9943602a0985ffcbd4a2430ec00f3ffca89796e
+        command: ["k6","run","/scripts/mixed.js"]
+        env: [ { name: CLOSE_EVERY, value: "20" }, { name: RATE, value: "__RATE__" }, { name: DUR, value: "4m" }, { name: P_HOME, value: "__PH__" }, { name: P_USER, value: "__PU__" } ]
+        volumeMounts: [ { name: script, mountPath: /scripts } ]
+        resources: { requests: { cpu: 800m, memory: 1024Mi }, limits: { cpu: 4000m, memory: 8192Mi } }
+      volumes: [ { name: script, configMap: { name: k6-cap } } ]

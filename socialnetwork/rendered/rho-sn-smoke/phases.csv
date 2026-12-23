@@ -1,0 +1,10 @@
+﻿cycle,replicas,phase,label,t_start,t_end,k6_start_ms,k6_summary_ms,detail
+2,2,setup,delete ns,,1796723681,,,""
+2,2,setup,applied,,1796723724,,,""
+2,2,setup,ready,,1796723748,,,""
+2,2,setup,graph,,1796723786,,,""
+2,2,setup,SETUP OK,,1796723790,,,""
+2,2,setup,total,1796723680,1796723790,,,"rc=0"
+2,2,scale,replicas=2,1796723791,1796723822,,,"hpa=0 ok=1"
+2,2,fill,fill1,1796723824,1796724208,1796723826140,1796724202322,"need=150000"
+2,2,prewarm,U400,1796724210,1796724455,1796724211335,1796724451449,""

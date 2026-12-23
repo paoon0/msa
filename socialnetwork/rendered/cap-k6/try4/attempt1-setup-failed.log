@@ -1,0 +1,33 @@
+delete ns 2026-12-02T18:11:45+09:00
+applied 2026-12-02T18:12:28+09:00
+timed out waiting for the condition on pods/media-frontend-58b5cbf58-22g9s
+timed out waiting for the condition on pods/media-memcached-6f658476b8-gk2mm
+timed out waiting for the condition on pods/media-mongodb-57f7589cb7-drcv4
+timed out waiting for the condition on pods/media-service-7b8b656b98-qvzsf
+timed out waiting for the condition on pods/nginx-thrift-c466d7fdf-v8xkp
+timed out waiting for the condition on pods/post-storage-memcached-6d977586cb-724z6
+timed out waiting for the condition on pods/post-storage-mongodb-7c6d65f8f5-jvtcf
+timed out waiting for the condition on pods/post-storage-service-65d7dd5995-99bg4
+timed out waiting for the condition on pods/social-graph-mongodb-76df84f9d7-cnt76
+timed out waiting for the condition on pods/social-graph-redis-6dfc94cf54-pvxgq
+timed out waiting for the condition on pods/social-graph-service-6b76f49657-xmbvl
+timed out waiting for the condition on pods/text-service-5664969c8c-5qk99
+timed out waiting for the condition on pods/unique-id-service-79684db596-z24qx
+timed out waiting for the condition on pods/url-shorten-memcached-7dc6fb99f4-nhhmv
+timed out waiting for the condition on pods/url-shorten-mongodb-7445fc58b4-9f8z5
+timed out waiting for the condition on pods/url-shorten-service-98c745b48-l2gwr
+timed out waiting for the condition on pods/user-memcached-7ddbcc8fc8-qnkz9
+timed out waiting for the condition on pods/user-mention-service-5556c8479-jf2gd
+timed out waiting for the condition on pods/user-mongodb-c98b5b754-l4m28
+timed out waiting for the condition on pods/user-service-69d559d55f-6xh9v
+timed out waiting for the condition on pods/user-timeline-mongodb-6f5b887876-gcssq
+timed out waiting for the condition on pods/user-timeline-redis-75ff487785-mtl8d
+timed out waiting for the condition on pods/user-timeline-service-6c6b9c58b6-hk4h2
+ready 2026-12-02T18:32:48+09:00 pods=25
+curl 000
+graph 2026-12-02T18:33:03+09:00 register: {'ERR': 962} follow: {'ERR': 37624} 
+command terminated with exit code 252
+count users=0 followers=uncaught exception: TypeError: r is undefined :
+@(shell eval):1:161
+exiting with code -4
+件数が合わないので止める
