@@ -166,3 +166,10 @@ CYCLES=1 nohup bash /home/mizuki/ダウンロード/msa/sockshop/experiments/mea
 cd /home/mizuki/ダウンロード/msa && CLOSE_EVERY=20 SEED=20261223 PIN_CHECK=1 POINTS="b40 b0v140 b20v35" REPLICAS="1 2" CYCLES=1 CSV=/home/mizuki/ダウンロード/msa/sockshop/experiments/smoke/smoke-ss-pin-20261223.csv nohup bash /home/mizuki/ダウンロード/msa/sockshop/experiments/measure-mix-cpu.sh > /home/mizuki/ダウンロード/msa/sockshop/experiments/smoke/stdout-smoke-ss-pin-20261223.txt 2>&1 &
 ```
 - 2026-12-23 追記 (smoke-ss-pin の後): ユーザ了承「いいよ」で `../normal/carts.yaml`・`orders.yaml`・`shipping.yaml`・`queue-master.yaml` のメモリ上限を 500Mi → 1000Mi (requests・CPU 上限は不変、JAVA_OPTS の -Xmx128m も不変)。スモーク中の最大使用量 carts 436 / shipping 404 / orders 392 / queue-master 357 MiB、ノードの空きは最小 20.3 / 30.9 GiB。CPU: 計測窓の中の絞りは最大 2.2%、Java は Pod の起動直後だけ上限 2000m に当たる (期間全体の絞り 1.7〜4.0%、OOMKilled した carts のコンテナは 55.9%)。本走はこの変更の後のマニフェストで測る。
+
+## mix-cpu4b (周波数固定の ρ 計測、OB・SN に揃えた版、本番)
+- 2026-12-23 16:01:20 起動 (ログの START 16:01:20、版の行 commit=056a0a9 dirty=0)。ユーザ「起動してよい」。計画 `PLAN-ss-rho-pin1.md`。起動前に no_turbo=1 を確認、ブロック前の固定確認も通った。Java 4 つのメモリ上限は 1000Mi (同日変更)。14 点 × 1 台・2 台 × 6 サイクル、見込み約 17 時間 (12/24 朝 9 時ごろ)。結果: (実行中)
+
+```sh
+cd /home/mizuki/ダウンロード/msa && CLOSE_EVERY=20 SEED=20261223 PIN_CHECK=1 POINTS="b0v35 b0v70 b0v105 b0v140 b10 b10v35 b10v70 b10v105 b20 b20v35 b20v70 b30 b30v35 b40" REPLICAS="1 2" CYCLES=6 CSV=/home/mizuki/ダウンロード/msa/sockshop/experiments/results-mix-cpu4b.csv nohup bash /home/mizuki/ダウンロード/msa/sockshop/experiments/measure-mix-cpu.sh > /home/mizuki/ダウンロード/msa/sockshop/experiments/stdout-mix-cpu4b.txt 2>&1 &
+```
