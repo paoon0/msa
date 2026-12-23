@@ -9,10 +9,14 @@ def rawD(base):
     g=collections.defaultdict(list)
     for y in csv.DictReader(open(base+'-raw.csv')):
         g[(y['cycle'],y['point'],y['replicas'],y['deploy'],y['container'],y['pod'])].append((float(y['t_unix']),float(y['cpu_seconds_total'])))
-    D=collections.defaultdict(float)
+    D=collections.defaultdict(float); BAD=[]
     for k,v in g.items():
-        if len(v)<2: continue
-        v.sort(); D[k[:5]]+=1000*(v[-1][1]-v[0][1])/(v[-1][0]-v[0][0])
+        v.sort()
+        # 2026-12-23: 記録 2 つ未満・累計が減った (窓の中で再起動) Pod は使わず、件数と中身を stderr に出す (SN write_point.py と同じ確かめ)
+        if len(v)<2 or any(b[1]<a[1] for a,b in zip(v,v[1:])):
+            BAD.append(k); continue
+        D[k[:5]]+=1000*(v[-1][1]-v[0][1])/(v[-1][0]-v[0][0])
+    print(f'# 生の記録の確かめ ({base}-raw.csv): 壊れた系列 (記録 2 つ未満・累計が減った) {len(BAD)} 件' + ''.join(f'\n#   {k}' for k in BAD), file=sys.stderr)
     return D
 def write(base, cycles, out):
     D=rawD(base); rows=list(csv.DictReader(open(base+'.csv')))

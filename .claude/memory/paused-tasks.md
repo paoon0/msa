@@ -61,6 +61,8 @@ metadata:
 - 経緯: 12/18 ユーザ「ここからは、SSのρの実証実験について進めていきたい」→ 周波数は「固定するでいく」→ affinity も「本番計測も入れておいて」。SS は 11/10 の HPA スモーク (Java の台数暴走で中止) から止まっていた。
 - 現状 (すべて `sockshop/experiments/`、索引 `EXPERIMENTS.md`): ρ 本測定 mix-cpu3b (11/07〜08、180/180 点、**周波数非固定** → 持ち越さない)。参考値 front-end ρ 0.290、購入側 6 つ ≈0、catalogue は β≈0 (閲覧専用、g 0.119、front-end との Δg 3.33〜3.54)。同居の組 (11/10 暫定、5 アーム): ①購入側 6 つ ②front-end+catalogue ③front-end+user ④orders+user ⑤orders+payment。マニフェストはアーム 1 だけ (`sockshop/variants/arm1/`)。
 - 再開の入口 (順に):
+  - **12/20 進んだこと**: 基準配合の比は ρ の後に決める (ユーザ)。周波数固定の耐久スモーク stress2 完了 (`sockshop/experiments/PLAN-ss-stress2.md`、上限 購入 b50 / 混合 b35v35・b22v55・b19v95 / 閲覧 v200、front-end は 850〜950 m で直線から外れる)。次 = この上限の内側で ρ の格子を確定 (ユーザ判断待ち)。
+  - **12/23 進んだこと**: ρ の計測の設計を確定 → 計画書 `sockshop/experiments/PLAN-ss-rho-pin1.md` (mix-cpu4b)。14 点 (front-end 予測 ≤800 m、b0v0 なし)・1/2 台同じ点・6 サイクル・シャッフル (種つき)・CLOSE_EVERY=20・k6 digest 固定・PIN_CHECK・JVM 既定・2 台の慣らしは延ばさない・主 = 1 台の ρ・基準 = 購入サービスの枠を大きく (値は ρ の後)。解析は生カウンタ差分 + OB・SN と同じ除外規則 + 再起動の確かめ。スモーク smoke-ss-pin を 12/23 に起動 (結果は EXPERIMENTS.md)。次 = スモーク確認 → 本走 (約 17 h、ユーザが起動を決める)。
   - [ ] ρ を周波数固定で測り直す (mix-cpu3b と同じ格子 b16〜b48 × v80〜v240 × 1/2 台 × 6 サイクル、約 18 h)。起動前に `bash km2/experiments/shared/cpufreq.sh status`。
   - [ ] 固定条件の ρ から枠 (requests) と基準配合を作り直す (旧 `rightsize-ss-k3.csv` = b32v160 で 3 台、非固定)。
   - [ ] **affinity の本番測定** (→ タスク 8)。

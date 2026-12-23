@@ -27,6 +27,16 @@ const PREFIX_ENV = env('USER_PREFIX', '');
 // REGISTER=0 なら登録を省き、USER_PREFIX の利用者 (先に登録済み) を使う (2026-10-19)。
 // 測定スクリプトはサイクルの慣らしで 1 回だけ登録し、各点では省く (点ごとの登録は計測直前に user・user-db へ余計な仕事を足し、user-db を点ごとに大きくする)
 const REGISTER = env('REGISTER', '1') !== '0';
+const CLOSE_EVERY = parseInt(env('CLOSE_EVERY', '0')) || 0;
+let nReq = 0;
+// 計測用のリクエストの params に、CLOSE_EVERY 回に 1 回だけ Connection: close を足す (VU ごとの数え上げ)
+function cl(params) {
+  nReq += 1;
+  if (CLOSE_EVERY <= 0 || nReq % CLOSE_EVERY !== 0) return params;
+  const p = Object.assign({}, params || {});
+  p.headers = Object.assign({}, p.headers || {}, { Connection: 'close' });
+  return p;
+}
 
 // 安い商品だけ (1 個 18 ドル以下。payment は 100 超を拒否する)
 const items = ['3395a43e-2d88-40de-b95f-e00e1502085b', '510a0d7e-8e83-4193-b483-e27e09ddc34d',
@@ -48,12 +58,16 @@ const mOrdFail = new Counter('m_order_failed');
 const mbStart = new Counter('mb_started');
 const mbDur   = new Trend('mb_duration', true);
 const mbFail  = new Counter('mb_failed');
-const mbReqs  = new Counter('mb_reqs');   // 2026-11-07 追加: 閲覧 1 周 = 2 リクエストなので、失敗率の分母にリクエスト数を出す
+const mbReqs  = new Counter('mb_reqs');
+// 2026-12-23 追加: 計測窓の中で新しく接続を張った要求の数 (timings.connecting > 0)。CLOSE_EVERY=20 なら 約「要求数 ÷ 20 + VU 数」になるはず
+const mConn = new Counter('m_newconn');   // 2026-11-07 追加: 閲覧 1 周 = 2 リクエストなので、失敗率の分母にリクエスト数を出す
 
 export const options = {
   discardResponseBodies: true,
   // 1 周ごとに接続を張り直す (2026-10-19)。使い回すと front-end を増やしても新しい Pod に負荷が来ない (probe10 試験で新 Pod 1m)
-  noVUConnectionReuse: true,
+  // CLOSE_EVERY > 0 のときは使い回し、N リクエストに 1 回だけ Connection: close で張り直す (2026-12-23 ユーザ「20リクエストに1回にしよう」、
+  // OB km2/experiments/k6/checkout.js・SN rho-sn/rho.js の CLOSE_EVERY=20 と同じ)。既定 0 = 従来どおり 1 周ごと
+  noVUConnectionReuse: CLOSE_EVERY <= 0,
   setupTimeout: '600s',
   summaryTrendStats: ['avg', 'med', 'p(90)', 'p(95)', 'p(99)', 'max'],
   scenarios: scenarios(),
@@ -101,16 +115,17 @@ export function buyFlow(data) {
   http.cookieJar().clear(BASE);                 // 前の周のセッションを残さない
   const it = items[Math.floor(Math.random() * items.length)];
   const rs = [];
-  rs.push(http.get(`${BASE}/login`, { headers: { Authorization: 'Basic ' + encoding.b64encode(`${u}:pw`) } }));
-  rs.push(http.post(`${BASE}/cart`, JSON.stringify({ id: it }), JSONH));
-  rs.push(http.post(`${BASE}/orders`, null));
-  rs.push(http.del(`${BASE}/cart`));
+  rs.push(http.get(`${BASE}/login`, cl({ headers: { Authorization: 'Basic ' + encoding.b64encode(`${u}:pw`) } })));
+  rs.push(http.post(`${BASE}/cart`, JSON.stringify({ id: it }), cl(JSONH)));
+  rs.push(http.post(`${BASE}/orders`, null, cl()));
+  rs.push(http.del(`${BASE}/cart`, null, cl()));
   if (measuring) {
     mLogin.add(rs[0].timings.duration);
     mCart.add(rs[1].timings.duration);
     mOrder.add(rs[2].timings.duration);
     if (rs[2].status !== 201) mOrdFail.add(1);
     for (const r of rs) {
+      if (r.timings.connecting > 0) mConn.add(1);
       mDur.add(r.timings.duration);
       mReqs.add(1);
       if (r.status >= 400 || r.status === 0) mFail.add(1);
@@ -123,9 +138,10 @@ export function browseFlow(data) {
   const measuring = (Date.now() - data.start) / 1000 >= WARMUP;
   if (measuring) mbStart.add(1);
   const p = allItems[Math.floor(Math.random() * allItems.length)];
-  const rs = [http.get(`${BASE}/catalogue?size=6&page=${1 + Math.floor(Math.random() * 2)}`), http.get(`${BASE}/catalogue/${p}`)];
+  const rs = [http.get(`${BASE}/catalogue?size=6&page=${1 + Math.floor(Math.random() * 2)}`, cl()), http.get(`${BASE}/catalogue/${p}`, cl())];
   if (measuring) {
     for (const r of rs) {
+      if (r.timings.connecting > 0) mConn.add(1);
       mbDur.add(r.timings.duration);
       mbReqs.add(1);
       if (r.status >= 400 || r.status === 0) mbFail.add(1);
@@ -153,6 +169,8 @@ export function handleSummary(data) {
     k6_start_ms: (data.setup_data && data.setup_data.start) || null,
     k6_warmup_s: WARMUP,
     k6_summary_ms: Date.now(),
+    close_every: CLOSE_EVERY,                         // 2026-12-23 追加 (OB・SN と同じく要約に残す)
+    new_conns: g('m_newconn', 'count') || 0,          // 計測窓の中で新しく張った接続の数 (購入 + 閲覧)
   };
   return { stdout: '\n@@@K6_BEGIN@@@\n' + JSON.stringify(out) + '\n@@@K6_END@@@\n' };
 }

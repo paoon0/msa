@@ -21,7 +21,7 @@ spec:
       terminationGracePeriodSeconds: 5
       containers:
       - name: k6
-        image: grafana/k6:latest
+        image: grafana/k6@sha256:3d8e5c7f1d53ec59408c2ffbd9943602a0985ffcbd4a2430ec00f3ffca89796e   # 2026-12-23 OB・SN と同じ v2.4.0 に固定 (旧 :latest)
         command: ["sh","-c","mkdir -p /shared; k6 run /scripts/sockshop.js; echo '@@@K6_DONE@@@'; touch /shared/done; sleep 300"]
         env:
         - { name: BASE,     value: "http://front-end:80" }
@@ -34,6 +34,7 @@ spec:
         - { name: NUSERS,   value: "__NUSERS__" }
         - { name: USER_PREFIX, value: "__PREFIX__" }     # 空なら setup() が実行ごとに作る
         - { name: REGISTER, value: "__REGISTER__" }      # 0 = 登録を省き USER_PREFIX の登録済み利用者を使う
+        - { name: CLOSE_EVERY, value: "__CLOSE__" }      # 0 = 1 周ごとに張り直す (従来) / N = N リクエストに 1 回 (2026-12-23)
         volumeMounts:
         - { name: script, mountPath: /scripts }
         - { name: shared, mountPath: /shared }

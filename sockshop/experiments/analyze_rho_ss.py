@@ -30,6 +30,7 @@ SVC = ['front-end', 'catalogue', 'carts', 'orders', 'payment', 'shipping', 'user
        'catalogue-db', 'carts-db', 'orders-db', 'user-db', 'session-db', 'rabbitmq']
 INCIDENT = ('2', '2') if OLD else (None, None)   # (cycle, replicas)
 HEAVY = 'b48v240'
+STATEFUL = {'carts-db', 'catalogue-db', 'orders-db', 'session-db', 'user-db', 'rabbitmq'}
 
 
 def solve(A, B):
@@ -60,24 +61,67 @@ if has_redo:
     redo = list(csv.DictReader(open(REDO)))
     assert {(r['cycle'], r['replicas']) for r in redo} == {INCIDENT}, 'REDO は cycle=2・2 台だけのはず'
     rows += redo
+# CPU は -raw.csv の生カウンタ差分 (窓の最初と最後の記録の差 ÷ 時間差、Pod ごとに出して合計) で置き換える
+# (2026-12-23 ユーザ「OBやSNと同じようにしてほしい」。OB rightsizing/rho_raw_mc4mc5.py・SN rho-sn/write_point.py と同じ作り方)。
+# usage_mc の rate() は窓の端に記録が無いと過小になる (stress2 front-end b60v60 で −8.7%)。-raw.csv が無い旧 mix-cpu2b は usage_mc のまま。
+RAWP = PATH[:-4] + '-raw.csv'
+CPU = 'rate() (usage_mc)'
+if os.path.exists(RAWP):
+    g = collections.defaultdict(list)
+    for y in csv.DictReader(open(RAWP, encoding='utf-8-sig')):
+        g[(y['cycle'], y['point'], y['replicas'], y['deploy'], y['container'], y['pod'])].append((float(y['t_unix']), float(y['cpu_seconds_total'])))
+    # 2026-12-23 (ユーザ「確認できるようにしておいてほしい」、SN write_point.py と同じ確かめ): Pod ごとの系列で、
+    # 記録が 2 つ未満、または途中で累計が減った (窓の中でコンテナが再起動した) Pod は壊れているので、その行
+    # (点 × サイクル × 台数 × サービス) を除外して件数と中身を出す。-raw.csv に無い行も rate() のまま残さず除外する。
+    RAW = collections.defaultdict(float)
+    BROKEN = collections.defaultdict(list)
+    for k, v in g.items():
+        v.sort()
+        if len(v) < 2:
+            BROKEN[k[:5]].append(f'{k[5]}(記録{len(v)}個)'); continue
+        if any(b[1] < a[1] for a, b in zip(v, v[1:])):
+            BROKEN[k[:5]].append(f'{k[5]}(累計が減った=再起動)'); continue
+        RAW[k[:5]] += 1000 * (v[-1][1] - v[0][1]) / (v[-1][0] - v[0][0])
+    NORAW = []
+    for r in rows:
+        k = (r['cycle'], r['point'], r['replicas'], r['deploy'], r['container'])
+        r['usage_mc_rate'] = r['usage_mc']
+        r['raw_bad'] = ''
+        if k in BROKEN:
+            r['raw_bad'] = ' '.join(BROKEN[k])
+        elif k in RAW:
+            r['usage_mc'] = str(RAW[k])
+        elif r['deploy'] in SVC and r['deploy'] == r['container']:
+            r['raw_bad'] = '生の記録なし'; NORAW.append(k)
+    CPU = '生カウンタ差分 (' + os.path.basename(RAWP) + ')'
 fe = {(r['cycle'], r['replicas'], r['point']): r for r in rows if r['deploy'] == 'front-end'}
 
 
 def bad(r):
     k = fe[(r['cycle'], r['replicas'], r['point'])]
     b, v = float(k['buy_target']), float(k['view_target'])
+    # 2026-12-23 OB analyze_rho2.py・SN PREREG.md と揃えた: k6 の要約が回収できなかった点 (achieved が空) は全サービス除外、
+    # Pod の数が台数と違う行 (SN の row_status と同じ照合) はその行を除外
+    if (b and k['buy_achieved'] == '') or (v and k['view_achieved'] == ''):
+        return True
+    # 期待する Pod 数 = 台数 (アプリ 8 つ) / 1 (DB 5 つと rabbitmq は台数によらず 1 台、measure-mix-cpu.sh の STATEFUL)
+    want = '1' if r['deploy'] in STATEFUL else r['replicas']
+    if r['pods'] not in ('', want):
+        return True
     drop = max(float(k['buy_dropped_win']) / (b * 180) if b else 0, float(k['view_dropped_win']) / (v * 180) if v else 0)
-    return drop > 0.01 or float(r['throttle_pct'] or 0) > 5
+    return drop > 0.01 or float(r['throttle_pct'] or 0) > 5 or bool(r.get('raw_bad'))
 
 
 nbad = sum(1 for r in rows if r['deploy'] in SVC and bad(r))
+# b48v240 (旧格子の重い角) が無い格子 (2026-12-23 の周波数固定の 14 点など) では、除く/含めるの比較と頭打ちの点検を出さない
+HAS_HEAVY = any(r['point'] == HEAVY for r in rows)
+ALL1 = '1台 全15点' if HAS_HEAVY else '1台 全点'
 VARIANTS = [
-    ('1台 全15点', '1', lambda r: True),
-    ('1台 b48v240除く', '1', lambda r: r['point'] != HEAVY),
+    (ALL1, '1', lambda r: True),
+] + ([('1台 b48v240除く', '1', lambda r: r['point'] != HEAVY)] if HAS_HEAVY else []) + [
     ('2台 主', '2', lambda r: True),
-] + ([('2台 cyc2除く (5サイクル)', '2', lambda r: r['cycle'] != INCIDENT[0])] if OLD else []) + [
-    ('2台 主 b48v240除く', '2', lambda r: r['point'] != HEAVY),
-]
+] + ([('2台 cyc2除く (5サイクル)', '2', lambda r: r['cycle'] != INCIDENT[0])] if OLD else []) + (
+    [('2台 主 b48v240除く', '2', lambda r: r['point'] != HEAVY)] if HAS_HEAVY else [])
 random.seed(20261021)
 cycles = sorted({r['cycle'] for r in rows}, key=int)
 boots = [[random.choice(cycles) for _ in cycles] for _ in range(NB)]
@@ -99,7 +143,10 @@ for vn, rep, keep in VARIANTS:
 print(f"# Sock Shop の ρ ({PATH}、ブートストラップ {NB} 回、サイクル単位)")
 if OLD:
     print(f"cyc2 × 2 台: " + (f"取り直し ({REDO}) に差し替え" if has_redo else "取り直し未実施のため除外 (「2台 主」は 5 サイクル)"))
-print(f"除外 (取りこぼし>1% か 絞り>5%): {nbad} 行")
+print(f"CPU の出し方: {CPU}")
+print(f"除外 (取りこぼし>1% か 絞り>5% か 生の記録が壊れている か k6 の要約なし か Pod 数≠期待): {nbad} 行")
+rb = [r for r in rows if r.get('raw_bad') and r['deploy'] in SVC]
+print(f"  うち生の記録が壊れている (記録 2 つ未満・累計が減った=窓の中で再起動・記録なし): {len(rb)} 行" + "".join(f"\n    cyc{r['cycle']} {r['replicas']}台 {r['point']} {r['deploy']}: {r['raw_bad']}" for r in rb))
 print("ρ = 閲覧 1 周の CPU ÷ 購入 1 周の CPU。β = 購入 1 周あたり [m・秒/周]、ν = 閲覧 1 周あたり、c = 切片 [m]\n")
 for vn, rep, _ in VARIANTS:
     print(f"## {vn}")
@@ -109,6 +156,8 @@ for vn, rep, _ in VARIANTS:
         print(f"{s:<14}{n:>5}{c:8.1f}{be:8.3f}{nu:8.3f}{rho:9.3f}   [{lo:.3f}, {hi:.3f}]")
     print()
 
+if not HAS_HEAVY:
+    sys.exit(0)
 print("## b48v240 を含めた場合と除いた場合の ρ の差 (含めた − 除いた)")
 for a, b in [('1台 全15点', '1台 b48v240除く'), ('2台 主', '2台 主 b48v240除く')]:
     print(f"### {a} − {b}")

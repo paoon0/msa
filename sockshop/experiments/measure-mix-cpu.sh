@@ -60,6 +60,15 @@ COOL_MAX_WAIT=${COOL_MAX_WAIT:-600}
 ORDER=${ORDER:-shuffle}
 STOP_DROP_PCT=${STOP_DROP_PCT:-""}
 CYCLE_START=${CYCLE_START:-1}
+# 2026-12-23 (周波数固定の ρ に向けて、OB・SN に揃える。ユーザ決定):
+#   CLOSE_EVERY=N  k6 が N リクエストに 1 回だけ接続を張り直す (OB checkout.js・SN rho.js と同じ 20)。既定 0 = 従来どおり 1 周ごと
+#   SEED=n         シャッフルを再現できる並びにする (SN run_rho.sh と同じ: 種 = SEED×100 + サイクル×10 + 台数)。空 = 従来どおり shuf
+#   PIN_CHECK=1    各ブロック (サイクル × 台数) の前に周波数の固定 (no_turbo=1・全コアで最小=最大) を確かめ、違えば止める。
+#                  cpufreq.sh status の全文を ${CSV%.csv}-cpufreq/ に残す (SN と同じ)。既定 0 = 確かめない
+CLOSE_EVERY=${CLOSE_EVERY:-0}
+SEED=${SEED:-}
+PIN_CHECK=${PIN_CHECK:-0}
+CPUFREQ=$REPO/km2/experiments/shared/cpufreq.sh
 CSV=${CSV:-$DIR/experiments/results-mix-cpu3b.csv}   # 2026-11-07 取り直し (時刻の表・生の記録つき)。旧 mix-cpu2b (10/20) は results-mix-cpu2b.csv、初回 (B′ 前) は results-mix-cpu.csv
 SERIES=${SERIES:-${CSV%.csv}-series.csv}
 LOG=${LOG:-${CSV%.csv}.log}
@@ -67,7 +76,7 @@ PROM="http://prometheus-grafana-kube-pr-prometheus.monitoring.svc:9090"
 ROLLOUT=300s
 
 exec > >(tee -a "$LOG") 2>&1
-echo "================ SOCKSHOP MIX-CPU START $(date -Is) points=[$POINTS] replicas=[$REPLICAS] cycles=$CYCLES warm=${WARM}s meas=${MEAS}s prewarm=${PREWARM}s@$PREWARM_POINT nusers=$NUSERS rest=${REST_POINT}s cool=${COOL_TEMP:-なし}℃ (HPA無し、登録はサイクルに 1 回) ================"
+echo "================ SOCKSHOP MIX-CPU START $(date -Is) points=[$POINTS] replicas=[$REPLICAS] cycles=$CYCLES warm=${WARM}s meas=${MEAS}s prewarm=${PREWARM}s@$PREWARM_POINT nusers=$NUSERS rest=${REST_POINT}s cool=${COOL_TEMP:-なし}℃ close_every=$CLOSE_EVERY seed=${SEED:-なし} pin_check=$PIN_CHECK (HPA無し、登録はサイクルに 1 回) ================"
 # どの版のスクリプトで測ったかを残す (2026-11-07 追加)。dirty = 測定に使うファイルに未コミットの変更がある数 (0 なら commit の版そのもの)
 echo "  版: commit=$(git -C $REPO rev-parse --short HEAD 2>/dev/null) dirty=$(git -C $REPO status --porcelain -- sockshop/experiments/measure-mix-cpu.sh sockshop/k6 sockshop/normal km2/experiments/rightsizing/_write_mixpoint.py 2>/dev/null | wc -l)  VU=${PRE_VUS}/${MAX_VUS}  CSV=$CSV"
 
@@ -94,7 +103,7 @@ promr(){ local q="$1" s="$2" e="$3" i out; for i in 1 2 3 4 5;do ensure_promq
 run_k6(){ local b=$1 v=$2 warm=$3 meas=$4 prefix=${5:-} reg=${6:-1} pod i
   kubectl create configmap k6-script -n $NS --from-file=sockshop.js=$DIR/k6/sockshop.js --dry-run=client -o yaml | kubectl apply -n $NS -f - >/dev/null 2>&1
   kubectl delete job k6load -n $NS --ignore-not-found --wait=true >/dev/null 2>&1
-  sed -e "s/__RATE__/$b/;s/__BROWSE__/$v/;s/__WARM__/$warm/;s/__MEAS__/$meas/;s/__PRE__/$PRE_VUS/;s/__MAX__/$MAX_VUS/;s/__NUSERS__/$NUSERS/;s/__PREFIX__/$prefix/;s/__REGISTER__/$reg/" \
+  sed -e "s/__RATE__/$b/;s/__BROWSE__/$v/;s/__WARM__/$warm/;s/__MEAS__/$meas/;s/__PRE__/$PRE_VUS/;s/__MAX__/$MAX_VUS/;s/__NUSERS__/$NUSERS/;s/__PREFIX__/$prefix/;s/__REGISTER__/$reg/;s/__CLOSE__/$CLOSE_EVERY/" \
     $DIR/k6/k6-job.yaml | kubectl apply -n $NS -f - >/dev/null
   local t0=$(date +%s)
   until kubectl logs -n $NS job/k6load 2>/dev/null | grep -q K6_DONE; do
@@ -183,6 +192,7 @@ run_point(){ local cyc=$1 pt=$2 reps=$3 bv b v pod
     T_RUN="$t_run" T_END="$t_end" T_Q="$t_q" WIN="$win" K6_START_MS="$start_ms" \
     python3 "$WRITER" "$CSV" "$SERIES" "$cyc" "$pt" "$reps" "$b" "$v" "$t_beg"
   echo "  order_failed=$(echo "$summary" | python3 -c 'import json,sys;print(json.load(sys.stdin).get("order_failed"))')"
+  echo "  k6 要約: $summary"   # 2026-12-23 追加: 点ごとの k6 の要約 (close_every・new_conns を含む) をログに残す
   kubectl get pods -n $NS --no-headers | awk '$4>0{print "  !! 再起動:",$1,$4}'
   kubectl delete job k6load -n $NS --ignore-not-found >/dev/null 2>&1
 }
@@ -194,8 +204,18 @@ for c in $(seq $CYCLE_START $(( CYCLE_START + CYCLES - 1 ))); do
   # 1 台と 2 台の順番はサイクルごとに入れ替える (奇数 = 書いた順、偶数 = 逆順)。OB の mix-cpu2 と同じ (2026-10-20)
   if [ $(( c % 2 )) = 1 ]; then order=$REPLICAS; else order=$(echo $REPLICAS | tr ' ' '\n' | tac | tr '\n' ' '); fi
   for n in $order; do
+    if [ "$PIN_CHECK" = 1 ]; then
+      mkdir -p "${CSV%.csv}-cpufreq"; bash $CPUFREQ status > "${CSV%.csv}-cpufreq/c$c-r$n.txt" 2>&1
+      nt=$(cat /sys/devices/system/cpu/intel_pstate/no_turbo 2>/dev/null)
+      loose=$(for f in /sys/devices/system/cpu/cpu[0-9]*/cpufreq; do [ "$(cat $f/scaling_max_freq)" = "$(cat $f/scaling_min_freq)" ] || echo x; done | wc -l)
+      if [ "$nt" != 1 ] || [ "$loose" != 0 ]; then echo "!! 周波数が固定されていない (no_turbo=$nt、最小≠最大のコア $loose 個)。止める"; exit 1; fi
+      echo "  周波数: 固定を確認 (no_turbo=1、全コア 最小=最大)"
+    fi
     deploy "$n"
-    if [ "$ORDER" = asc ]; then plist=$POINTS; else plist=$(echo $POINTS | tr ' ' '\n' | shuf); fi
+    if [ "$ORDER" = asc ]; then plist=$POINTS
+    elif [ -n "$SEED" ]; then plist=$(python3 -c "import random,sys; p=sys.argv[1].split(); random.Random(int(sys.argv[2])*100+int(sys.argv[3])*10+int(sys.argv[4])).shuffle(p); print(' '.join(p))" "$POINTS" $SEED $c $n)
+      echo "  順番 (seed=$SEED*100+$c*10+$n): $plist"
+    else plist=$(echo $POINTS | tr ' ' '\n' | shuf); fi
     for p in $plist; do cool_down; run_point "$c" "$p" "$n"; rest $REST_POINT 点の後
       if [ -n "$STOP_DROP_PCT" ]; then
         dp=$(python3 -c '

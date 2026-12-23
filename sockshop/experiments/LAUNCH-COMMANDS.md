@@ -150,3 +150,11 @@ CYCLES=3 CSV=/home/mizuki/ダウンロード/msa/sockshop/experiments/smoke/smok
 ```sh
 JAVA_READY_DELAY=180 POINTS="b16v160" CYCLES=1 CSV=/home/mizuki/ダウンロード/msa/sockshop/experiments/smoke/smoke-hpa-arm1-ready180-20261110.csv bash /home/mizuki/ダウンロード/msa/sockshop/experiments/hpa-pair-ss.sh > /home/mizuki/ダウンロード/msa/sockshop/experiments/smoke/stdout-smoke-hpa-arm1-ready180-20261110.txt 2>&1; echo "exit=$?"
 ```
+
+## stress2 (耐久スモーク、周波数固定・混合が主)
+
+- 2026-12-20 16:47 起動 (START 16:47:52、版の行 commit=878d405 dirty=0。新しい `measure-stress2.sh` と `PLAN-ss-stress2.md` は未コミット = 版の行の対象外のファイル)。結果: **実行 (DONE 20:27:38、exit 0、41/41 点)**。ユーザ「混合をメインに計測しつつ、耐久スモークを行ってほしい。そこからρ計測の配合を確定する」「決めたら一旦スモークを回しておいてくれない？22時くらいまでのものでいいよ」。起動前に cpufreq.sh status で no_turbo=1 を確認 (スクリプトも起動時に確認)。41 点 × 1 サイクル、見込み約 4.2 時間 (21 時ごろ終了)。
+
+```sh
+CYCLES=1 nohup bash /home/mizuki/ダウンロード/msa/sockshop/experiments/measure-stress2.sh > /home/mizuki/ダウンロード/msa/sockshop/experiments/stdout-stress2.txt 2>&1 &
+```
