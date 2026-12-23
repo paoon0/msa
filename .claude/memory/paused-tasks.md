@@ -63,7 +63,7 @@ metadata:
 - 再開の入口 (順に):
   - **12/20 進んだこと**: 基準配合の比は ρ の後に決める (ユーザ)。周波数固定の耐久スモーク stress2 完了 (`sockshop/experiments/PLAN-ss-stress2.md`、上限 購入 b50 / 混合 b35v35・b22v55・b19v95 / 閲覧 v200、front-end は 850〜950 m で直線から外れる)。次 = この上限の内側で ρ の格子を確定 (ユーザ判断待ち)。
   - **12/23 進んだこと**: ρ の計測の設計を確定 → 計画書 `sockshop/experiments/PLAN-ss-rho-pin1.md` (mix-cpu4b)。14 点 (front-end 予測 ≤800 m、b0v0 なし)・1/2 台同じ点・6 サイクル・シャッフル (種つき)・CLOSE_EVERY=20・k6 digest 固定・PIN_CHECK・JVM 既定・2 台の慣らしは延ばさない・主 = 1 台の ρ・基準 = 購入サービスの枠を大きく (値は ρ の後)。解析は生カウンタ差分 + OB・SN と同じ除外規則 + 再起動の確かめ。スモーク smoke-ss-pin を 12/23 に起動 (結果は EXPERIMENTS.md)。次 = スモーク確認 → 本走 (約 17 h、ユーザが起動を決める)。
-  - [ ] ρ を周波数固定で測り直す (mix-cpu3b と同じ格子 b16〜b48 × v80〜v240 × 1/2 台 × 6 サイクル、約 18 h)。起動前に `bash km2/experiments/shared/cpufreq.sh status`。
+  - [x] **12/24 済**: ρ を周波数固定で測り直した (mix-cpu4b、14 点 × 1/2 台 × 6 サイクル、除外 0)。1 台 (主) front-end 0.250、2 台 (参考) 0.258。`sockshop/experiments/analysis-rho-ss4b.txt`。2 台は Java が後の点ほど下がる (shipping −8.5%/点)。
   - [ ] 固定条件の ρ から枠 (requests) と基準配合を作り直す (旧 `rightsize-ss-k3.csv` = b32v160 で 3 台、非固定)。
   - [ ] **affinity の本番測定** (→ タスク 8)。
   - [ ] Java の台数暴走の対策 (アヌビス推奨 = readiness 180 s + scaleUp 安定化 120 s・Percent 100/60s + WARM 300 s + 暴走の印を付けて全件報告、`km2/approach/related_work.md` §9.16)。11/10 の readiness 180 s だけでは shipping が 12 台まで増えた。

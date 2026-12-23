@@ -173,3 +173,4 @@ cd /home/mizuki/ダウンロード/msa && CLOSE_EVERY=20 SEED=20261223 PIN_CHECK
 ```sh
 cd /home/mizuki/ダウンロード/msa && CLOSE_EVERY=20 SEED=20261223 PIN_CHECK=1 POINTS="b0v35 b0v70 b0v105 b0v140 b10 b10v35 b10v70 b10v105 b20 b20v35 b20v70 b30 b30v35 b40" REPLICAS="1 2" CYCLES=6 CSV=/home/mizuki/ダウンロード/msa/sockshop/experiments/results-mix-cpu4b.csv nohup bash /home/mizuki/ダウンロード/msa/sockshop/experiments/measure-mix-cpu.sh > /home/mizuki/ダウンロード/msa/sockshop/experiments/stdout-mix-cpu4b.txt 2>&1 &
 ```
+- 結果: **実行 (DONE 2026-12-24 08:47:12、168/168 点)**。取りこぼし 0・失敗 0・再起動 0・除外 0 行、周波数固定の確認は 12 ブロックすべて通過。解析 `analysis-rho-ss4b.txt`。

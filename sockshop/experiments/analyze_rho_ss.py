@@ -115,11 +115,13 @@ def bad(r):
 nbad = sum(1 for r in rows if r['deploy'] in SVC and bad(r))
 # b48v240 (旧格子の重い角) が無い格子 (2026-12-23 の周波数固定の 14 点など) では、除く/含めるの比較と頭打ちの点検を出さない
 HAS_HEAVY = any(r['point'] == HEAVY for r in rows)
-ALL1 = '1台 全15点' if HAS_HEAVY else '1台 全点'
+ALL1 = '1台 全15点' if HAS_HEAVY else '1台 全点 (主)'
+# 旧格子 (mix-cpu3b) は 2 台が主、周波数固定の 14 点 (PLAN-ss-rho-pin1 §5) は 1 台が主で 2 台は参考 (2026-12-24 ラベルだけ直した)
+ALL2 = '2台 主' if HAS_HEAVY else '2台 全点 (参考)'
 VARIANTS = [
     (ALL1, '1', lambda r: True),
 ] + ([('1台 b48v240除く', '1', lambda r: r['point'] != HEAVY)] if HAS_HEAVY else []) + [
-    ('2台 主', '2', lambda r: True),
+    (ALL2, '2', lambda r: True),
 ] + ([('2台 cyc2除く (5サイクル)', '2', lambda r: r['cycle'] != INCIDENT[0])] if OLD else []) + (
     [('2台 主 b48v240除く', '2', lambda r: r['point'] != HEAVY)] if HAS_HEAVY else [])
 random.seed(20261021)
