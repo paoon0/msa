@@ -20,5 +20,7 @@
 | 6 | `06-pdist-k3-sep3/` | 11-21〜22 | pdist-k3 分離の 3 回目 (基準。5 配合 × 12 サイクル) | data / scripts / k6 / manifests/normal / plan (枠 mc5) / analysis |
 | 7 | `07-pdist-k3-pair3/` | 11-22〜23 | pdist-k3 同居の 3 回目 (10 組 + front3 × 5 配合 × 3 サイクル) | data / scripts / k6 / manifests (ペア・front3・normal) / plan / analysis |
 
+手引き = 各フォルダの `GUIDE.md` (ドライバとマニフェストが思ったとおり動いたかを、ログと CSV で確かめる方法と、照合した結果。2026-12-23)。
+
 6 と 7 は 1 つの実験の前半と後半なので、`plan/` と `analysis/` は同じものが両方に入っている。
 番号は archive-202610 の 1〜4 の続き。詳細は `../../km2/experiments/summer2026/EXPERIMENTS.md` の同じ呼び名の行。

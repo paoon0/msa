@@ -53,3 +53,4 @@
 - [SN coloc-sn1](sn-coloc-sn1.md) — 12/14 SN の分母≈0 問題の結論 (経路違い=Δρ∞、W・s・g) と、nginx+投稿専用サービスの同居 HPA 試し実験 (smoke1 中止→修正、smoke2 実行中)
 - [補正・加工は必ず報告](report-all-adjustments.md) — 実測値に手を加えた部分 (窓・丸め・目標レート・除外・事後決定・手作り表) は聞かれなくても全部報告 (2026-12-15「これは重要」)
 - [Related Work の 5 群](related-work-structure.md) — 2026-12-14 決定: A 同居/B HPA/C 需要モデル(Stewart・Verma)確定、D 作法・E ベンチは「倣った」でなく補強として引く。詳細 related_work.md §9.37
+- [総索引がメイン](root-index-main.md) — 実験の索引はリポジトリ直下 EXPERIMENTS.md がメイン (12/23)。ユーザの ◎/× と「→」メモは触らない。まずここに 1 行、詳細はアプリ別索引
