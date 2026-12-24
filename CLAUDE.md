@@ -41,7 +41,7 @@ kubernetes-manifests/には、計算資源が少ないマシン用のマニフ�
 
 対象アプリは 2 つ: **Online Boutique** (`km2/`) と **Sock Shop** (`sockshop/`、マニフェスト `sockshop/normal/`、k6 `sockshop/k6/`、実験 `sockshop/experiments/`)。言われなくても次を守る。
 
-1. **どのアプリでも、実験 (本番・試し・スモークを問わず、CSV かログを残したもの) を回したら索引に行を足す。** OB = `km2/experiments/summer2026/EXPERIMENTS.md`、Sock Shop = `sockshop/experiments/EXPERIMENTS.md`。列は呼び名・日付・状態 (本番/置換/試し)・内容・結果 CSV・時系列・ログ・解析 → 出力。除外・取り直し・差し替えもその行に書く。
+1. **どのアプリでも、実験 (本番・試し・スモークを問わず、CSV かログを残したもの) を回したら索引に行を足す。** **まずリポジトリ直下の総索引 `EXPERIMENTS.md` に 1 行** (2026-12-23 ユーザ指示「そっちをメインに使う」。ユーザの ◎・× の印と「→」のメモは触らない)。詳細はアプリ別の索引: OB = `km2/experiments/summer2026/EXPERIMENTS.md`、Sock Shop = `sockshop/experiments/EXPERIMENTS.md`、SN = デスクトップの `~/ダウンロード/DeathStarBench/rendered/<実験名>/LAUNCH.md`。列は呼び名・日付・状態 (本番/置換/試し)・内容・結果 CSV・時系列・ログ・解析 → 出力。除外・取り直し・差し替えもその行に書く。
 2. **索引に書くパスは、索引ファイルから見た相対パスで省略せずに書く** (「スクリプトと同じフォルダだから」と省かない)。書いたら、参照したファイルが実在するかスクリプトで照合する。
 3. **結果を報告するときは、記録した場所 (索引・`related_work.md` §9・メモリ) を一言添える。** 記録していないものがあれば、そう書く。
 4. **実験を起動したら、打ったコマンドの原文を `LAUNCH-COMMANDS.md` (OB = `km2/experiments/summer2026/`、Sock Shop = `sockshop/experiments/`) に追記する** (2026-11-02 ユーザ指示)。起動時刻・ログの START 時刻・結果 (実行 / 中止 / 失敗 / やり直し) も書く。止めた起動、拒否された起動、やり直しも消さずに残す。
