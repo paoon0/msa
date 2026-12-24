@@ -1,0 +1,17 @@
+枠 [m]: front-end 857 catalogue 113 carts 228 orders 241 user 186 shipping 36 queue-master 34 payment 18
+b40v100: 分離 front-end 3 catalogue 3 carts 3 orders 3 user 3 shipping 3 queue-master 3 payment 3 | 予約 5.1 コア
+   損 [m]: ①購入側6つ 0 ②front-end+catalogue 0 ③front-end+user 0 ④orders+user 0 ⑤orders+payment 0 | 境目: なし
+b0v200: 分離 front-end 2 catalogue 4 carts 1 orders 1 user 1 shipping 1 queue-master 1 payment 1 | 予約 2.9 コア
+   損 [m]: ①購入側6つ 0 ②front-end+catalogue 1714 ③front-end+user 186 ④orders+user 0 ⑤orders+payment 0 | 境目: なし
+b50v0: 分離 front-end 2 catalogue 1 carts 3 orders 3 user 3 shipping 3 queue-master 3 payment 3 | 予約 4.1 コア
+   損 [m]: ①購入側6つ 0 ②front-end+catalogue 113 ③front-end+user 857 ④orders+user 0 ⑤orders+payment 0 | 境目: なし
+b30v200: 分離 front-end 3 catalogue 4 carts 2 orders 2 user 2 shipping 2 queue-master 2 payment 2 | 予約 4.5 コア
+   損 [m]: ①購入側6つ 0 ②front-end+catalogue 857 ③front-end+user 186 ④orders+user 0 ⑤orders+payment 0 | 境目: なし
+b60v50: 分離 front-end 3 catalogue 2 carts 4 orders 4 user 4 shipping 4 queue-master 4 payment 4 | 予約 5.8 コア
+   損 [m]: ①購入側6つ 0 ②front-end+catalogue 113 ③front-end+user 857 ④orders+user 0 ⑤orders+payment 0 | 境目: なし
+b40v0: 分離 front-end 2 catalogue 1 carts 3 orders 3 user 3 shipping 3 queue-master 3 payment 3 | 予約 4.1 コア
+   損 [m]: ①購入側6つ 0 ②front-end+catalogue 113 ③front-end+user 857 ④orders+user 0 ⑤orders+payment 0 | 境目: carts=2.08, shipping=2.08, queue-master=2.10
+b20v200: 分離 front-end 3 catalogue 4 carts 2 orders 2 user 2 shipping 2 queue-master 2 payment 2 | 予約 4.5 コア
+   損 [m]: ①購入側6つ 0 ②front-end+catalogue 857 ③front-end+user 186 ④orders+user 0 ⑤orders+payment 0 | 境目: orders=1.09, user=1.09, payment=1.08
+b60v0: 分離 front-end 2 catalogue 1 carts 4 orders 4 user 4 shipping 4 queue-master 4 payment 4 | 予約 4.8 コア
+   損 [m]: ①購入側6つ 0 ②front-end+catalogue 113 ③front-end+user 1714 ④orders+user 0 ⑤orders+payment 0 | 境目: front-end=1.98
