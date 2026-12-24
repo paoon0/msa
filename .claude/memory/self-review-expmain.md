@@ -12,7 +12,7 @@ metadata:
 
 **場所**
 - 総索引: リポジトリ直下 `EXPERIMENTS.md` (全実験を時系列、状態=FOSE/修論/置換/試し)。ユーザが ◎ を付けた 4 実験 (fixed4-lb, mix-cpu2, pdist-k3 分離/同居) を `expmain/` にコピーで集約 (scripts は実験時コミットの版、README.md が索引)。
-- `expmain/02-mix-cpu2/CHECKLIST.md` = measure-mix-cpu.sh の解説 (§0 全体像〜§8 シェル構文、§9 実験設計のどこまでをスクリプトが決めているか)。名前は CHECKLIST だが中身は解説 (改名するか未決)。
+- `expmain/OB/archive-202610/02-mix-cpu2/CHECKLIST.md` (2026-12-23 に移動) = measure-mix-cpu.sh の解説 (§0 全体像〜§8 シェル構文、§9 実験設計のどこまでをスクリプトが決めているか)。名前は CHECKLIST だが中身は解説 (改名するか未決)。
 
 **進め方の変遷**: コード読解チェックリスト (難しすぎた) → 1 点を手で再測定案 (アヌビスが「検証にならない」と判定、取り下げ) → 「AI が指示どおり実行したか」の監査 → 結局 Claude の解説で measure-mix-cpu.sh を 1 つずつ一緒に読む形に落ち着いた。
 

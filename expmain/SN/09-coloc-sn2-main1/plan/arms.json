@@ -1,0 +1,388 @@
+{
+ "arms": {
+  "sep": {
+   "absorbed": [],
+   "pods": {},
+   "localhost": [],
+   "hpa": {
+    "nginx-thrift": [
+     "nginx-thrift"
+    ],
+    "compose-post-service": [
+     "compose-post-service"
+    ],
+    "home-timeline-service": [
+     "home-timeline-service"
+    ],
+    "media-frontend": [
+     "media-frontend"
+    ],
+    "media-service": [
+     "media-service"
+    ],
+    "post-storage-service": [
+     "post-storage-service"
+    ],
+    "social-graph-service": [
+     "social-graph-service"
+    ],
+    "text-service": [
+     "text-service"
+    ],
+    "unique-id-service": [
+     "unique-id-service"
+    ],
+    "url-shorten-service": [
+     "url-shorten-service"
+    ],
+    "user-mention-service": [
+     "user-mention-service"
+    ],
+    "user-service": [
+     "user-service"
+    ],
+    "user-timeline-service": [
+     "user-timeline-service"
+    ]
+   }
+  },
+  "pA": {
+   "absorbed": [
+    "user-timeline-service",
+    "post-storage-service"
+   ],
+   "pods": {
+    "nginx-thrift": [
+     "nginx-thrift",
+     "user-timeline-service"
+    ],
+    "compose-post-service": [
+     "compose-post-service",
+     "post-storage-service"
+    ]
+   },
+   "localhost": [
+    {
+     "host": "nginx-thrift",
+     "guest": "user-timeline-service",
+     "port": 9090,
+     "via": "lua:user-timeline/read.lua"
+    },
+    {
+     "host": "compose-post-service",
+     "guest": "post-storage-service",
+     "port": 9091,
+     "via": "cpp"
+    }
+   ],
+   "hpa": {
+    "nginx-thrift": [
+     "nginx-thrift",
+     "user-timeline-service"
+    ],
+    "compose-post-service": [
+     "compose-post-service",
+     "post-storage-service"
+    ],
+    "home-timeline-service": [
+     "home-timeline-service"
+    ],
+    "media-frontend": [
+     "media-frontend"
+    ],
+    "media-service": [
+     "media-service"
+    ],
+    "social-graph-service": [
+     "social-graph-service"
+    ],
+    "text-service": [
+     "text-service"
+    ],
+    "unique-id-service": [
+     "unique-id-service"
+    ],
+    "url-shorten-service": [
+     "url-shorten-service"
+    ],
+    "user-mention-service": [
+     "user-mention-service"
+    ],
+    "user-service": [
+     "user-service"
+    ]
+   }
+  },
+  "pB": {
+   "absorbed": [
+    "compose-post-service",
+    "post-storage-service"
+   ],
+   "pods": {
+    "nginx-thrift": [
+     "nginx-thrift",
+     "compose-post-service"
+    ],
+    "user-timeline-service": [
+     "user-timeline-service",
+     "post-storage-service"
+    ]
+   },
+   "localhost": [
+    {
+     "host": "nginx-thrift",
+     "guest": "compose-post-service",
+     "port": 9090,
+     "via": "lua:post/compose.lua"
+    },
+    {
+     "host": "user-timeline-service",
+     "guest": "post-storage-service",
+     "port": 9091,
+     "via": "cpp"
+    }
+   ],
+   "hpa": {
+    "nginx-thrift": [
+     "nginx-thrift",
+     "compose-post-service"
+    ],
+    "home-timeline-service": [
+     "home-timeline-service"
+    ],
+    "media-frontend": [
+     "media-frontend"
+    ],
+    "media-service": [
+     "media-service"
+    ],
+    "social-graph-service": [
+     "social-graph-service"
+    ],
+    "text-service": [
+     "text-service"
+    ],
+    "unique-id-service": [
+     "unique-id-service"
+    ],
+    "url-shorten-service": [
+     "url-shorten-service"
+    ],
+    "user-mention-service": [
+     "user-mention-service"
+    ],
+    "user-service": [
+     "user-service"
+    ],
+    "user-timeline-service": [
+     "user-timeline-service",
+     "post-storage-service"
+    ]
+   }
+  },
+  "pC": {
+   "absorbed": [
+    "user-timeline-service"
+   ],
+   "pods": {
+    "compose-post-service": [
+     "compose-post-service",
+     "user-timeline-service"
+    ]
+   },
+   "localhost": [
+    {
+     "host": "compose-post-service",
+     "guest": "user-timeline-service",
+     "port": 9091,
+     "via": "cpp"
+    }
+   ],
+   "hpa": {
+    "nginx-thrift": [
+     "nginx-thrift"
+    ],
+    "compose-post-service": [
+     "compose-post-service",
+     "user-timeline-service"
+    ],
+    "home-timeline-service": [
+     "home-timeline-service"
+    ],
+    "media-frontend": [
+     "media-frontend"
+    ],
+    "media-service": [
+     "media-service"
+    ],
+    "post-storage-service": [
+     "post-storage-service"
+    ],
+    "social-graph-service": [
+     "social-graph-service"
+    ],
+    "text-service": [
+     "text-service"
+    ],
+    "unique-id-service": [
+     "unique-id-service"
+    ],
+    "url-shorten-service": [
+     "url-shorten-service"
+    ],
+    "user-mention-service": [
+     "user-mention-service"
+    ],
+    "user-service": [
+     "user-service"
+    ]
+   }
+  },
+  "pD": {
+   "absorbed": [
+    "text-service"
+   ],
+   "pods": {
+    "compose-post-service": [
+     "compose-post-service",
+     "text-service"
+    ]
+   },
+   "localhost": [
+    {
+     "host": "compose-post-service",
+     "guest": "text-service",
+     "port": 9091,
+     "via": "cpp"
+    }
+   ],
+   "hpa": {
+    "nginx-thrift": [
+     "nginx-thrift"
+    ],
+    "compose-post-service": [
+     "compose-post-service",
+     "text-service"
+    ],
+    "home-timeline-service": [
+     "home-timeline-service"
+    ],
+    "media-frontend": [
+     "media-frontend"
+    ],
+    "media-service": [
+     "media-service"
+    ],
+    "post-storage-service": [
+     "post-storage-service"
+    ],
+    "social-graph-service": [
+     "social-graph-service"
+    ],
+    "unique-id-service": [
+     "unique-id-service"
+    ],
+    "url-shorten-service": [
+     "url-shorten-service"
+    ],
+    "user-mention-service": [
+     "user-mention-service"
+    ],
+    "user-service": [
+     "user-service"
+    ],
+    "user-timeline-service": [
+     "user-timeline-service"
+    ]
+   }
+  },
+  "pE": {
+   "absorbed": [
+    "unique-id-service"
+   ],
+   "pods": {
+    "compose-post-service": [
+     "compose-post-service",
+     "unique-id-service"
+    ]
+   },
+   "localhost": [
+    {
+     "host": "compose-post-service",
+     "guest": "unique-id-service",
+     "port": 9091,
+     "via": "cpp"
+    }
+   ],
+   "hpa": {
+    "nginx-thrift": [
+     "nginx-thrift"
+    ],
+    "compose-post-service": [
+     "compose-post-service",
+     "unique-id-service"
+    ],
+    "home-timeline-service": [
+     "home-timeline-service"
+    ],
+    "media-frontend": [
+     "media-frontend"
+    ],
+    "media-service": [
+     "media-service"
+    ],
+    "post-storage-service": [
+     "post-storage-service"
+    ],
+    "social-graph-service": [
+     "social-graph-service"
+    ],
+    "text-service": [
+     "text-service"
+    ],
+    "url-shorten-service": [
+     "url-shorten-service"
+    ],
+    "user-mention-service": [
+     "user-mention-service"
+    ],
+    "user-service": [
+     "user-service"
+    ],
+    "user-timeline-service": [
+     "user-timeline-service"
+    ]
+   }
+  }
+ },
+ "logic": [
+  "nginx-thrift",
+  "compose-post-service",
+  "home-timeline-service",
+  "media-frontend",
+  "media-service",
+  "post-storage-service",
+  "social-graph-service",
+  "text-service",
+  "unique-id-service",
+  "url-shorten-service",
+  "user-mention-service",
+  "user-service",
+  "user-timeline-service"
+ ],
+ "frames": {
+  "nginx-thrift/nginx-thrift": "2050m",
+  "compose-post-service/compose-post-service": "146m",
+  "home-timeline-service/home-timeline-service": "44m",
+  "media-frontend/media-frontend": "20m",
+  "media-service/media-service": "12m",
+  "post-storage-service/post-storage-service": "549m",
+  "social-graph-service/social-graph-service": "23m",
+  "text-service/text-service": "87m",
+  "unique-id-service/unique-id-service": "12m",
+  "url-shorten-service/url-shorten-service": "45m",
+  "user-mention-service/user-mention-service": "45m",
+  "user-service/user-service": "13m",
+  "user-timeline-service/user-timeline-service": "249m"
+ }
+}

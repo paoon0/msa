@@ -1,0 +1,40 @@
+{
+    "apiVersion": "v1",
+    "items": [
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-18T02:04:21Z",
+            "involvedObject": {
+                "apiVersion": "autoscaling/v2",
+                "kind": "HorizontalPodAutoscaler",
+                "name": "user-mention-service",
+                "namespace": "sn-test",
+                "resourceVersion": "36902183",
+                "uid": "1a492cb0-f217-421e-b4f8-75eb47375fac"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-18T02:04:21Z",
+            "message": "New size: 3; reason: All metrics below target",
+            "metadata": {
+                "creationTimestamp": "2026-12-18T02:04:21Z",
+                "name": "user-mention-service.18f236ce732b17ab",
+                "namespace": "sn-test",
+                "resourceVersion": "36902243",
+                "uid": "6efb30c3-2ae9-41a0-9f1b-02baf3e4e593"
+            },
+            "reason": "SuccessfulRescale",
+            "reportingComponent": "horizontal-pod-autoscaler",
+            "reportingInstance": "",
+            "source": {
+                "component": "horizontal-pod-autoscaler"
+            },
+            "type": "Normal"
+        }
+    ],
+    "kind": "List",
+    "metadata": {
+        "resourceVersion": ""
+    }
+}

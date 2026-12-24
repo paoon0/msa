@@ -1,0 +1,396 @@
+# coloc-sn2: 分離に戻すための 6 つの Deployment と 5 つの Service (2026-12-17 に pD・pE の text・unique-id を追加) (base-c2.yaml と同じ中身)。ConfigMap は元の名前のものを使う (写しは別名なので消さなくてよい)。
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    service: nginx-thrift
+  name: nginx-thrift
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      service: nginx-thrift
+  template:
+    metadata:
+      labels:
+        service: nginx-thrift
+        app: nginx-thrift
+    spec:
+      containers:
+      - name: nginx-thrift
+        image: docker.io/yg397/openresty-thrift:xenial
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 8080
+        env:
+        - name: fqdn_suffix
+          value: .sn-test.svc.cluster.local
+        resources:
+          limits:
+            cpu: 12800m
+            memory: 512Mi
+          requests:
+            cpu: 2050m
+            memory: 512Mi
+        volumeMounts:
+        - name: nginx-thrift-config
+          mountPath: /usr/local/openresty/nginx/jaeger-config.json
+          subPath: jaeger-config.json
+        - name: nginx-thrift-config
+          mountPath: /usr/local/openresty/nginx/conf/nginx.conf
+          subPath: nginx.conf
+        - name: lua-scripts
+          mountPath: /usr/local/openresty/nginx/lua-scripts
+        - name: lua-thrift
+          mountPath: /usr/local/openresty/lualib/thrift
+        - name: pages
+          mountPath: /usr/local/openresty/nginx/pages
+        - name: gen-lua
+          mountPath: /gen-lua
+        - name: keys
+          mountPath: /keys
+      initContainers:
+      - name: alpine-container
+        image: docker.io/alpine/git:latest
+        imagePullPolicy: IfNotPresent
+        command:
+        - /bin/sh
+        resources:
+          limits:
+            cpu: 12800m
+            memory: 512Mi
+          requests:
+            cpu: 100m
+            memory: 512Mi
+        args:
+        - -c
+        - cp -r /DeathStarBench/socialNetwork/gen-lua/* /gen-lua/ && cp -r /DeathStarBench/socialNetwork/docker/openresty-thrift/lua-thrift/* /lua-thrift/ && cp -r /DeathStarBench/socialNetwork/nginx-web-server/lua-scripts/* /lua-scripts/ && cp -r /DeathStarBench/socialNetwork/nginx-web-server/pages/* /pages/ && cp /DeathStarBench/socialNetwork/keys/* /keys/
+        volumeMounts:
+        - name: dsb-fork
+          mountPath: /DeathStarBench
+          readOnly: true
+        - name: lua-scripts
+          mountPath: /lua-scripts
+        - name: lua-thrift
+          mountPath: /lua-thrift
+        - name: pages
+          mountPath: /pages
+        - name: gen-lua
+          mountPath: /gen-lua
+        - name: keys
+          mountPath: /keys
+      volumes:
+      - name: dsb-fork
+        hostPath:
+          path: /home/mizuki/ダウンロード/DeathStarBench/rendered/dsb-fork-0d49cb4d37
+          type: Directory
+      - name: nginx-thrift-config
+        configMap:
+          name: nginx-thrift
+      - name: lua-scripts
+        emptyDir: {}
+      - name: pages
+        emptyDir: {}
+      - name: gen-lua
+        emptyDir: {}
+      - name: lua-thrift
+        emptyDir: {}
+      - name: keys
+        emptyDir: {}
+      hostname: nginx-thrift
+      restartPolicy: Always
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    service: compose-post-service
+  name: compose-post-service
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      service: compose-post-service
+  template:
+    metadata:
+      labels:
+        service: compose-post-service
+        app: compose-post-service
+    spec:
+      containers:
+      - name: compose-post-service
+        image: docker.io/deathstarbench/social-network-microservices:latest
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 9090
+        command:
+        - ComposePostService
+        resources:
+          limits:
+            cpu: 12800m
+            memory: 384Mi
+          requests:
+            cpu: 146m
+            memory: 384Mi
+        volumeMounts:
+        - name: compose-post-service-config
+          mountPath: /social-network-microservices/config/jaeger-config.yml
+          subPath: jaeger-config.yml
+        - name: compose-post-service-config
+          mountPath: /social-network-microservices/config/service-config.json
+          subPath: service-config.json
+      volumes:
+      - name: compose-post-service-config
+        configMap:
+          name: compose-post-service
+      hostname: compose-post-service
+      restartPolicy: Always
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    service: user-timeline-service
+  name: user-timeline-service
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      service: user-timeline-service
+  template:
+    metadata:
+      labels:
+        service: user-timeline-service
+        app: user-timeline-service
+    spec:
+      containers:
+      - name: user-timeline-service
+        image: docker.io/deathstarbench/social-network-microservices:latest
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 9090
+        command:
+        - UserTimelineService
+        resources:
+          limits:
+            cpu: 12800m
+            memory: 128Mi
+          requests:
+            cpu: 249m
+            memory: 128Mi
+        volumeMounts:
+        - name: user-timeline-service-config
+          mountPath: /social-network-microservices/config/jaeger-config.yml
+          subPath: jaeger-config.yml
+        - name: user-timeline-service-config
+          mountPath: /social-network-microservices/config/service-config.json
+          subPath: service-config.json
+      volumes:
+      - name: user-timeline-service-config
+        configMap:
+          name: user-timeline-service
+      hostname: user-timeline-service
+      restartPolicy: Always
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    service: post-storage-service
+  name: post-storage-service
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      service: post-storage-service
+  template:
+    metadata:
+      labels:
+        service: post-storage-service
+        app: post-storage-service
+    spec:
+      containers:
+      - name: post-storage-service
+        image: docker.io/deathstarbench/social-network-microservices:latest
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 9090
+        command:
+        - PostStorageService
+        resources:
+          limits:
+            cpu: 12800m
+            memory: 128Mi
+          requests:
+            cpu: 549m
+            memory: 128Mi
+        volumeMounts:
+        - name: post-storage-service-config
+          mountPath: /social-network-microservices/config/jaeger-config.yml
+          subPath: jaeger-config.yml
+        - name: post-storage-service-config
+          mountPath: /social-network-microservices/config/service-config.json
+          subPath: service-config.json
+      volumes:
+      - name: post-storage-service-config
+        configMap:
+          name: post-storage-service
+      hostname: post-storage-service
+      restartPolicy: Always
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    service: text-service
+  name: text-service
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      service: text-service
+  template:
+    metadata:
+      labels:
+        service: text-service
+        app: text-service
+    spec:
+      containers:
+      - name: text-service
+        image: docker.io/deathstarbench/social-network-microservices:latest
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 9090
+        command:
+        - TextService
+        resources:
+          limits:
+            cpu: 12800m
+            memory: 128Mi
+          requests:
+            cpu: 87m
+            memory: 128Mi
+        volumeMounts:
+        - name: text-service-config
+          mountPath: /social-network-microservices/config/jaeger-config.yml
+          subPath: jaeger-config.yml
+        - name: text-service-config
+          mountPath: /social-network-microservices/config/service-config.json
+          subPath: service-config.json
+      volumes:
+      - name: text-service-config
+        configMap:
+          name: text-service
+      hostname: text-service
+      restartPolicy: Always
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    service: unique-id-service
+  name: unique-id-service
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      service: unique-id-service
+  template:
+    metadata:
+      labels:
+        service: unique-id-service
+        app: unique-id-service
+    spec:
+      containers:
+      - name: unique-id-service
+        image: docker.io/deathstarbench/social-network-microservices:latest
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 9090
+        command:
+        - UniqueIdService
+        resources:
+          limits:
+            cpu: 12800m
+            memory: 128Mi
+          requests:
+            cpu: 12m
+            memory: 128Mi
+        volumeMounts:
+        - name: unique-id-service-config
+          mountPath: /social-network-microservices/config/jaeger-config.yml
+          subPath: jaeger-config.yml
+        - name: unique-id-service-config
+          mountPath: /social-network-microservices/config/service-config.json
+          subPath: service-config.json
+      volumes:
+      - name: unique-id-service-config
+        configMap:
+          name: unique-id-service
+      hostname: unique-id-service
+      restartPolicy: Always
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: compose-post-service
+spec:
+  type: ClusterIP
+  ports:
+  - name: '9090'
+    port: 9090
+    targetPort: 9090
+  selector:
+    service: compose-post-service
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: user-timeline-service
+spec:
+  type: ClusterIP
+  ports:
+  - name: '9090'
+    port: 9090
+    targetPort: 9090
+  selector:
+    service: user-timeline-service
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: post-storage-service
+spec:
+  type: ClusterIP
+  ports:
+  - name: '9090'
+    port: 9090
+    targetPort: 9090
+  selector:
+    service: post-storage-service
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: text-service
+spec:
+  type: ClusterIP
+  ports:
+  - name: '9090'
+    port: 9090
+    targetPort: 9090
+  selector:
+    service: text-service
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: unique-id-service
+spec:
+  type: ClusterIP
+  ports:
+  - name: '9090'
+    port: 9090
+    targetPort: 9090
+  selector:
+    service: unique-id-service

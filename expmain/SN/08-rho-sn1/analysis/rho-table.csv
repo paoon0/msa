@@ -1,0 +1,14 @@
+﻿service,H(home-timeline読み),U(user-timeline読み),C(投稿),ρの対象,ρ 1台 [95%],ρ 2台 [95%],g=β/ν 1台,g=β/ν 2台
+nginx-thrift,o,o,o,対象,"0.170 [0.164, 0.175]","0.182 [0.178, 0.187]",5.8856,5.4840
+post-storage-service,o,o,o,対象,"0.353 [0.344, 0.363]","0.357 [0.340, 0.375]",2.8361,2.7993
+user-timeline-service,x,o,o,対象,"0.569 [0.565, 0.574]","0.593 [0.581, 0.606]",1.7565,1.6867
+home-timeline-service,o,x,o,対象外 (U で呼ばれない),-,-,0.0118,0.0103
+compose-post-service,x,x,o,対象外 (U で呼ばれない),-,-,-0.0017,-0.0021
+text-service,x,x,o,対象外 (U で呼ばれない),-,-,-0.0009,-0.0016
+user-mention-service,x,x,o,対象外 (U で呼ばれない),-,-,-0.0083,-0.0062
+url-shorten-service,x,x,o,対象外 (U で呼ばれない),-,-,-0.0016,-0.0024
+social-graph-service,x,x,o,対象外 (U で呼ばれない),-,-,0.0154,0.0166
+unique-id-service,x,x,o,対象外 (U で呼ばれない),-,-,0.0128,0.0096
+user-service,x,x,o,対象外 (U で呼ばれない),-,-,0.0018,-0.0004
+media-service,x,x,o,対象外 (U で呼ばれない),-,-,0.0062,0.0022
+media-frontend,x,x,x,対象外 (どの負荷でも呼ばれない),-,-,-,-
